@@ -11,7 +11,7 @@ const PRICE_REFRESH_MS = 15000;
 const SAVE_DEBOUNCE_MS = 1000;
 
 const money = (value) =>
-  `₹${Number(value || 0).toLocaleString('en-IN', {
+  `\u{20B9}${Number(value || 0).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -47,12 +47,37 @@ function isIndianMarketOpen(date = new Date()) {
   );
 }
 
+// The first screen is exactly one laptop window tall; long lists scroll inside their own boxes.
+const SIM_CSS = `
+.sim-scroll { scrollbar-width: thin; scrollbar-color: var(--color-bull-line) transparent; }
+.sim-watch { position: relative; height: 384px; }
+.sim-watch-list { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y proximity; }
+.sim-watch-row { height: calc(100% / 6); padding: 2px 4px 2px 0; scroll-snap-align: start; }
+.sim-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--color-bull-line); }
+.sim-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; max-height: 60vh; }
+.sim-foot { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--color-bull-line); }
+@media (min-width: 1024px) {
+  .sim-desk { height: calc(100vh - 4rem); height: calc(100dvh - 4rem); min-height: 580px; max-height: 920px; }
+  .sim-watch { flex: 1 1 0; height: auto; min-height: 0; }
+  .sim-body { max-height: none; }
+}
+`;
+
 function PriceChart({ history, symbol, session, markers }) {
   const [hoverIndex, setHoverIndex] = useState(null);
   const svgRef = useRef(null);
+  const [box, setBox] = useState(null);
+  const [boxWidth, setBoxWidth] = useState(0);
 
-  const width = 760;
-  const height = 300;
+  useEffect(() => {
+    if (!box) return undefined;
+    const observer = new ResizeObserver(([entry]) => setBoxWidth(Math.round(entry.contentRect.width)));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [box]);
+
+  const width = Math.max(320, boxWidth || 960);
+  const height = width < 560 ? 240 : 360;
   const pad = { top: 22, right: 96, bottom: 32, left: 12 };
   const plotWidth = width - pad.left - pad.right;
   const plotHeight = height - pad.top - pad.bottom;
@@ -185,7 +210,7 @@ function PriceChart({ history, symbol, session, markers }) {
           <div className={`text-lg sm:text-xl font-black font-mono mt-1 ${rising ? 'text-emerald-300' : 'text-rose-300'}`}>
             {money(last)}
             <span className="ml-2 text-xs font-bold tracking-wide text-slate-500">
-              {rising ? '↗ UPTREND' : '↘ DOWNTREND'}
+              {rising ? '\u{2197} UPTREND' : '\u{2198} DOWNTREND'}
             </span>
           </div>
         </div>
@@ -197,12 +222,12 @@ function PriceChart({ history, symbol, session, markers }) {
           </div>
           <div className="text-xs text-slate-500 uppercase tracking-wider">Range</div>
           <div className="text-xs font-mono text-slate-300 mt-1">
-            {money(rawMin)} – {money(rawMax)}
+            {money(rawMin)} {'\u{2013}'} {money(rawMax)}
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-bull-line bg-bull-bg overflow-hidden">
+      <div ref={setBox} className="rounded-xl border border-bull-line bg-bull-bg overflow-hidden">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
@@ -242,7 +267,7 @@ function PriceChart({ history, symbol, session, markers }) {
                   x={width - pad.right + 12}
                   y={y + 4}
                   fill="#64748b"
-                  fontSize="13"
+                  fontSize="11"
                   fontFamily="monospace"
                 >
                   {value.toLocaleString('en-IN', {
@@ -274,7 +299,7 @@ function PriceChart({ history, symbol, session, markers }) {
                   y={height - 8}
                   textAnchor={index === 0 ? 'start' : index === 4 ? 'end' : 'middle'}
                   fill="#64748b"
-                  fontSize="13"
+                  fontSize="11"
                   fontFamily="monospace"
                 >
                   {sessionSpan
@@ -378,7 +403,7 @@ function PriceChart({ history, symbol, session, markers }) {
                 x={width - pad.right + 10}
                 y={Math.max(pad.top + 14, Math.min(pad.top + plotHeight - 7, activePoint.y + 4))}
                 fill={lineColor}
-                fontSize="13"
+                fontSize="11"
                 fontWeight="700"
                 fontFamily="monospace"
               >
@@ -394,7 +419,7 @@ function PriceChart({ history, symbol, session, markers }) {
       <div className="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-500">
         <div className="flex items-center gap-2">
           <span className="inline-block h-2 w-2 rounded-full" style={{ background: lineColor }} />
-          <span>{symbol} · {points.length} generated points</span>
+          <span>{symbol} {'\u{B7}'} {points.length} generated points</span>
         </div>
         <span>{activePoint ? formatTime(activePoint.time, activePoint.index) : 'Hover to inspect'}</span>
       </div>
@@ -1017,7 +1042,7 @@ export default function RealSimulatorPage() {
 
   const activeQuote = prices[selectedRealStock] || {
     price: 0,
-    changePct: 'Loading…',
+    changePct: 'Loading\u{2026}',
     history: [],
   };
 
@@ -1169,7 +1194,7 @@ export default function RealSimulatorPage() {
   const scrollToOrderDesk = () => {
     setTimeout(() => {
       const el = document.getElementById('order-desk');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 50);
   };
 
@@ -1210,7 +1235,7 @@ export default function RealSimulatorPage() {
   const returnPct = START_BALANCE > 0 ? (netReturn / START_BALANCE) * 100 : 0;
 
   // ---------- layout helpers ----------
-  const card = 'bg-bull-surface border border-bull-line rounded-3xl';
+  const card = 'bg-bull-surface border border-bull-line rounded-2xl shadow-sm';
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const [profileName, setProfileName] = useState('');
@@ -1251,395 +1276,418 @@ export default function RealSimulatorPage() {
     const mx = Math.max(...v);
     return v.map((x, i) => (i ? 'L' : 'M') + ((i / (v.length - 1)) * 60).toFixed(1) + ' ' + (20 - ((x - mn) / (mx - mn || 1)) * 20).toFixed(1)).join(' ');
   };
+  // Segmented controls: a quiet track with one highlighted choice
+  const segment = 'inline-flex gap-0.5 rounded-xl border border-bull-line bg-bull-raised p-1';
   const tabBtn = (active) =>
-    'text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap transition-colors ' +
-    (active ? 'bg-bull-lime text-bull-ink' : 'bg-bull-raised text-slate-400 border border-bull-line hover:border-bull-lime');
-  const pill = (active) =>
-    'px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors ' +
-    (active ? 'bg-bull-lime text-bull-ink' : 'bg-bull-surface border border-bull-line text-slate-300 hover:border-bull-lime');
+    'text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors cursor-pointer ' +
+    (active ? 'bg-bull-lime text-bull-ink shadow-sm' : 'text-slate-400 hover:text-white');
+  const chip = (active) =>
+    'text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap border transition-colors cursor-pointer ' +
+    (active ? 'border-bull-lime bg-bull-lime/20 text-white' : 'border-bull-line text-slate-400 hover:text-white hover:border-bull-lime/60');
   const delta = (up) =>
-    'px-2 py-0.5 rounded-full text-xs font-bold font-mono ' + (up ? 'bg-emerald-900/40 text-bull-teal' : 'bg-rose-900/40 text-bull-coral');
+    'px-2 py-0.5 rounded-md text-xs font-bold font-mono tabular-nums ' + (up ? 'bg-emerald-900/40 text-bull-teal' : 'bg-rose-900/40 text-bull-coral');
+  const heading = 'text-sm font-bold text-white';
+  const buyButton = 'bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold py-3 rounded-xl transition active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer';
+  const sellButton = 'bg-rose-700 hover:bg-rose-600 text-white text-sm font-bold py-3 rounded-xl transition active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer';
 
-  const newsItems = (news || [])
-    .filter((n) => n.scope === 'market' || n.sym === selectedRealStock || (n.scope === 'sector' && n.category === activeAsset.category))
-    .slice(0, 4);
+  const portfolioRef = useRef(null);
+  const scrollPortfolio = (direction) =>
+    portfolioRef.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+
+  // A new search, filter or category starts the watchlist from the top
+  const watchRef = useRef(null);
+  useEffect(() => {
+    if (watchRef.current) watchRef.current.scrollTop = 0;
+  }, [assetSearch, selectedCategory, watchSort]);
+
+  // Escape closes the pop-up panel
+  useEffect(() => {
+    if (!activePanel) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') setActivePanel(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activePanel]);
+
+  const heldUnits = Number(realHoldings[selectedRealStock]?.shares || 0);
+
+  // Headlines about the picked asset come first, then the rest of the market
+  const isRelated = (n) => n.scope === 'market' || n.sym === selectedRealStock || (n.scope === 'sector' && n.category === activeAsset.category);
+  const newsItems = [...(news || []).filter(isRelated), ...(news || []).filter((n) => !isRelated(n))].slice(0, 12);
 
   return (
     <>
-      <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-20 pb-28">
+      <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-16 pb-16">
+        <style>{SIM_CSS}</style>
         <Navbar />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[65vh]"
-          style={{ background: 'radial-gradient(900px 440px at 50% 118%, rgba(163,230,53,0.16), transparent 65%)' }}
-        />
-        <div className="relative max-w-[1360px] mx-auto px-4 pt-4 space-y-4">
-          {/* Header */}
-          <header className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                {greeting}{firstName ? ', ' : ''}<span className="text-bull-lime">{firstName}</span>
-              </h1>
-              <p className="text-slate-400 text-sm sm:text-base mt-1">Here is your practice portfolio overview. Generated prices, no live exchange execution.</p>
-            </div>
-            <div className="flex flex-wrap gap-2 items-center">
-              <span className="inline-flex items-center gap-2 bg-bull-surface border border-bull-line px-4 py-2 rounded-full text-sm">
-                <span className="h-2 w-2 rounded-full bg-bull-teal" />
-                <span className="text-slate-300">Market open 24/7</span>
-              </span>
-              <span className="bg-bull-surface border border-bull-line px-4 py-2 rounded-full text-sm font-mono font-bold tabular-nums text-slate-200">{indiaTime}</span>
-              <input
-                value={assetSearch}
-                onChange={(e) => setAssetSearch(e.target.value)}
-                placeholder="Search any asset"
-                aria-label="Search any asset"
-                className="bg-bull-surface border border-bull-line rounded-full px-4 py-2 text-sm w-full sm:w-64 focus:outline-none focus:border-bull-lime"
-              />
-            </div>
-          </header>
-
-          {/* Pill tabs */}
-          <div data-top-actions className="flex gap-2 overflow-x-auto pb-1">
-            {[['owned', 'Owned assets (' + ownedRows.length + ')'], ['history', 'Order history'], ['report', 'Report card'], ['pending', 'Pending orders (' + openOrders.length + ')']].map(([key, label]) => (
-              <button key={key} onClick={() => setActivePanel(activePanel === key ? null : key)} className={pill(activePanel === key)}>{label}</button>
-            ))}
-          </div>
-
-          {portfolioError && <div className="p-3 rounded-xl text-sm bg-rose-950/40 border border-rose-900/60 text-rose-300 break-words">Portfolio load error: {portfolioError}</div>}
-          {marketMessage && <div className="p-3 rounded-xl text-sm bg-rose-950/40 border border-rose-900/60 text-rose-300">{marketMessage}</div>}
-
-          {/* Row 1: net worth + news | watchlist | my portfolio */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-start">
-            <div className="lg:col-span-3 flex flex-col gap-4 min-w-0">
-              <div
-                className={card + ' p-5 overflow-hidden'}
-                style={{ backgroundImage: 'radial-gradient(130% 75% at 50% 125%, rgba(163,230,53,0.42), transparent 62%)' }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-400">Net worth</span>
-                  <span className={delta(netReturn >= 0)}>{(returnPct >= 0 ? '↑ ' : '↓ ') + Math.abs(returnPct).toFixed(2) + '%'}</span>
-                </div>
-                <div className="text-3xl font-semibold font-mono tabular-nums text-white mt-2 break-words">{money(netWorth)}</div>
-                <p className="text-xs text-slate-400 mt-1">Started with {money(START_BALANCE)}</p>
-
-                <dl className="mt-4 rounded-2xl bg-bull-surface/70 border border-bull-line divide-y divide-bull-line text-sm">
-                  <div className="flex items-center justify-between gap-2 px-4 py-3">
-                    <dt className="text-slate-400">Holdings value</dt>
-                    <dd className="font-bold font-mono tabular-nums">{money(holdingsValue)}</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 px-4 py-3">
-                    <dt className="text-slate-400">Profit / loss</dt>
-                    <dd className={'font-bold font-mono tabular-nums ' + (netReturn >= 0 ? 'text-bull-teal' : 'text-bull-coral')}>
-                      {(netReturn >= 0 ? '+' : '-') + money(Math.abs(netReturn))}
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="mt-3 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 bg-green-200 border border-green-300">
-                  <div>
-                    <div className="text-sm font-bold" style={{ color: '#14532d' }}>Available cash</div>
-                    <div className="text-xs font-bold" style={{ color: '#166534' }}>Ready to invest</div>
-                  </div>
-                  <div className="text-base font-bold font-mono tabular-nums text-right break-words" style={{ color: '#14532d' }}>{money(realBalance)}</div>
-                </div>
+        <div className="relative max-w-[1560px] mx-auto px-3 sm:px-5 space-y-4">
+          {/* First screen: everything except the graph */}
+          <div className="sim-desk flex flex-col gap-3 py-3">
+            <header className="shrink-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-tight">
+                  {greeting}{firstName ? ', ' : ''}<span className="text-bull-lime">{firstName}</span>
+                </h1>
+                <p className="text-xs text-slate-400">Practice portfolio. Generated prices, no live exchange execution.</p>
               </div>
 
-              <div className={card + ' p-4 sm:p-5'}>
-                <div className="text-base font-semibold mb-2">Market news (simulated)</div>
-                {newsItems.length === 0 ? (
-                  <p className="text-sm text-slate-400">No news for this asset in the last 24 hours.</p>
-                ) : (
-                  newsItems.map((n) => (
-                    <div key={n.id} className="flex gap-3 text-sm py-2 border-b border-bull-line last:border-0">
-                      <span className={'font-black ' + (n.direction > 0 ? 'text-bull-teal' : 'text-bull-coral')}>{n.direction > 0 ? '▲' : '▼'}</span>
-                      <span className="text-slate-200 flex-1">{n.headline}</span>
-                      <span className="text-slate-400 font-mono shrink-0">{new Date(n.time * 1000).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false })}</span>
+              <div data-top-actions className={segment + ' max-w-full overflow-x-auto'}>
+                {[['owned', 'Owned assets', ownedRows.length], ['history', 'Order history', null], ['report', 'Report card', null], ['pending', 'Pending orders', openOrders.length]].map(([key, label, count]) => (
+                  <button key={key} onClick={() => setActivePanel(activePanel === key ? null : key)} className={tabBtn(activePanel === key)}>
+                    {label}
+                    {count !== null && <span className="ml-1.5 rounded-md border border-bull-line bg-bull-surface px-1.5 py-0.5 font-mono text-slate-300">{count}</span>}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <span className="inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-bull-line bg-bull-surface text-xs font-bold text-slate-300">
+                  <span className="h-2 w-2 rounded-full bg-bull-teal" />
+                  Market open 24/7
+                  <span className="border-l border-bull-line pl-2 font-mono tabular-nums">{indiaTime}</span>
+                </span>
+                <input
+                  value={assetSearch}
+                  onChange={(e) => setAssetSearch(e.target.value)}
+                  placeholder="Search any asset"
+                  aria-label="Search any asset"
+                  className="h-9 min-w-0 flex-1 sm:w-56 lg:w-40 2xl:w-56 bg-bull-surface border border-bull-line rounded-xl px-3 text-sm focus:outline-none focus:border-bull-lime"
+                />
+              </div>
+            </header>
+
+            {portfolioError && <div className="shrink-0 px-3 py-2 rounded-xl text-xs bg-rose-950/40 border border-rose-900/60 text-rose-300 break-words">Portfolio load error: {portfolioError}</div>}
+            {marketMessage && <div className="shrink-0 px-3 py-2 rounded-xl text-xs bg-rose-950/40 border border-rose-900/60 text-rose-300">{marketMessage}</div>}
+
+            <section className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-3 lg:flex-1 lg:min-h-0">
+              {/* Column 1: money summary and news */}
+              <div className="lg:col-span-3 flex flex-col gap-3 min-w-0 lg:min-h-0">
+                <div className={card + ' shrink-0 p-4'}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Net worth</span>
+                    <span className={delta(netReturn >= 0)}>{(returnPct >= 0 ? '\u{2191} ' : '\u{2193} ') + Math.abs(returnPct).toFixed(2) + '%'}</span>
+                  </div>
+                  <div className="text-2xl xl:text-3xl font-semibold font-mono tabular-nums text-white mt-1 break-words">{money(netWorth)}</div>
+                  <p className="text-xs text-slate-500">Started with {money(START_BALANCE)}</p>
+                  <dl className="mt-3 divide-y divide-bull-line border-t border-bull-line text-sm">
+                    <div className="flex items-center justify-between gap-2 py-2">
+                      <dt className="text-slate-400">Holdings value</dt>
+                      <dd className="font-bold font-mono tabular-nums">{money(holdingsValue)}</dd>
                     </div>
-                  ))
-                )}
-                <p className="text-xs text-slate-400 mt-2">Invented headlines from a fictional newsroom. News is not advice and does not predict prices.</p>
-              </div>
-            </div>
+                    <div className="flex items-center justify-between gap-2 py-2">
+                      <dt className="text-slate-400">Profit / loss</dt>
+                      <dd className={'font-bold font-mono tabular-nums ' + (netReturn >= 0 ? 'text-bull-teal' : 'text-bull-coral')}>
+                        {(netReturn >= 0 ? '+' : '-') + money(Math.abs(netReturn))}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-bull-lime/50 bg-bull-lime/20 px-3 py-2.5 text-sm">
+                    <span className="font-bold text-white">Available cash</span>
+                    <span className="font-bold font-mono tabular-nums text-white break-words text-right">{money(realBalance)}</span>
+                  </div>
+                </div>
 
-            {/* Watchlist */}
-            <aside className={card + ' lg:col-span-5 p-4 min-w-0'}>
-              <div className="flex justify-between items-center">
-                <span className="text-base font-semibold">Watchlist</span>
-                <span className="text-xs text-bull-lime font-bold">{listAssets.length} assets</span>
+                <div className={card + ' p-4 flex flex-col max-h-80 lg:max-h-none lg:flex-1 lg:min-h-0'}>
+                  <div className="shrink-0 flex items-baseline justify-between gap-2">
+                    <h3 className={heading}>Market news</h3>
+                    <span className="text-xs text-slate-500">Simulated</span>
+                  </div>
+                  <div className="sim-scroll mt-1 flex-1 min-h-0 overflow-y-auto pr-1">
+                    {newsItems.length === 0 ? (
+                      <p className="text-sm text-slate-400 py-2">No news in the last 24 hours.</p>
+                    ) : (
+                      newsItems.map((n) => (
+                        <div key={n.id} className="flex gap-2.5 text-xs py-2.5 border-b border-bull-line last:border-0">
+                          <span className={'font-black ' + (n.direction > 0 ? 'text-bull-teal' : 'text-bull-coral')}>{n.direction > 0 ? '\u{25B2}' : '\u{25BC}'}</span>
+                          <span className="flex-1 leading-relaxed text-slate-200">{n.headline}</span>
+                          <span className="text-slate-500 font-mono shrink-0">{new Date(n.time * 1000).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false })}</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  <p className="shrink-0 pt-2 text-xs text-slate-500">Invented headlines. Not advice, and they do not predict prices.</p>
+                </div>
               </div>
-              <div className="flex gap-1.5 mt-3">
-                {[['ALL', 'All'], ['GAIN', 'Gain'], ['LOSE', 'Lose']].map(([key, label]) => (
-                  <button key={key} onClick={() => setWatchSort(key)} className={tabBtn(watchSort === key)}>{label}</button>
-                ))}
-              </div>
-              <div className="flex gap-1.5 overflow-x-auto py-3">
-                {CATEGORIES.map((category) => (
-                  <button key={category} onClick={() => { setAssetSearch(''); setSelectedCategory(category); }} className={tabBtn(!searchText && selectedCategory === category)}>{category}</button>
-                ))}
-              </div>
-              <div className="max-h-[420px] lg:max-h-[560px] overflow-y-auto pr-1">
-                {listAssets.length === 0 && <p className="text-sm text-slate-400 py-6 text-center">No assets match.</p>}
-                {listAssets.map((asset) => {
-                  const quote = prices[asset.sym];
-                  const holding = realHoldings[asset.sym];
-                  const selected = selectedRealStock === asset.sym;
-                  const down = quote?.changePct?.startsWith('-');
-                  const path = spark(quote?.history);
-                  return (
-                    <button
-                      key={asset.sym}
-                      onClick={() => { setSelectedRealStock(asset.sym); if (asset.category) setSelectedCategory(asset.category); if (orderStage !== 'IDLE') resetOrderDesk(); }}
-                      className={'w-full px-3 py-2.5 text-left flex items-center gap-3 rounded-2xl border my-1 transition-colors ' + (selected ? 'bg-bull-raised border-bull-lime' : 'border-transparent hover:bg-bull-raised')}
-                    >
-                      <span className="h-9 w-9 shrink-0 rounded-full bg-bull-raised border border-bull-line grid place-items-center text-xs font-black">{asset.sym.slice(0, 2)}</span>
-                      <div className="min-w-0 flex-1">
-                        <div className="font-bold text-sm">{asset.sym}</div>
-                        <div className="text-xs text-slate-400 truncate">{asset.name}{holding ? ' · owned ' + holding.shares : ''}</div>
-                      </div>
-                      {path && (
-                        <svg width="60" height="22" viewBox="0 0 60 22" className="shrink-0 hidden sm:block" aria-hidden="true">
-                          <path d={path} fill="none" stroke={down ? 'var(--color-bull-coral)' : 'var(--color-bull-teal)'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1)" />
-                        </svg>
-                      )}
-                      <div className="text-right shrink-0">
-                        <div className="font-mono font-bold text-sm tabular-nums">{quote ? money(quote.price) : loadingPrices ? 'Loading…' : 'Unavailable'}</div>
-                        <div className={'text-xs font-bold font-mono ' + (down ? 'text-bull-coral' : 'text-bull-teal')}>{quote?.changePct || '—'}</div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </aside>
 
-            {/* My portfolio */}
-            <div className="lg:col-span-4 flex flex-col gap-4 min-w-0">
-              <div className={card + ' p-5 min-w-0'}>
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-semibold">My portfolio</h3>
-                <button onClick={() => setActivePanel('owned')} className="text-xs font-bold px-3 py-1.5 rounded-full bg-bull-raised border border-bull-line hover:border-bull-lime">See all</button>
-              </div>
-              {ownedRows.length === 0 ? (
-                <div className="py-6 text-center"><div className="flex justify-center"><Mascot mood="curious" size={96} eager /></div><p className="text-sm text-slate-400 mt-2">Nothing owned yet. Pick an asset and place a practice order.</p></div>
-              ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  {ownedRows.slice(0, 6).map((row) => (
-                    <button key={row.sym} onClick={() => openOwnedAsset(row)} className="text-left bg-bull-raised border border-bull-line rounded-2xl p-3 min-w-0 hover:border-bull-lime transition-colors">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="h-8 w-8 rounded-full bg-bull-surface border border-bull-line grid place-items-center text-xs font-black">{row.sym.slice(0, 2)}</span>
-                        <span className={delta(row.pnl >= 0)}>
-                          {(row.pnlPct >= 0 ? '+' : '') + row.pnlPct.toFixed(2) + '%'}
-                        </span>
-                      </div>
-                      <div className="text-base font-bold font-mono mt-2 truncate">{money(row.value)}</div>
-                      <div className="text-xs text-slate-400 flex justify-between mt-0.5 gap-2"><span className="truncate">{row.sym}</span><span className="shrink-0">Units {row.shares}</span></div>
-                    </button>
+              {/* Column 2: watchlist, six rows on screen and the rest by scrolling */}
+              <aside className={card + ' lg:col-span-5 flex flex-col min-w-0 lg:min-h-0 p-4'}>
+                <div className="shrink-0 flex flex-wrap justify-between items-center gap-2">
+                  <div className="flex items-baseline gap-2">
+                    <h3 className={heading}>Watchlist</h3>
+                    <span className="text-xs text-slate-500">{listAssets.length} assets</span>
+                  </div>
+                  <div className={segment}>
+                    {[['ALL', 'All'], ['GAIN', 'Gain'], ['LOSE', 'Lose']].map(([key, label]) => (
+                      <button key={key} onClick={() => setWatchSort(key)} className={tabBtn(watchSort === key)}>{label}</button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sim-scroll shrink-0 flex gap-1.5 overflow-x-auto py-2">
+                  {CATEGORIES.map((category) => (
+                    <button key={category} onClick={() => { setAssetSearch(''); setSelectedCategory(category); }} className={chip(!searchText && selectedCategory === category)}>{category}</button>
                   ))}
                 </div>
-              )}
-            </div>
-          <aside id="order-desk" className="scroll-mt-24">
-              <div className={card + ' p-5'}>
-                {orderStage === 'IDLE' && (
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-baseline">
-                      <h3 className="text-lg font-semibold">Order ticket</h3>
-                      <span className="text-sm font-black text-bull-lime">{selectedRealStock}</span>
-                    </div>
-                    <div className="text-2xl font-semibold font-mono tabular-nums">
-                      {activeQuote.price ? money(activeQuote.price) : 'Loading price…'}
-                    </div>
-
-                    <div>
-                      <label htmlFor="order-quantity" className="block text-xs font-black uppercase text-slate-300 mb-1.5">
-                        Order size / units
-                      </label>
-                      <input
-                        id="order-quantity"
-                        type="number"
-                        min="0.001"
-                        step="any"
-                        value={realQtyInput}
-                        onChange={(event) => setRealQtyInput(event.target.value)}
-                        className="w-full border border-bull-line rounded-xl px-4 py-3 text-base font-mono font-bold bg-bull-raised focus:outline-none focus:border-bull-lime"
-                      />
-                      {activeQuote.price && Number(realQtyInput) > 0 && (
-                        <div className="text-sm text-slate-400 mt-1.5">
-                          Approx. value <b className="text-slate-200 font-mono">{money(Number(realQtyInput) * activeQuote.price)}</b>
+                <div className="sim-watch">
+                  <div ref={watchRef} className="sim-scroll sim-watch-list">
+                    {listAssets.length === 0 && <p className="text-sm text-slate-400 py-6 text-center">No assets match.</p>}
+                    {listAssets.map((asset) => {
+                      const quote = prices[asset.sym];
+                      const holding = realHoldings[asset.sym];
+                      const selected = selectedRealStock === asset.sym;
+                      const down = quote?.changePct?.startsWith('-');
+                      const path = spark(quote?.history);
+                      return (
+                        <div key={asset.sym} className="sim-watch-row">
+                          <button
+                            onClick={() => { setSelectedRealStock(asset.sym); if (asset.category) setSelectedCategory(asset.category); if (orderStage !== 'IDLE') resetOrderDesk(); }}
+                            aria-pressed={selected}
+                            className={'h-full w-full px-3 text-left flex items-center gap-3 rounded-xl border transition-colors cursor-pointer ' + (selected ? 'bg-bull-raised border-bull-lime' : 'border-transparent hover:bg-bull-raised')}
+                          >
+                            <span className={'h-9 w-9 shrink-0 rounded-lg border grid place-items-center text-xs font-black ' + (selected ? 'bg-bull-lime border-bull-lime text-bull-ink' : 'bg-bull-raised border-bull-line text-slate-300')}>{asset.sym.slice(0, 2)}</span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-bold text-sm text-white truncate">{asset.sym}</span>
+                              <span className="block text-xs text-slate-400 truncate">{asset.name}{holding ? ' \u{B7} owned ' + holding.shares : ''}</span>
+                            </span>
+                            {path && (
+                              <svg width="72" height="22" viewBox="0 0 60 22" preserveAspectRatio="none" className="shrink-0 hidden sm:block lg:hidden xl:block" aria-hidden="true">
+                                <path d={path} fill="none" stroke={down ? 'var(--color-bull-coral)' : 'var(--color-bull-teal)'} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 1)" />
+                              </svg>
+                            )}
+                            <span className="text-right shrink-0 min-w-24">
+                              <span className="block font-mono font-bold text-sm tabular-nums text-white">{quote ? money(quote.price) : loadingPrices ? 'Loading\u{2026}' : 'Unavailable'}</span>
+                              <span className={'block text-xs font-bold font-mono tabular-nums ' + (down ? 'text-bull-coral' : 'text-bull-teal')}>{quote?.changePct || '\u{2014}'}</span>
+                            </span>
+                          </button>
                         </div>
-                      )}
+                      );
+                    })}
+                  </div>
+                </div>
+                <p className="shrink-0 pt-2 text-center text-xs text-slate-500">
+                  {listAssets.length > 6 ? 'Scroll for ' + (listAssets.length - 6) + ' more' : 'All assets shown'}
+                </p>
+              </aside>
+
+              {/* Column 3: portfolio and order ticket */}
+              <div className="lg:col-span-4 flex flex-col gap-3 min-w-0 lg:min-h-0">
+                <div className={card + ' shrink-0 p-4 min-w-0'}>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-baseline gap-2">
+                      <h3 className={heading}>My portfolio</h3>
+                      {ownedRows.length > 0 && <span className="text-xs text-slate-500">{ownedRows.length} assets</span>}
                     </div>
-
-                    {!activeAsset.tradable && (
-                      <p className="text-sm text-amber-300">
-                        View-only index. To invest in it, buy the fund that tracks it (see the ETFs tab).
-                      </p>
-                    )}
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        onClick={() => initiateOrderReview('BUY')}
-                        disabled={!activeAsset.tradable}
-                        className="bg-emerald-700 hover:bg-emerald-600 text-white text-sm uppercase font-black py-3.5 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
-                      >
-                        Buy
-                      </button>
-                      <button
-                        onClick={() => initiateOrderReview('SELL')}
-                        disabled={!activeAsset.tradable}
-                        className="bg-rose-700 hover:bg-rose-600 text-white text-sm uppercase font-black py-3.5 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
-                      >
-                        Sell
-                      </button>
+                    <div className="flex items-center gap-1">
+                      {ownedRows.length > 2 && [[-1, '\u{2039}', 'Scroll portfolio left'], [1, '\u{203A}', 'Scroll portfolio right']].map(([direction, icon, label]) => (
+                        <button key={label} onClick={() => scrollPortfolio(direction)} aria-label={label} className="h-7 w-7 rounded-lg border border-bull-line bg-bull-raised text-slate-300 hover:border-bull-lime cursor-pointer">{icon}</button>
+                      ))}
+                      {ownedRows.length > 0 && <button onClick={() => setActivePanel('owned')} className={chip(false)}>See all</button>}
                     </div>
                   </div>
-                )}
-
-                {orderStage === 'REVIEW' && pendingOrder && (
-                  <div className="space-y-4">
-                    <h3 className="font-semibold text-lg">
-                      {pendingOrder.type} order · {pendingOrder.name}
-                    </h3>
-
-                    <div className="grid grid-cols-2 gap-3 bg-bull-raised border border-bull-line p-4 rounded-xl text-sm">
-                      <div><span className="block text-slate-400">Units</span><b>{pendingOrder.qty}</b></div>
-                      <div><span className="block text-slate-400">Price per unit</span><b>{money(pendingOrder.price)}</b></div>
+                  {ownedRows.length === 0 ? (
+                    <div className="flex items-center gap-3">
+                      <Mascot mood="curious" size={64} eager />
+                      <p className="text-sm text-slate-400">Nothing owned yet. Pick an asset and place a practice order.</p>
                     </div>
-                    {pendingOrder.marketPrice !== undefined && (
-                      <p className="text-xs text-slate-400">
-                        Screen price {money(pendingOrder.marketPrice)}. Your fill price is {money(pendingOrder.price)} because of slippage ({Number(pendingOrder.slippageBps || 0).toFixed(2)}%, about {money(pendingOrder.slippageAmount)} in total). Thin assets and big orders slip more.
-                      </p>
-                    )}
-
-                    <div className="bg-bull-raised border border-bull-line p-4 rounded-xl text-sm space-y-1.5">
-                      <div className="flex justify-between text-slate-300">
-                        <span>Order value</span>
-                        <span>{money(pendingOrder.totalCost)}</span>
-                      </div>
-                      {(pendingOrder.costs?.lines || []).map((line) => (
-                        <div key={line.key} className="flex justify-between text-slate-400">
-                          <span>{line.label}</span>
-                          <span className={line.amount < 0 ? 'text-bull-teal' : ''}>
-                            {line.amount < 0 ? '-' : ''}{money(Math.abs(line.amount))}
+                  ) : (
+                    <div ref={portfolioRef} className="sim-scroll flex gap-2 overflow-x-auto snap-x pb-1.5">
+                      {ownedRows.map((row) => (
+                        <button key={row.sym} onClick={() => openOwnedAsset(row)} className="snap-start shrink-0 w-40 text-left bg-bull-raised border border-bull-line rounded-xl p-3 hover:border-bull-lime transition-colors cursor-pointer">
+                          <span className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-black text-white truncate">{row.sym}</span>
+                            <span className={delta(row.pnl >= 0)}>{(row.pnlPct >= 0 ? '+' : '') + row.pnlPct.toFixed(2) + '%'}</span>
                           </span>
-                        </div>
+                          <span className="block text-sm font-bold font-mono tabular-nums mt-1.5 truncate text-white">{money(row.value)}</span>
+                          <span className="block text-xs text-slate-400">Units {row.shares}</span>
+                        </button>
                       ))}
-                      <div className="flex justify-between border-t border-bull-line pt-1.5 font-black">
-                        <span>{pendingOrder.type === 'BUY' ? 'You pay in total' : 'You receive after charges'}</span>
-                        <span className="text-bull-lime">{money(pendingOrder.cashEffect)}</span>
+                    </div>
+                  )}
+                </div>
+
+                <aside id="order-desk" className={card + ' scroll-mt-20 flex flex-col overflow-hidden lg:flex-1 lg:min-h-0'}>
+                  {orderStage === 'IDLE' && (
+                    <>
+                      <div className="sim-head">
+                        <h3 className={heading}>Order ticket</h3>
+                        <span className="rounded-md bg-bull-lime px-2 py-0.5 text-xs font-black text-bull-ink">{selectedRealStock}</span>
                       </div>
-                      {pendingOrder.intradayQty > 0 && (
-                        <p className="text-xs text-slate-400 pt-1">
-                          {pendingOrder.intradayQty} of these units were bought today, so they are treated as an intraday trade.
-                        </p>
-                      )}
-                      <p className="text-xs text-slate-400 pt-1">
-                        Practice charges for a fictional market. All names and rates are invented. Not real money.
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-amber-300">
-                      This is a simulated practice order, not an order sent to an exchange.
-                    </p>
-
-                    <div className="flex gap-3">
-                      <button
-                        onClick={processAndExecuteOrder}
-                        className="flex-1 bg-emerald-700 hover:bg-emerald-600 text-white py-3 rounded-full text-sm font-black uppercase"
-                      >
-                        Confirm order
-                      </button>
-                      <button
-                        onClick={resetOrderDesk}
-                        className="px-5 bg-bull-raised border border-bull-line rounded-full text-sm font-bold"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {orderStage === 'PROCESSING' && (
-                  <div className="py-10 text-center">
-                    <div className="animate-spin h-10 w-10 border-4 border-bull-lime/20 border-t-bull-lime rounded-full mx-auto mb-4" />
-                    <b className="text-base">{processingStatusText}</b>
-                    <p className="text-sm text-slate-400 mt-2">
-                      Updating the practice portfolio…
-                    </p>
-                  </div>
-                )}
-
-                {orderStage === 'SUCCESS' && executedReceipt && (
-                  <div className="space-y-4">
-                    <div className="text-emerald-300 font-black text-base">
-                      <span className="flex items-center gap-3"><Mascot mood={executedReceipt.xpNote ? 'encouraging' : 'celebrating'} size={64} eager /><span>Simulated order completed · {executedReceipt.orderId}</span></span>
-                    {executedReceipt.xpNote && <p className="mt-2 text-sm font-bold text-amber-200">{executedReceipt.xpNote}</p>}
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 bg-bull-raised border border-bull-line p-4 rounded-xl text-sm">
-                      {[
-                        ['Asset / side', `${executedReceipt.sym} / ${executedReceipt.type}`],
-                        ['Units', executedReceipt.qty],
-                        ['Execution price', money(executedReceipt.price)],
-                        ['Order value', money(executedReceipt.totalCost)],
-                        ['Total charges', (executedReceipt.feesTotal < 0 ? '-' : '') + money(Math.abs(executedReceipt.feesTotal))],
-                        [executedReceipt.type === 'BUY' ? 'Cash paid' : 'Cash received', money(executedReceipt.cashEffect)],
-                        ['Cash remaining', money(executedReceipt.newBalance)],
-                        ['India time', executedReceipt.timestamp],
-                      ].map(([label, value]) => (
-                        <div key={label}>
-                          <span className="block text-slate-400">{label}</span>
-                          <b>{value}</b>
+                      <div className="sim-body space-y-3">
+                        <div>
+                          <p className="text-xs text-slate-400 truncate">{activeAsset.name}</p>
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-2xl font-semibold font-mono tabular-nums text-white">{activeQuote.price ? money(activeQuote.price) : 'Loading price\u{2026}'}</span>
+                            <span className={'text-xs font-bold font-mono ' + (priceUp ? 'text-bull-teal' : 'text-bull-coral')}>{activeQuote.changePct}</span>
+                          </div>
                         </div>
-                      ))}
+                        <div>
+                          <label htmlFor="order-quantity" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Units</label>
+                          <div className="flex gap-1.5">
+                            <input
+                              id="order-quantity"
+                              type="number"
+                              min="0.001"
+                              step="any"
+                              value={realQtyInput}
+                              onChange={(event) => setRealQtyInput(event.target.value)}
+                              className="min-w-0 flex-1 border border-bull-line rounded-xl px-3 py-2 text-base font-mono font-bold bg-bull-raised focus:outline-none focus:border-bull-lime"
+                            />
+                            {[1, 10, 50].map((n) => (
+                              <button key={n} onClick={() => setRealQtyInput(String(n))} className={chip(Number(realQtyInput) === n)}>{n}</button>
+                            ))}
+                          </div>
+                        </div>
+                        <dl className="space-y-1 text-sm">
+                          {[
+                            ['Approx. value', activeQuote.price && Number(realQtyInput) > 0 ? money(Number(realQtyInput) * activeQuote.price) : '-'],
+                            ['Cash available', money(realBalance)],
+                            ['You own', heldUnits + ' units'],
+                          ].map(([label, value]) => (
+                            <div key={label} className="flex justify-between gap-2">
+                              <dt className="text-slate-400">{label}</dt>
+                              <dd className="font-mono font-bold tabular-nums text-slate-200">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {!activeAsset.tradable && (
+                          <p className="text-xs text-amber-300">View-only index. To invest in it, buy the fund that tracks it (see the ETFs tab).</p>
+                        )}
+                      </div>
+                      <div className="sim-foot grid grid-cols-2 gap-2">
+                        <button onClick={() => initiateOrderReview('BUY')} disabled={!activeAsset.tradable || quoteLoading} className={buyButton}>Buy</button>
+                        <button onClick={() => initiateOrderReview('SELL')} disabled={!activeAsset.tradable || quoteLoading} className={sellButton}>Sell</button>
+                      </div>
+                    </>
+                  )}
+
+                  {orderStage === 'REVIEW' && pendingOrder && (
+                    <>
+                      <div className="sim-head">
+                        <h3 className={heading + ' truncate'}>Review: {pendingOrder.name}</h3>
+                        <span className={delta(pendingOrder.type === 'BUY')}>{pendingOrder.type}</span>
+                      </div>
+                      <div className="sim-scroll sim-body space-y-3">
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div className="rounded-xl border border-bull-line bg-bull-raised px-3 py-2"><span className="block text-xs text-slate-400">Units</span><b className="font-mono">{pendingOrder.qty}</b></div>
+                          <div className="rounded-xl border border-bull-line bg-bull-raised px-3 py-2"><span className="block text-xs text-slate-400">Price per unit</span><b className="font-mono">{money(pendingOrder.price)}</b></div>
+                        </div>
+
+                        <div className="text-sm divide-y divide-bull-line">
+                          <div className="flex justify-between gap-3 py-1.5 font-bold text-slate-200">
+                            <span>Order value</span>
+                            <span className="font-mono tabular-nums">{money(pendingOrder.totalCost)}</span>
+                          </div>
+                          {(pendingOrder.costs?.lines || []).map((line) => (
+                            <div key={line.key} className="flex justify-between gap-3 py-1.5 text-slate-400">
+                              <span>{line.label}</span>
+                              <span className={'font-mono tabular-nums shrink-0 ' + (line.amount < 0 ? 'text-bull-teal' : '')}>
+                                {line.amount < 0 ? '-' : ''}{money(Math.abs(line.amount))}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {pendingOrder.marketPrice !== undefined && (
+                          <p className="text-xs text-slate-400">
+                            Screen price {money(pendingOrder.marketPrice)}. Your fill price is {money(pendingOrder.price)} because of slippage ({Number(pendingOrder.slippageBps || 0).toFixed(2)}%, about {money(pendingOrder.slippageAmount)} in total). Thin assets and big orders slip more.
+                          </p>
+                        )}
+                        {pendingOrder.intradayQty > 0 && (
+                          <p className="text-xs text-slate-400">{pendingOrder.intradayQty} of these units were bought today, so they are treated as an intraday trade.</p>
+                        )}
+                        <p className="text-xs text-slate-500">Practice charges for a fictional market. All names and rates are invented. This is a simulated order, not one sent to an exchange.</p>
+                      </div>
+                      <div className="sim-foot space-y-2">
+                        <div className="flex justify-between items-baseline gap-3">
+                          <span className="text-sm font-bold text-slate-300">{pendingOrder.type === 'BUY' ? 'You pay in total' : 'You receive after charges'}</span>
+                          <span className="text-lg font-bold font-mono tabular-nums text-white">{money(pendingOrder.cashEffect)}</span>
+                        </div>
+                        <div className="flex gap-2">
+                          <button onClick={processAndExecuteOrder} className={'flex-1 ' + (pendingOrder.type === 'BUY' ? buyButton : sellButton)}>Confirm {pendingOrder.type === 'BUY' ? 'buy' : 'sale'}</button>
+                          <button onClick={resetOrderDesk} className="px-5 rounded-xl border border-bull-line bg-bull-raised text-sm font-bold cursor-pointer">Cancel</button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {orderStage === 'PROCESSING' && (
+                    <div className="flex-1 grid place-items-center p-6 py-12 text-center">
+                      <div>
+                        <div className="animate-spin h-10 w-10 border-4 border-bull-lime/20 border-t-bull-lime rounded-full mx-auto mb-4" />
+                        <b className="text-sm">{processingStatusText}</b>
+                        <p className="text-xs text-slate-400 mt-2">Updating the practice portfolio{'\u{2026}'}</p>
+                      </div>
                     </div>
+                  )}
 
-                    <button
-                      onClick={resetOrderDesk}
-                      className="w-full bg-bull-lime hover:bg-bull-lime-light text-bull-ink px-5 py-3 rounded-full text-sm font-black uppercase"
-                    >
-                      Done / new order
-                    </button>
-                  </div>
-                )}
-              </div>
-            </aside>
-            </div>
-          </section>
-
-          {/* Row 2: chart | order ticket */}
-          <div className="grid grid-cols-1 gap-4">
-            <section className={card + ' p-4 sm:p-6 min-w-0'}>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
-                <div className="min-w-0">
-                  <div className="text-xs uppercase font-black tracking-wider text-bull-lime">{activeAsset.sector}</div>
-                  <h2 className="text-xl sm:text-2xl font-semibold truncate">{activeAsset.name} <span className="text-slate-400 font-bold text-base">· {selectedRealStock}</span></h2>
-                  <div className="flex items-baseline gap-3 mt-1 flex-wrap">
-                    <span className="text-3xl sm:text-4xl font-semibold font-mono tabular-nums">{activeQuote.price ? money(activeQuote.price) : 'Loading price…'}</span>
-                    <span className={'text-base font-bold font-mono ' + (priceUp ? 'text-bull-teal' : 'text-bull-coral')}>{activeQuote.changePct}</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {[['15m', '15 min'], ['1h', '1 hour'], ['day', 'Day']].map(([key, label]) => (
-                    <button key={key} onClick={() => chooseRange(key)} className={tabBtn(chartRange === key)}>{label}</button>
-                  ))}
-                </div>
-              </div>
-              <PriceChart key={selectedRealStock} history={activeQuote.history} symbol={selectedRealStock} session={session} markers={chartMarkers} />
-              <div className="mt-3 text-xs text-slate-400">
-                {session?.range === '15m' ? 'Last 15 minutes of the simulated market.' : session?.range === '1h' ? 'Last hour of the simulated market.' : "Today's simulated day in India time, 00:00 to 24:00."} A green dot marks a buy and a red x marks a sale. Generated series, not exchange history.
+                  {orderStage === 'SUCCESS' && executedReceipt && (
+                    <>
+                      <div className="sim-head">
+                        <h3 className={heading}>Order completed</h3>
+                        <span className="text-xs font-mono text-slate-400">{executedReceipt.orderId}</span>
+                      </div>
+                      <div className="sim-scroll sim-body space-y-3">
+                        <div className="flex items-center gap-3">
+                          <Mascot mood={executedReceipt.xpNote ? 'encouraging' : 'celebrating'} size={56} eager />
+                          <p className="text-sm font-bold text-emerald-300">Your simulated order went through.</p>
+                        </div>
+                        {executedReceipt.xpNote && <p className="text-xs font-bold text-amber-200">{executedReceipt.xpNote}</p>}
+                        <dl className="text-sm divide-y divide-bull-line">
+                          {[
+                            ['Asset / side', `${executedReceipt.sym} / ${executedReceipt.type}`],
+                            ['Units', executedReceipt.qty],
+                            ['Execution price', money(executedReceipt.price)],
+                            ['Order value', money(executedReceipt.totalCost)],
+                            ['Total charges', (executedReceipt.feesTotal < 0 ? '-' : '') + money(Math.abs(executedReceipt.feesTotal))],
+                            [executedReceipt.type === 'BUY' ? 'Cash paid' : 'Cash received', money(executedReceipt.cashEffect)],
+                            ['Cash remaining', money(executedReceipt.newBalance)],
+                            ['India time', executedReceipt.timestamp],
+                          ].map(([label, value]) => (
+                            <div key={label} className="flex justify-between gap-3 py-1.5">
+                              <dt className="text-slate-400">{label}</dt>
+                              <dd className="font-mono font-bold tabular-nums text-right">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                      <div className="sim-foot">
+                        <button onClick={resetOrderDesk} className="w-full bg-bull-lime hover:bg-bull-lime-light text-bull-ink py-3 rounded-xl text-sm font-bold cursor-pointer">Done, new order</button>
+                      </div>
+                    </>
+                  )}
+                </aside>
               </div>
             </section>
-
-            
           </div>
+
+          {/* Price graph */}
+          <section className={card + ' p-4 sm:p-5 min-w-0'}>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+              <div className="min-w-0">
+                <div className="text-xs uppercase font-bold tracking-wider text-slate-500">{activeAsset.sector}</div>
+                <h2 className="text-lg sm:text-xl font-semibold text-white truncate">{activeAsset.name} <span className="text-slate-400 font-bold text-sm">{'\u{B7}'} {selectedRealStock}</span></h2>
+                <div className="flex items-baseline gap-3 mt-1 flex-wrap">
+                  <span className="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-white">{activeQuote.price ? money(activeQuote.price) : 'Loading price\u{2026}'}</span>
+                  <span className={delta(priceUp)}>{activeQuote.changePct}</span>
+                </div>
+              </div>
+              <div className={segment + ' self-start shrink-0'}>
+                {[['15m', '15 min'], ['1h', '1 hour'], ['day', 'Day']].map(([key, label]) => (
+                  <button key={key} onClick={() => chooseRange(key)} className={tabBtn(chartRange === key)}>{label}</button>
+                ))}
+              </div>
+            </div>
+            <PriceChart key={selectedRealStock} history={activeQuote.history} symbol={selectedRealStock} session={session} markers={chartMarkers} />
+            <div className="mt-3 text-xs text-slate-500">
+              {session?.range === '15m' ? 'Last 15 minutes of the simulated market.' : session?.range === '1h' ? 'Last hour of the simulated market.' : "Today's simulated day in India time, 00:00 to 24:00."} A green dot marks a buy and a red x marks a sale. Generated series, not exchange history.
+            </div>
+          </section>
 
           {/* Row 3: recent orders */}
           <section className={card + ' p-4 sm:p-5'}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-              <h3 className="text-lg font-semibold">Recent orders</h3>
+              <h3 className={heading}>Recent orders</h3>
               <div className="flex gap-2">
-                <input value={orderSearch} onChange={(e) => setOrderSearch(e.target.value)} placeholder="Search asset" aria-label="Search orders" className="bg-bull-raised border border-bull-line rounded-full px-4 py-2 text-sm w-full sm:w-48 focus:outline-none focus:border-bull-lime" />
-                <select value={historyFilter} onChange={(e) => setHistoryFilter(e.target.value)} aria-label="Filter orders" className="bg-bull-raised border border-bull-line rounded-full px-3 py-2 text-sm">
+                <input value={orderSearch} onChange={(e) => setOrderSearch(e.target.value)} placeholder="Search asset" aria-label="Search orders" className="bg-bull-raised border border-bull-line rounded-xl px-3 py-2 text-sm w-full sm:w-48 focus:outline-none focus:border-bull-lime" />
+                <select value={historyFilter} onChange={(e) => setHistoryFilter(e.target.value)} aria-label="Filter orders" className="bg-bull-raised border border-bull-line rounded-xl px-3 py-2 text-sm">
                   <option value="ALL">All</option>
                   <option value="BUY">Buys</option>
                   <option value="SELL">Sells</option>
@@ -1649,9 +1697,9 @@ export default function RealSimulatorPage() {
             {!user ? (
               <p className="text-sm text-slate-400 py-6 text-center">Log in to see your orders.</p>
             ) : recentRows.length === 0 ? (
-              <p className="text-sm text-slate-400 py-6 text-center">{historyLoading ? 'Loading…' : 'No orders yet. Your buys and sells will be listed here.'}</p>
+              <p className="text-sm text-slate-400 py-6 text-center">{historyLoading ? 'Loading\u{2026}' : 'No orders yet. Your buys and sells will be listed here.'}</p>
             ) : (
-              <div className="overflow-x-auto rounded-2xl border border-bull-line">
+              <div className="overflow-x-auto rounded-xl border border-bull-line">
                 <table className="w-full text-sm min-w-[640px]">
                   <thead className="bg-bull-raised text-slate-400 text-xs">
                     <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Status', 'Date'].map((h) => <th key={h} className="text-left font-bold px-4 py-3">{h}</th>)}</tr>
@@ -1674,24 +1722,29 @@ export default function RealSimulatorPage() {
             )}
           </section>
 
-          <div className="rounded-xl border border-amber-900/60 bg-amber-950/20 p-3 text-xs sm:text-sm text-amber-200">
+          <p className="text-center text-xs text-slate-500">
             These are illustrative simulated prices and generated chart points, not verified historical exchange data or investment advice. Every company, currency, fund and index here is fictional.
-          </div>
+          </p>
         </div>
 
         {activePanel && (
           <div
-            className="fixed inset-0 z-40 flex items-end justify-center bg-black/50"
+            className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:p-6"
             onClick={() => setActivePanel(null)}
           >
             <div
-              className="w-full max-w-[900px] max-h-[75vh] overflow-y-auto bg-bull-surface border border-bull-line rounded-t-3xl p-4 sm:p-5 pb-24"
+              role="dialog"
+              aria-modal="true"
+              className="sim-scroll relative w-full max-w-[900px] max-h-[82vh] overflow-y-auto bg-bull-surface border border-bull-line rounded-t-2xl sm:rounded-2xl shadow-2xl px-4 sm:px-5 pb-5"
               onClick={(event) => event.stopPropagation()}
             >
+              <div className="sticky top-0 z-10 -mx-4 sm:-mx-5 mb-3 flex items-center justify-between gap-3 border-b border-bull-line bg-bull-surface px-4 sm:px-5 py-3">
+                <h3 className="text-base font-bold text-white">{{ owned: 'Owned assets', history: 'Order history', report: 'Report card', pending: 'Pending orders' }[activePanel]}</h3>
+                <button onClick={() => setActivePanel(null)} className={chip(false)}>Close</button>
+              </div>
               {activePanel === 'owned' && (
                 <div>
-                  <div className="flex justify-between items-center pb-3 border-b border-bull-line">
-                    <h3 className="font-black text-sm uppercase">Owned assets</h3>
+                  <div className="flex justify-end items-center pb-2">
                     <span className="text-xs text-slate-400">
                       Holdings value {money(holdingsValue)}
                     </span>
@@ -1739,7 +1792,7 @@ export default function RealSimulatorPage() {
                         <button
                           onClick={() => quickSell(row)}
                           disabled={quoteLoading}
-                          className="bg-rose-700 hover:bg-rose-600 text-white text-xs uppercase font-black px-4 py-2.5 rounded-xl disabled:opacity-50"
+                          className="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl disabled:opacity-50 cursor-pointer"
                         >
                           Sell all
                         </button>
@@ -1754,8 +1807,7 @@ export default function RealSimulatorPage() {
 
               {activePanel === 'pending' && (
                 <div data-pending-panel>
-                  <div className="flex justify-between items-center pb-3 border-b border-bull-line">
-                    <h3 className="font-black text-sm uppercase">Pending orders</h3>
+                  <div className="pb-1">
                     <span className="text-xs text-slate-400">Practice money only</span>
                   </div>
 
@@ -1796,14 +1848,14 @@ export default function RealSimulatorPage() {
                     <button
                       onClick={placePendingOrder}
                       disabled={orderBusy || !user}
-                      className="w-full py-2.5 rounded-xl text-xs font-black uppercase bg-bull-lime text-bull-ink disabled:opacity-50"
+                      className="w-full py-2.5 rounded-xl text-xs font-bold bg-bull-lime text-bull-ink disabled:opacity-50"
                     >
                       {orderBusy ? 'Placing...' : 'Place pending order'}
                     </button>
                     {orderNote && <p className="text-xs text-slate-300">{orderNote}</p>}
                   </div>
 
-                  <div className="mt-4 text-xs font-black uppercase text-slate-400">Open orders</div>
+                  <div className="mt-4 text-xs font-bold text-slate-400">Open orders</div>
                   {openOrders.length === 0 && <p className="text-xs text-slate-500 py-3">No open orders.</p>}
                   {openOrders.map((o) => (
                     <div key={o.id} className="flex items-center justify-between gap-2 text-xs py-2 border-b border-bull-line">
@@ -1819,14 +1871,14 @@ export default function RealSimulatorPage() {
                       </div>
                       <button
                         onClick={() => cancelPendingOrder(o.id)}
-                        className="px-3 py-1.5 rounded-xl text-xs font-black uppercase border border-bull-line text-bull-coral"
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold border border-bull-line text-bull-coral"
                       >
                         Cancel
                       </button>
                     </div>
                   ))}
 
-                  <div className="mt-4 text-xs font-black uppercase text-slate-400">Recent results</div>
+                  <div className="mt-4 text-xs font-bold text-slate-400">Recent results</div>
                   {orderRows.filter((o) => o.status !== 'OPEN').length === 0 && <p className="text-xs text-slate-500 py-3">Nothing yet.</p>}
                   {orderRows.filter((o) => o.status !== 'OPEN').slice(0, 10).map((o) => (
                     <div key={o.id} className="flex justify-between gap-2 text-xs py-1.5 text-slate-300">
@@ -1845,8 +1897,7 @@ export default function RealSimulatorPage() {
 
               {activePanel === 'report' && (
                 <div>
-                  <div className="flex justify-between items-center pb-3 border-b border-bull-line">
-                    <h3 className="font-black text-sm uppercase">Report card</h3>
+                  <div className="pb-1">
                     <span className="text-xs text-slate-400">Practice money only</span>
                   </div>
                   {reportError && <p className="text-xs text-rose-300 py-4">{reportError}</p>}
@@ -1865,18 +1916,18 @@ export default function RealSimulatorPage() {
                           ['Orders', report.trades + ' (' + report.buys + ' buys, ' + report.sells + ' sells)', 'text-slate-100'],
                         ].map(([label, value, color]) => (
                           <div key={label} className="bg-bull-raised border border-bull-line rounded-xl p-3">
-                            <div className="text-xs font-black tracking-wider text-slate-500 uppercase">{label}</div>
+                            <div className="text-xs font-semibold text-slate-500">{label}</div>
                             <div className={'text-sm font-black mt-1 font-mono ' + color}>{value}</div>
                           </div>
                         ))}
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-xs">
                         <div className="bg-bull-raised border border-bull-line rounded-xl p-3">
-                          <span className="block text-xs text-slate-500 uppercase font-black">Best sale</span>
+                          <span className="block text-xs text-slate-500 font-semibold">Best sale</span>
                           <b>{report.best ? report.best.sym + '  +' + money(report.best.gain) : '-'}</b>
                         </div>
                         <div className="bg-bull-raised border border-bull-line rounded-xl p-3">
-                          <span className="block text-xs text-slate-500 uppercase font-black">Worst sale</span>
+                          <span className="block text-xs text-slate-500 font-semibold">Worst sale</span>
                           <b>{report.worst ? report.worst.sym + '  -' + money(Math.abs(report.worst.gain)) : '-'}</b>
                         </div>
                       </div>
@@ -1891,14 +1942,13 @@ export default function RealSimulatorPage() {
 
               {activePanel === 'history' && (
                 <div>
-                  <div className="flex justify-between items-center pb-3 border-b border-bull-line gap-3">
-                    <h3 className="font-black text-sm uppercase">Order history</h3>
+                  <div className="flex justify-end items-center pb-2 gap-3">
                     <div className="flex gap-1.5">
                       {[['ALL', 'All'], ['BUY', 'Buys'], ['SELL', 'Sells']].map(([key, label]) => (
                         <button
                           key={key}
                           onClick={() => setHistoryFilter(key)}
-                          className={'text-xs font-black uppercase px-3 py-1.5 rounded-xl ' + (historyFilter === key ? 'bg-bull-lime text-bull-ink' : 'bg-bull-raised text-slate-400 border border-bull-line')}
+                          className={'text-xs font-bold px-3 py-1.5 rounded-xl ' + (historyFilter === key ? 'bg-bull-lime text-bull-ink' : 'bg-bull-raised text-slate-400 border border-bull-line')}
                         >
                           {label}
                         </button>
