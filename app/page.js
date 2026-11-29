@@ -326,7 +326,7 @@ export default function Home() {
   // Days left until modules launch
   const [daysLeft, setDaysLeft] = useState(null);
   useEffect(() => {
-    const target = new Date('2026-11-30T23:59:59+05:30').getTime();
+    const target = new Date('2026-12-02T23:59:59+05:30').getTime();
     setDaysLeft(Math.max(0, Math.ceil((target - Date.now()) / 86400000)));
   }, []);
 
@@ -453,7 +453,7 @@ export default function Home() {
       </span>
       <div className="pt-3 border-t border-bull-line space-y-1.5">
         <div className="flex justify-between text-xs font-black uppercase tracking-wider">
-          <span className="text-slate-400">Expected: 30 Nov 2026</span>
+          <span className="text-slate-400">Expected: 2 Dec 2026</span>
           <span className="text-bull-lime">{daysLeft !== null ? `${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : '...'}</span>
         </div>
         <div className="h-1.5 w-full bg-bull-raised rounded-full overflow-hidden">
@@ -745,7 +745,7 @@ export default function Home() {
           <h2 className="text-3xl font-black tracking-tight text-white font-poppins">Integrated Trading Academy</h2>
           <p className="text-slate-400 text-xs max-w-md mx-auto font-medium">Master tactical market theories through dynamic self-paced sandbox training paths.</p>
           <span className="inline-block mt-2 bg-amber-950/40 border border-amber-900/60 text-amber-300 text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
-            🚧 Modules launching 30 Nov 2026
+            🚧 Modules launching 2 Dec 2026
           </span>
         </div>
 

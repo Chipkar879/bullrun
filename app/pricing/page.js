@@ -16,7 +16,7 @@ const MAX_SELF_SERVE = 1000;
 
 // What the Student Pass includes (edit this list to add or remove items)
 const INDIVIDUAL_FEATURES = [
-  'All 28 modules and 336 submodules',
+  'All 13 modules and 156 submodules',
   'Quizzes and daily practice questions',
   'Volatility Arena matches',
   'Virtual ' + RS + '50,000 trading simulator',
