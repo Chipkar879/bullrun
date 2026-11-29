@@ -1,0 +1,762 @@
+{
+  "id": "mod-13",
+  "title": "Practice Makes Profit: The Bull Run Simulator",
+  "submodules": [
+    {
+      "id": "submod-13-1",
+      "title": "1. Why Practise Before Real Money",
+      "intro": "Can you learn to trade without risking a single rupee?",
+      "content": "\u26a1 MISSION BRIEFING: WHY PRACTISE BEFORE REAL MONEY\nA simulator lets you make mistakes for free. You use practice money, watch prices move and learn how your own mind reacts. The goal is not a high score. The goal is to build habits you can carry into real life, so treat practice money as if it were real. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA simulator can show you a 20% loss in a few minutes, something that might take months in real life, and it costs you nothing.\n\n\u26a1 FINANCIAL INTEL: WHAT A SIMULATOR TEACHES\n\u2022 How to place orders and read prices.\n\u2022 How gains and losses change your net worth.\n\u2022 How you react when prices fall.\n\u2022 Which habits help and which habits hurt.\n\n\u26a1 FINANCIAL INTEL: WHAT A SIMULATOR CANNOT TEACH\n\u2022 The real stress of losing money you earned.\n\u2022 Real charges and tax, unless the simulator adds them.\n\u2022 Guaranteed results, because practice success never promises future profit.\n\n\u26a1 FINANCIAL INTEL: PRACTISE LIKE IT IS REAL\n\u2022 Set a goal before each session.\n\u2022 Write down why you made each trade.\n\u2022 Review your mistakes, not only your wins.\n\u2022 Never copy a risky habit just because the money is pretend.\n\n\ud83c\udf55 MINI CASE: THE PRETEND LOSS\nMeera starts with \u20b91,00,000 of fictional practice money and puts all of it in one share. The share falls 20%, so she loses \u20b920,000 and has \u20b980,000 left. To get back to \u20b91,00,000 she needs a gain of 20,000 \u00f7 80,000 = 25%. Aarav says it is only pretend money. Meera replies that the lesson is real: a 20% fall needs a 25% rise to recover.\n\n\ud83e\uddea TRY IT: FIND THE RECOVERY\nA fictional practice account of \u20b91,00,000 falls 10%. How much is left, and what gain is needed to get back to the start?\n(Answer: left = \u20b990,000. Gain needed = 10,000 \u00f7 90,000 = about 11.1%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nPractise to build habits, not to chase a score. Losses need bigger gains to recover, so protect your money even when it is pretend.",
+      "quiz": [
+        {
+          "question": "What is the main goal of practising on a simulator?",
+          "options": [
+            "To build good habits without risking real money",
+            "To guarantee profit later",
+            "To win every single trade",
+            "To avoid learning the rules"
+          ],
+          "correctIndex": 0,
+          "explanation": "Habits are what carry over to real life."
+        },
+        {
+          "question": "A \u20b91,00,000 account falls 20%. How much is left?",
+          "options": [
+            "\u20b980,000",
+            "\u20b920,000",
+            "\u20b91,20,000",
+            "\u20b990,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "1,00,000 - 20,000 = \u20b980,000."
+        },
+        {
+          "question": "After a 20% fall, what gain is needed to get back to the start?",
+          "options": [
+            "20%",
+            "40%",
+            "25%",
+            "10%"
+          ],
+          "correctIndex": 2,
+          "explanation": "20,000 \u00f7 80,000 = 25%."
+        },
+        {
+          "question": "What can a simulator not fully teach?",
+          "options": [
+            "How to read a price",
+            "How gains change net worth",
+            "How to write down a reason for a trade",
+            "The real stress of losing your own money"
+          ],
+          "correctIndex": 3,
+          "explanation": "Pretend money never feels quite like real money."
+        },
+        {
+          "question": "How should you treat practice money?",
+          "options": [
+            "As free money to gamble with",
+            "As something to ignore",
+            "As if it were real, to build good habits",
+            "As a prize to spend"
+          ],
+          "correctIndex": 2,
+          "explanation": "Habits form the same way whether the money is real or not."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-2",
+      "title": "2. Meet the Arena",
+      "intro": "What does a match in the Arena look like?",
+      "content": "\u26a1 MISSION BRIEFING: MEET THE ARENA\nThe Arena is the Bull Run speed-trading game. You get \u20b91,00,000 of practice money and 30 game days to grow it. You trade 12 fictional companies from 6 sectors, against 4 computer rivals. You choose Classic, with 60 seconds per game day, or Fast, with 30 seconds per day. All prices are made up for practice and are not live exchange data. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nIn Fast mode, a whole month of market life passes in just 15 minutes.\n\n\u26a1 FINANCIAL INTEL: THE SETUP\n\u2022 Start money: \u20b91,00,000.\n\u2022 30 game days in every match.\n\u2022 12 companies, 2 in each of 6 sectors: Technology, Banking, Energy, Pharma, Auto and Consumer.\n\u2022 4 computer rivals trade alongside you.\n\n\u26a1 FINANCIAL INTEL: THE TWO MODES\n\u2022 Classic: 60 seconds per day, so 30 x 60 = 1,800 seconds = 30 minutes.\n\u2022 Fast: 30 seconds per day, so 30 x 30 = 900 seconds = 15 minutes.\n\u2022 It is the same market, but Fast gives you half the time to think.\n\n\u26a1 FINANCIAL INTEL: WHICH ONE TO PICK\n\u2022 Start with Classic to learn at a calm pace.\n\u2022 Use Fast to test how you decide under time pressure.\n\u2022 If you leave a match early, it is not saved.\n\n\ud83c\udf55 MINI CASE: TWO FIRST MATCHES\nIn a fictional story, Aarav picks Fast for his first match and panics, buying five companies in the first minute. Meera picks Classic and spends the first game day just reading the company cards. She trades only after she understands what she is looking at. Both reach day 30, but Meera made far fewer rushed trades.\n\n\ud83e\uddea TRY IT: FIND THE LENGTH\nHow many minutes does a Classic match last? How many does a Fast match last?\n(Answer: Classic = 30 x 60 = 1,800 seconds = 30 minutes. Fast = 30 x 30 = 900 seconds = 15 minutes.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nThe Arena gives you practice money, 30 game days, 12 companies and two speeds. Learn at a calm pace first, then test yourself under pressure.",
+      "quiz": [
+        {
+          "question": "How much practice money do you start with in the Arena?",
+          "options": [
+            "\u20b910,000",
+            "\u20b91,00,000",
+            "\u20b950,000",
+            "\u20b91,00,00,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Every match starts with \u20b91,00,000."
+        },
+        {
+          "question": "How many companies can you trade in the Arena?",
+          "options": [
+            "12",
+            "6",
+            "10",
+            "30"
+          ],
+          "correctIndex": 0,
+          "explanation": "2 companies in each of 6 sectors makes 12."
+        },
+        {
+          "question": "How long does a Classic match last?",
+          "options": [
+            "15 minutes",
+            "60 minutes",
+            "30 minutes",
+            "5 minutes"
+          ],
+          "correctIndex": 2,
+          "explanation": "30 days x 60 seconds = 1,800 seconds = 30 minutes."
+        },
+        {
+          "question": "How many seconds does one game day last in Fast mode?",
+          "options": [
+            "60",
+            "10",
+            "30",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanation": "Fast mode uses 30 seconds per game day."
+        },
+        {
+          "question": "Which of these is a sector in the Arena?",
+          "options": [
+            "Pharma",
+            "Gold",
+            "Cricket",
+            "Gaming"
+          ],
+          "correctIndex": 0,
+          "explanation": "The six sectors are Technology, Banking, Energy, Pharma, Auto and Consumer."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-3",
+      "title": "3. Reading a Company Card",
+      "intro": "What do the numbers on a company card tell you?",
+      "content": "\u26a1 MISSION BRIEFING: READING A COMPANY CARD\nEach company card shows a short code, the price, the change since the previous close, a small price chart and whether you own shares. Learning to read a card quickly is your first skill. Tap a card to open the full window, with a bigger chart, a short description and exact-quantity trading. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA one-second look at a card can tell you the price, the trend and your own profit.\n\n\u26a1 FINANCIAL INTEL: THE CARD\n\u2022 Ticker: a short code, such as NVS for Nova Systems.\n\u2022 Price: the latest price, updated every few seconds.\n\u2022 Day change: the percent difference from the previous close.\n\u2022 Chart: the recent path of the price.\n\u2022 Owned line: how many shares you hold and your gain or loss.\n\n\u26a1 FINANCIAL INTEL: THE MATHS\n\u2022 Day change % = (price - previous close) \u00f7 previous close x 100.\n\u2022 Gain on a holding = (price - your average buy price) x shares.\n\u2022 Net worth = cash + the value of all your shares.\n\n\u26a1 FINANCIAL INTEL: COMMON MISTAKES\n\u2022 Judging a company by one green day.\n\u2022 Ignoring your own average buy price.\n\u2022 Forgetting that a small chart can make tiny moves look huge.\n\n\ud83c\udf55 MINI CASE: THE CARD CHECK\nMeera sees fictional Volt Motors at \u20b92,250, against a previous close of \u20b92,200. The change is 50 \u00f7 2,200 x 100 = about 2.27%. She owns 10 shares bought at an average of \u20b92,100, so her gain is (2,250 - 2,100) x 10 = \u20b91,500.\n\n\ud83e\uddea TRY IT: READ THE CARD\nA fictional share is at \u20b91,050 and its previous close was \u20b91,000. What is the day change? You own 20 shares at an average of \u20b9980. What is your gain?\n(Answer: day change = 50 \u00f7 1,000 x 100 = 5%. Gain = (1,050 - 980) x 20 = \u20b91,400.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nA card shows price, day change, chart and your holding. Use the formulas to check the numbers rather than trusting how a chart looks.",
+      "quiz": [
+        {
+          "question": "The day change on a card compares the price with what?",
+          "options": [
+            "The price a year ago",
+            "Your cash",
+            "The rivals\u2019 scores",
+            "The previous close"
+          ],
+          "correctIndex": 3,
+          "explanation": "Day change is measured against the previous close."
+        },
+        {
+          "question": "A share is at \u20b91,050 and the previous close was \u20b91,000. What is the day change?",
+          "options": [
+            "0.5%",
+            "50%",
+            "5%",
+            "10%"
+          ],
+          "correctIndex": 2,
+          "explanation": "(1,050 - 1,000) \u00f7 1,000 x 100 = 5%."
+        },
+        {
+          "question": "You own 20 shares bought at an average of \u20b9980. The price is \u20b91,050. What is your gain?",
+          "options": [
+            "\u20b91,400",
+            "\u20b970",
+            "\u20b91,050",
+            "\u20b919,600"
+          ],
+          "correctIndex": 0,
+          "explanation": "(1,050 - 980) x 20 = \u20b91,400."
+        },
+        {
+          "question": "How do you work out net worth?",
+          "options": [
+            "Only your cash",
+            "Only your shares",
+            "Cash plus the value of all your shares",
+            "Your best trade"
+          ],
+          "correctIndex": 2,
+          "explanation": "Net worth counts both cash and holdings."
+        },
+        {
+          "question": "A small chart looks dramatic. What should you check?",
+          "options": [
+            "Nothing, trust the shape",
+            "The actual price and percent change",
+            "The colour of the card",
+            "What the rivals are doing"
+          ],
+          "correctIndex": 1,
+          "explanation": "Small charts can exaggerate small moves, so check the numbers."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-4",
+      "title": "4. Buy Size and Position Sizing",
+      "intro": "How much should you put into one company?",
+      "content": "\u26a1 MISSION BRIEFING: BUY SIZE AND POSITION SIZING\nBefore you press Buy, decide how much. The Arena offers buy sizes of 25%, 50% and MAX of your cash, and an exact units box in the company window. How much you put into one idea matters as much as which company you pick. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nIf all your money is in one share, a 10% fall costs you 10% of everything.\n\n\u26a1 FINANCIAL INTEL: THE BUY SIZES\n\u2022 25% of cash: a measured first step.\n\u2022 50% of cash: a strong bet.\n\u2022 MAX: all your cash on one buy.\n\u2022 Units box: choose an exact number of shares.\n\n\u26a1 FINANCIAL INTEL: POSITION SIZING\n\u2022 Position size means the money you put into one company.\n\u2022 Smaller positions mean one mistake hurts less.\n\u2022 You can add more later if the idea is working.\n\n\u26a1 FINANCIAL INTEL: WHOLE SHARES\n\u2022 You can only buy whole shares.\n\u2022 Shares = money to spend \u00f7 price, rounded down.\n\n\ud83c\udf55 MINI CASE: MEASURED OR MAX\nMeera has \u20b91,00,000 and chooses 25%, which is \u20b925,000. A fictional share costs \u20b91,450. 25,000 \u00f7 1,450 = 17.2, so she buys 17 shares for 17 x 1,450 = \u20b924,650. Aarav chooses MAX and buys 68 shares for \u20b998,600. If the share falls 10%, Aarav loses \u20b99,860 while Meera loses \u20b92,465.\n\n\ud83e\uddea TRY IT: COUNT THE SHARES\nYou have \u20b960,000 and buy 50% of it in a share priced at \u20b9700. How many shares do you get, and what do they cost?\n(Answer: 50% of 60,000 = \u20b930,000. 30,000 \u00f7 700 = 42.86, so 42 shares costing 42 x 700 = \u20b929,400.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nDecide your position size before you buy. Smaller positions let you survive mistakes and keep learning.",
+      "quiz": [
+        {
+          "question": "What is 25% of \u20b91,00,000?",
+          "options": [
+            "\u20b92,500",
+            "\u20b950,000",
+            "\u20b975,000",
+            "\u20b925,000"
+          ],
+          "correctIndex": 3,
+          "explanation": "1,00,000 x 0.25 = \u20b925,000."
+        },
+        {
+          "question": "With \u20b925,000 and a share price of \u20b91,450, how many whole shares can you buy?",
+          "options": [
+            "18",
+            "25",
+            "16",
+            "17"
+          ],
+          "correctIndex": 3,
+          "explanation": "25,000 \u00f7 1,450 = 17.2, rounded down to 17."
+        },
+        {
+          "question": "What does the MAX buy size do?",
+          "options": [
+            "Buys one share",
+            "Sells everything",
+            "Uses all your cash on that buy",
+            "Doubles your money"
+          ],
+          "correctIndex": 2,
+          "explanation": "MAX puts all available cash into one purchase."
+        },
+        {
+          "question": "Why are smaller positions safer?",
+          "options": [
+            "One mistake hurts less",
+            "They never lose money",
+            "They are free",
+            "Prices rise faster"
+          ],
+          "correctIndex": 0,
+          "explanation": "A smaller position limits the damage of any single idea."
+        },
+        {
+          "question": "You have \u20b960,000 and buy 50% in a share at \u20b9700. How many shares?",
+          "options": [
+            "43",
+            "30",
+            "42",
+            "85"
+          ],
+          "correctIndex": 2,
+          "explanation": "30,000 \u00f7 700 = 42.86, rounded down to 42."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-5",
+      "title": "5. Reading the News",
+      "intro": "How do headlines move prices?",
+      "content": "\u26a1 MISSION BRIEFING: READING THE NEWS\nIn the Arena, headlines arrive at random moments with no warning, just like real life. Some are about one company, some about a sector and some about the whole market. A headline tells you the direction but not exactly how far or how fast prices will move. Your job is to read, think and decide. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nIn real markets, prices can react within moments of important news.\n\n\u26a1 FINANCIAL INTEL: THREE KINDS OF NEWS\n\u2022 Company news: one company, usually the biggest move, such as a record profit.\n\u2022 Sector news: every company in one sector, usually a smaller move.\n\u2022 Market news: all companies at once, usually the smallest move for each.\n\n\u26a1 FINANCIAL INTEL: AFTER THE HEADLINE\n\u2022 Part of the move can happen quickly.\n\u2022 The rest can follow over the next stretch of the day.\n\u2022 The reaction is not guaranteed. Prices can rise less than expected, or even fall after good news, when the news was already expected.\n\n\u26a1 FINANCIAL INTEL: A SIMPLE DECISION ROUTINE\n\u2022 Who does this headline affect?\n\u2022 Is it good or bad for them?\n\u2022 Has the price already moved?\n\u2022 How much am I willing to risk on this idea?\n\n\ud83c\udf55 MINI CASE: THE CONTRACT HEADLINE\nA fictional headline says Nova Systems wins a big new contract. The price jumps 2% at once to \u20b91,020. Meera buys at \u20b91,020. Later the price reaches \u20b91,050, a gain of \u20b930 per share, which is 30 \u00f7 1,020 = about 2.9%. On a different headline, the price barely moves, and she learns that news does not guarantee a result.\n\n\ud83e\uddea TRY IT: SECTOR GAIN\nA fictional headline about falling interest rates lifts a banking share you hold by 4%. You have \u20b920,000 in it. What is your gain? Would the same headline move every sector equally?\n(Answer: gain = 0.04 x 20,000 = \u20b9800. No. Sector news mainly moves companies in that sector, while market news moves all of them.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nRead who a headline affects and which way it points, then check the price before acting. News does not guarantee a result.",
+      "quiz": [
+        {
+          "question": "Which kind of news can affect every company at once?",
+          "options": [
+            "Company news",
+            "Market news",
+            "Sector news",
+            "No news can"
+          ],
+          "correctIndex": 1,
+          "explanation": "Market news hits the whole market."
+        },
+        {
+          "question": "Does good news guarantee a price rise?",
+          "options": [
+            "No, the reaction can be smaller or even the opposite",
+            "Yes, always",
+            "Yes, but only on Mondays",
+            "Yes, for banks only"
+          ],
+          "correctIndex": 0,
+          "explanation": "Prices may already expect the news."
+        },
+        {
+          "question": "You bought at \u20b91,020 and the price is now \u20b91,050. What is the gain per share?",
+          "options": [
+            "\u20b920",
+            "\u20b950",
+            "\u20b9300",
+            "\u20b930"
+          ],
+          "correctIndex": 3,
+          "explanation": "1,050 - 1,020 = \u20b930."
+        },
+        {
+          "question": "What should you ask first when a headline appears?",
+          "options": [
+            "How loud is the alert?",
+            "What is the rivals\u2019 score?",
+            "Can I borrow more money?",
+            "Who does it affect?"
+          ],
+          "correctIndex": 3,
+          "explanation": "Knowing who is affected tells you what to look at."
+        },
+        {
+          "question": "A holding of \u20b920,000 rises 4%. What is the gain?",
+          "options": [
+            "\u20b980",
+            "\u20b94,000",
+            "\u20b98,000",
+            "\u20b9800"
+          ],
+          "correctIndex": 3,
+          "explanation": "0.04 x 20,000 = \u20b9800."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-6",
+      "title": "6. Spreading Risk Across Sectors",
+      "intro": "What if the news hits the sector you are all in?",
+      "content": "\u26a1 MISSION BRIEFING: SPREADING RISK ACROSS SECTORS\nThe Arena has 2 companies in each of 6 sectors. Sector news moves both companies in that sector at the same time, so owning both does not protect you much. Spreading your money across sectors spreads out the risk. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nTwo companies in the same sector can feel like two separate bets, yet often react to the same headline.\n\n\u26a1 FINANCIAL INTEL: THE SIX SECTORS\n\u2022 Technology: software and cloud services.\n\u2022 Banking: banks and lenders.\n\u2022 Energy: oil, gas and green power.\n\u2022 Pharma: medicines and health.\n\u2022 Auto: cars and two-wheelers.\n\u2022 Consumer: shops and daily needs.\n\n\u26a1 FINANCIAL INTEL: THE IDEA\n\u2022 Different sectors react to different news.\n\u2022 A fall in one sector can be softened by the others.\n\u2022 Spreading does not remove risk. It reduces the damage from any one event.\n\n\u26a1 FINANCIAL INTEL: PUTTING IT TO WORK\n\u2022 If you hold several shares, try to cover 3 or more sectors.\n\u2022 Avoid putting too large a share of your money into one company.\n\u2022 Review your mix after every big headline.\n\n\ud83c\udf55 MINI CASE: ONE SECTOR OR SIX\nMeera invests \u20b960,000. In Plan A, all of it is in two banking companies. A fictional headline says bad loans are rising, and banking falls 5%, so she loses 0.05 x 60,000 = \u20b93,000. In Plan B, she puts \u20b910,000 in each of the six sectors. Only banking falls 5%, so she loses 0.05 x 10,000 = \u20b9500.\n\n\ud83e\uddea TRY IT: SPREAD THE LOSS\nYou put \u20b990,000 equally into 3 sectors, which is \u20b930,000 each. One sector falls 10% and the others stay flat. What is the loss, and what would it have been with all \u20b990,000 in that sector?\n(Answer: loss = 0.10 x 30,000 = \u20b93,000, about 3.3% of the total. With everything in that sector it would be 0.10 x 90,000 = \u20b99,000.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nSector news moves companies together. Spreading money across sectors limits the damage when one sector has a bad day.",
+      "quiz": [
+        {
+          "question": "How many companies are there in each Arena sector?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "12"
+          ],
+          "correctIndex": 1,
+          "explanation": "There are 2 companies in each of 6 sectors."
+        },
+        {
+          "question": "Whom does sector news mainly affect?",
+          "options": [
+            "Only one company",
+            "The companies in that sector",
+            "Every company equally",
+            "Nobody"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sector news moves the companies in that sector together."
+        },
+        {
+          "question": "\u20b960,000 sits in banking and the sector falls 5%. What is the loss?",
+          "options": [
+            "\u20b9500",
+            "\u20b93,000",
+            "\u20b95,000",
+            "\u20b9300"
+          ],
+          "correctIndex": 1,
+          "explanation": "0.05 x 60,000 = \u20b93,000."
+        },
+        {
+          "question": "\u20b910,000 is in banking among six equal sector holdings, and banking falls 5%. What is the loss?",
+          "options": [
+            "\u20b9500",
+            "\u20b93,000",
+            "\u20b95,000",
+            "\u20b950"
+          ],
+          "correctIndex": 0,
+          "explanation": "0.05 x 10,000 = \u20b9500."
+        },
+        {
+          "question": "What does spreading across sectors do?",
+          "options": [
+            "Removes all risk",
+            "Guarantees profit",
+            "Raises every price",
+            "Reduces the damage from a single event"
+          ],
+          "correctIndex": 3,
+          "explanation": "Risk stays, but one event hurts less."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-7",
+      "title": "7. The Costs the Simulator Skips",
+      "intro": "Does a simulator profit survive real-life charges?",
+      "content": "\u26a1 MISSION BRIEFING: THE COSTS THE SIMULATOR SKIPS\nThe Arena does not charge brokerage, STT or tax. Real trading does, as you saw in Module 12. A strategy that makes many tiny trades can look great in the Arena and disappoint in real life, so always ask what a result would be after costs. Tax rules change often, so rates here are as of late 2026 and you should always check the latest rules or ask a qualified tax professional. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nTwenty small round trips, each costing \u20b9300, quietly add up to \u20b96,000.\n\n\u26a1 FINANCIAL INTEL: WHAT THE ARENA SKIPS\n\u2022 Brokerage and other charges.\n\u2022 Securities Transaction Tax (STT).\n\u2022 Capital gains tax.\n\u2022 Real-world gaps between the price you see and the price you get.\n\n\u26a1 FINANCIAL INTEL: COST MATHS\n\u2022 Total cost = number of round trips x cost per round trip.\n\u2022 Break-even % = round-trip charges \u00f7 amount invested x 100.\n\u2022 Costs apply to winners and losers alike.\n\n\u26a1 FINANCIAL INTEL: HOW TO PRACTISE HONESTLY\n\u2022 Pretend each round trip costs \u20b9300 and subtract it at the end.\n\u2022 Prefer fewer, better-reasoned trades.\n\u2022 Judge yourself on net results, not gross.\n\n\ud83c\udf55 MINI CASE: THE BUSY TRADER\nAarav makes 24 round trips in one Classic match and ends with a gain of \u20b99,000. With a pretend cost of \u20b9300 per round trip, his costs are 24 x 300 = \u20b97,200, so his net gain is only 9,000 - 7,200 = \u20b91,800. Meera makes 6 round trips and gains \u20b96,000. Her costs are 6 x 300 = \u20b91,800, so her net gain is \u20b94,200.\n\n\ud83e\uddea TRY IT: GROSS TO NET\nA fictional match gain is \u20b912,000 over 10 round trips costing \u20b9300 each. Short-term capital gains tax of 20% applies to what is left after costs. What is the net result?\n(Answer: costs = 10 x 300 = \u20b93,000. Left = 12,000 - 3,000 = \u20b99,000. Tax = 0.20 x 9,000 = \u20b91,800. Net = 9,000 - 1,800 = \u20b97,200.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nThe Arena skips real charges and tax. Count costs yourself, and remember that frequent trading needs bigger moves just to break even.",
+      "quiz": [
+        {
+          "question": "Which of these does the Arena not charge?",
+          "options": [
+            "Nothing, it charges everything",
+            "Only a fee at the start",
+            "Only a fee at the end",
+            "Brokerage and tax"
+          ],
+          "correctIndex": 3,
+          "explanation": "The Arena has no brokerage, STT or tax."
+        },
+        {
+          "question": "24 round trips cost \u20b9300 each. What is the total cost?",
+          "options": [
+            "\u20b97,200",
+            "\u20b93,600",
+            "\u20b9720",
+            "\u20b912,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "24 x 300 = \u20b97,200."
+        },
+        {
+          "question": "Aarav gains \u20b99,000 and pretend costs are \u20b97,200. What is his net gain?",
+          "options": [
+            "\u20b916,200",
+            "\u20b99,000",
+            "\u20b97,200",
+            "\u20b91,800"
+          ],
+          "correctIndex": 3,
+          "explanation": "9,000 - 7,200 = \u20b91,800."
+        },
+        {
+          "question": "Round-trip costs are \u20b9300 on \u20b950,000. What is the break-even?",
+          "options": [
+            "6%",
+            "0.6%",
+            "3%",
+            "0.06%"
+          ],
+          "correctIndex": 1,
+          "explanation": "300 \u00f7 50,000 x 100 = 0.6%."
+        },
+        {
+          "question": "Why can a many-trade strategy look better in a simulator than in real life?",
+          "options": [
+            "Real prices are always lower",
+            "The simulator skips real charges and tax",
+            "Real markets are closed",
+            "Simulators are always right"
+          ],
+          "correctIndex": 1,
+          "explanation": "Real costs eat into frequent traders\u2019 results."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-8",
+      "title": "8. Missions, Score and Trophies",
+      "intro": "How does the Arena turn practice into goals?",
+      "content": "\u26a1 MISSION BRIEFING: MISSIONS, SCORE AND TROPHIES\nEach match gives you 3 random missions, such as owning shares in 4 companies at once or buying soon after good news. Your score comes from your net worth and the missions you finish. At the end you get a grade, and you may unlock trophies in your cabinet. Use them as drills, never as a reason to take wild risks. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nThe same mission list can teach diversification in one match and news reading in the next.\n\n\u26a1 FINANCIAL INTEL: THE SCORE\n\u2022 Score = net worth \u00f7 \u20b91,00,000 x 1,000, rounded.\n\u2022 Add 400 points for each mission you finish.\n\u2022 Example: a net worth of \u20b91,12,000 gives 1,120 points before missions.\n\n\u26a1 FINANCIAL INTEL: GRADES AND TROPHIES\n\u2022 Grades run S, A, B, C and D, and they depend on your net worth.\n\u2022 S needs a gain of 25% or more, A 12% or more, B 4% or more, C from a 3% loss up to just under a 4% gain, and D below that.\n\u2022 There are 8 trophies to collect, such as First Trade, In The Green and Mission Master.\n\n\u26a1 FINANCIAL INTEL: USING MISSIONS WELL\n\u2022 Pick the mission that matches the skill you are practising.\n\u2022 Do not break your own risk rules just to finish a mission.\n\u2022 Missions are drills. The real goal is better habits.\n\n\ud83c\udf55 MINI CASE: SCORE VERSUS GRADE\nMeera ends with \u20b91,12,000 and finishes 2 missions, so her score is 1,120 + 800 = 1,920, and her grade is A. Aarav ends with \u20b91,03,000 and finishes 3 missions, so his score is 1,030 + 1,200 = 2,230 and his grade is C. His score is higher, but his grade shows that his trading results were weaker.\n\n\ud83e\uddea TRY IT: WORK OUT THE SCORE\nA fictional match ends with a net worth of \u20b91,08,000 and 1 mission finished. What is the score, and what is the grade?\n(Answer: score = 1,080 + 400 = 1,480. A gain of 8% is at least 4% but under 12%, so the grade is B.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nMissions add bonus points and grades follow your net worth. Use them to practise skills, not to chase points at any risk.",
+      "quiz": [
+        {
+          "question": "How many points does each finished mission add?",
+          "options": [
+            "40",
+            "400",
+            "100",
+            "1,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each mission adds 400 points."
+        },
+        {
+          "question": "What is the score from net worth alone for \u20b91,12,000?",
+          "options": [
+            "1,120",
+            "112",
+            "11,200",
+            "1,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "1,12,000 \u00f7 1,00,000 x 1,000 = 1,120."
+        },
+        {
+          "question": "A net worth of \u20b91,08,000 earns which grade?",
+          "options": [
+            "B",
+            "S",
+            "A",
+            "D"
+          ],
+          "correctIndex": 0,
+          "explanation": "An 8% gain is at least 4% but under 12%."
+        },
+        {
+          "question": "How many missions do you get each match?",
+          "options": [
+            "1",
+            "5",
+            "10",
+            "3"
+          ],
+          "correctIndex": 3,
+          "explanation": "Every match has 3 random missions."
+        },
+        {
+          "question": "Why should you not break your risk rules for a mission?",
+          "options": [
+            "Missions are not real",
+            "The goal is better habits, not just points",
+            "Rules are for rivals only",
+            "Missions cost money"
+          ],
+          "correctIndex": 1,
+          "explanation": "A mission is practice, not a reason to take wild risks."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-9",
+      "title": "9. Learning From the Rivals",
+      "intro": "What can four computer rivals teach you?",
+      "content": "\u26a1 MISSION BRIEFING: LEARNING FROM THE RIVALS\nFour rivals play every match. Steady Sam spreads money across all 12 companies. Bold Bhavna backs just three. Sector Sid picks one sector. News Nina reacts to headlines after a short delay. Each plays a different style, and the Live standings show where you stand. Studying them is part of the practice. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA bold style can finish near the top in one match and near the bottom in the next, because it carries more risk.\n\n\u26a1 FINANCIAL INTEL: THE RIVALS\n\u2022 Steady Sam: spreads across every company.\n\u2022 Bold Bhavna: concentrates on three companies.\n\u2022 Sector Sid: puts money into one sector.\n\u2022 News Nina: buys or sells after company and sector headlines.\n\n\u26a1 FINANCIAL INTEL: WHAT TO LEARN FROM THEM\n\u2022 Spreading, like Sam, tends to give steadier results.\n\u2022 Concentrating, like Bhavna or Sid, swings more in both directions.\n\u2022 Reacting to news, like Nina, can pay, but only if you act quickly and wisely.\n\n\u26a1 FINANCIAL INTEL: COMPARING FAIRLY\n\u2022 Compare returns, not only rupees.\n\u2022 Return % = (final worth - start) \u00f7 start x 100.\n\u2022 One match is a small sample, so do not judge a style after one game.\n\u2022 Do not copy a leader\u2019s risk without understanding it.\n\n\ud83c\udf55 MINI CASE: LOOKING AT NINA\nMeera finishes with \u20b91,06,000 and News Nina finishes with \u20b91,09,000. Meera\u2019s return is 6% and Nina\u2019s is 9%. Meera checks her journal and sees that Nina acted on company headlines within seconds. She decides to read headlines faster next match.\n\n\ud83e\uddea TRY IT: COMPARE THE RETURNS\nStarting from \u20b91,00,000, one rival ends at \u20b995,000 and another at \u20b91,10,000. What is each return?\n(Answer: the first = (95,000 - 1,00,000) \u00f7 1,00,000 x 100 = -5%. The second = (1,10,000 - 1,00,000) \u00f7 1,00,000 x 100 = +10%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nThe rivals show different ways to play. Study their styles, compare returns fairly and keep in mind that one match proves little.",
+      "quiz": [
+        {
+          "question": "Which rival spreads money across all 12 companies?",
+          "options": [
+            "Bold Bhavna",
+            "Sector Sid",
+            "Steady Sam",
+            "News Nina"
+          ],
+          "correctIndex": 2,
+          "explanation": "Steady Sam holds every company."
+        },
+        {
+          "question": "Which rival reacts to headlines?",
+          "options": [
+            "Steady Sam",
+            "News Nina",
+            "Bold Bhavna",
+            "Sector Sid"
+          ],
+          "correctIndex": 1,
+          "explanation": "News Nina trades on news after a short delay."
+        },
+        {
+          "question": "Starting from \u20b91,00,000, a rival ends at \u20b91,09,000. What is the return?",
+          "options": [
+            "10%",
+            "1.09%",
+            "9%",
+            "90%"
+          ],
+          "correctIndex": 2,
+          "explanation": "9,000 \u00f7 1,00,000 x 100 = 9%."
+        },
+        {
+          "question": "Why be careful judging a strategy after one match?",
+          "options": [
+            "One match is a small sample",
+            "Rivals cheat",
+            "Matches are random each second",
+            "Scores are secret"
+          ],
+          "correctIndex": 0,
+          "explanation": "Luck matters a lot in a single match."
+        },
+        {
+          "question": "What does Sector Sid do?",
+          "options": [
+            "Puts money into one sector",
+            "Buys every company",
+            "Never trades",
+            "Only sells"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sector Sid concentrates on a single sector."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-10",
+      "title": "10. Place, Rank and XP",
+      "intro": "Why can your place and your rank be different?",
+      "content": "\u26a1 MISSION BRIEFING: PLACE, RANK AND XP\nBull Run tracks you in more than one way. On the leaderboard, your Place is your position compared with other players, based on net worth, and you can check the World, School and Class tabs. Your Rank is a tier badge, such as Silver 1 or Gold 2, that grows with the XP you earn from learning and trading. Place and Rank measure different things. Arena points are separate and do not add to XP or leaderboard place. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA player can have a high Rank and a modest Place, because the two measure different things.\n\n\u26a1 FINANCIAL INTEL: PLACE\n\u2022 Compares you with other players.\n\u2022 Based on net worth.\n\u2022 World, School and Class tabs show smaller or bigger groups, so the numbers can differ.\n\u2022 Can rise or fall as others trade.\n\n\u26a1 FINANCIAL INTEL: RANK\n\u2022 A tier badge, such as Silver 1 or Gold 2.\n\u2022 Grows with XP from lessons, quizzes and trading.\n\u2022 Follows your own XP, not other players\u2019 trades.\n\n\u26a1 FINANCIAL INTEL: A HEALTHY MINDSET\n\u2022 Chase learning, not only the top place.\n\u2022 A lucky big bet can raise your Place but teaches very little.\n\u2022 Steady progress and good habits count for more.\n\n\ud83c\udf55 MINI CASE: TWO PLAYERS\nIn a fictional story, Aarav jumps to Place 1 after one huge bet on a single share, then drops to Place 9 when it falls. Meera holds Place 4 for weeks while her Rank climbs from Silver to Gold, because she keeps finishing lessons and trading carefully.\n\n\ud83e\uddea TRY IT: PLACE OR RANK\nOther players\u2019 net worth rises faster than yours, while your own XP stays the same. Which one drops, your Place or your Rank?\n(Answer: your Place drops, because it compares you with other players. Your Rank depends on your own XP, so it stays the same.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nPlace shows where you stand against others, and Rank shows your own progress. Aim to improve both through good habits, not luck.",
+      "quiz": [
+        {
+          "question": "What does your Place compare?",
+          "options": [
+            "Your XP with your past self",
+            "Your net worth with other players",
+            "Your quiz speed",
+            "Your mascot"
+          ],
+          "correctIndex": 1,
+          "explanation": "Place is your position among players by net worth."
+        },
+        {
+          "question": "What is Rank?",
+          "options": [
+            "A list of rivals",
+            "The price of a share",
+            "A tier badge that grows with your XP",
+            "A type of trade"
+          ],
+          "correctIndex": 2,
+          "explanation": "Examples are Silver 1 and Gold 2."
+        },
+        {
+          "question": "Do Arena points add to your XP or leaderboard place?",
+          "options": [
+            "No, they are separate",
+            "Yes, double",
+            "Yes, only on Fridays",
+            "Only the score"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Arena has its own score and trophies."
+        },
+        {
+          "question": "Which leaderboard tab compares you with the smallest group?",
+          "options": [
+            "World",
+            "Global",
+            "All",
+            "Class"
+          ],
+          "correctIndex": 3,
+          "explanation": "Class compares you with classmates."
+        },
+        {
+          "question": "Why can your Place fall while your Rank stays the same?",
+          "options": [
+            "Your XP was deleted",
+            "Others\u2019 net worth rose faster",
+            "Rank updates daily",
+            "Place is random"
+          ],
+          "correctIndex": 1,
+          "explanation": "Place is relative to others, while Rank follows your own XP."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-11",
+      "title": "11. Your Trade Journal and Review",
+      "intro": "How do you learn from every match?",
+      "content": "\u26a1 MISSION BRIEFING: YOUR TRADE JOURNAL AND REVIEW\nProfessionals review their work, and so should you. After each match, write down what you did and why. Patterns appear: the same mistake, the same strength. A journal turns practice into learning. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA written note beats memory, because people tend to remember their wins and forget their losses.\n\n\u26a1 FINANCIAL INTEL: WHAT TO WRITE\n\u2022 The mode and your final net worth.\n\u2022 Each trade: company, reason, size and result.\n\u2022 Which headline you acted on.\n\u2022 How you felt when you traded.\n\n\u26a1 FINANCIAL INTEL: NUMBERS TO TRACK\n\u2022 Win rate = profitable sales \u00f7 total sales x 100.\n\u2022 Average gain on winners and average loss on losers.\n\u2022 Total result = all gains - all losses.\n\u2022 The number of trades you made.\n\n\u26a1 FINANCIAL INTEL: REVIEW QUESTIONS\n\u2022 What did I do well?\n\u2022 Which mistake repeated?\n\u2022 What one rule will I follow in the next match?\n\n\ud83c\udf55 MINI CASE: HIGH WIN RATE, LOW RESULT\nMeera\u2019s fictional match has 6 sales. 4 are profitable, averaging \u20b91,000 each, and 2 lose an average of \u20b92,500. Her win rate is 4 \u00f7 6 = about 66.7%. But her total is 4 x 1,000 - 2 x 2,500 = 4,000 - 5,000 = -\u20b91,000. A high win rate still gave a loss. Her new rule is to cut losing trades sooner.\n\n\ud83e\uddea TRY IT: REVIEW THE MATCH\nA fictional match has 5 sales. 2 are profitable, averaging \u20b93,000, and 3 lose an average of \u20b91,000. What is the win rate and the total result?\n(Answer: win rate = 2 \u00f7 5 = 40%. Total = 2 x 3,000 - 3 x 1,000 = 6,000 - 3,000 = +\u20b93,000.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nWrite down every match and review it. Win rate is not enough, so also look at the size of your gains and losses.",
+      "quiz": [
+        {
+          "question": "What is the main purpose of a trade journal?",
+          "options": [
+            "To impress rivals",
+            "To avoid trading",
+            "To spot repeated mistakes and strengths",
+            "To track the weather"
+          ],
+          "correctIndex": 2,
+          "explanation": "Patterns show up when you write things down."
+        },
+        {
+          "question": "4 of 6 sales were profitable. What is the win rate?",
+          "options": [
+            "4%",
+            "40%",
+            "About 66.7%",
+            "6%"
+          ],
+          "correctIndex": 2,
+          "explanation": "4 \u00f7 6 x 100 = about 66.7%."
+        },
+        {
+          "question": "4 sales gained \u20b91,000 each and 2 sales lost \u20b92,500 each. What is the total?",
+          "options": [
+            "+\u20b91,000",
+            "-\u20b91,000",
+            "+\u20b94,000",
+            "-\u20b95,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "4,000 - 5,000 = -\u20b91,000."
+        },
+        {
+          "question": "2 of 5 sales were profitable. What is the win rate?",
+          "options": [
+            "20%",
+            "60%",
+            "25%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "2 \u00f7 5 x 100 = 40%."
+        },
+        {
+          "question": "Which is a good rule to write after a review?",
+          "options": [
+            "Never review again",
+            "Always buy MAX",
+            "Cut losing trades sooner",
+            "Ignore all headlines"
+          ],
+          "correctIndex": 2,
+          "explanation": "A specific rule helps you improve in the next match."
+        }
+      ]
+    },
+    {
+      "id": "submod-13-12",
+      "title": "12. From Simulator to Real Life",
+      "intro": "What changes when real money is involved?",
+      "content": "\u26a1 MISSION BRIEFING: FROM SIMULATOR TO REAL LIFE\nThe skills you build in the Arena carry over: reading headlines, sizing positions, spreading risk, counting costs and keeping a journal. But real life adds charges, tax, rules and stronger emotions. A minor cannot trade alone. A parent or legal guardian operates any account, and only SEBI-registered intermediaries should be used. Tax rules change often, so rates here are as of late 2026 and you should always check the latest rules or ask a qualified tax professional. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA real strategy has to survive costs, tax and nerves, not just a simulator score.\n\n\u26a1 FINANCIAL INTEL: WHAT CARRIES OVER\n\u2022 Reading headlines carefully.\n\u2022 Position sizing.\n\u2022 Spreading risk across sectors.\n\u2022 Keeping a journal and reviewing it.\n\n\u26a1 FINANCIAL INTEL: WHAT CHANGES\n\u2022 Charges and tax reduce your result.\n\u2022 Orders may not fill at the price you saw.\n\u2022 Fear and greed feel much stronger.\n\u2022 A minor\u2019s account is operated by a parent or legal guardian.\n\n\u26a1 FINANCIAL INTEL: YOUR CHECKLIST\n\u2022 Practise until your journal shows steady habits.\n\u2022 Talk to a parent or guardian before any real step.\n\u2022 Use only SEBI-registered brokers and official apps.\n\u2022 Never share OTPs or passwords.\n\u2022 Start with goals and an emergency fund, not with tips.\n\n\ud83c\udf55 MINI CASE: SAME SKILL, SMALLER RESULT\nMeera gains \u20b912,000 on \u20b91,00,000 in a fictional match. Imagine real life: charges of \u20b91,500 leave 12,000 - 1,500 = \u20b910,500. Short-term tax at 20% takes 0.20 x 10,500 = \u20b92,100, so she keeps 10,500 - 2,100 = \u20b98,400, which is 8.4%. It is the same skill, but a smaller result.\n\n\ud83e\uddea TRY IT: FIND THE REAL NET\nA fictional simulator gain is \u20b915,000. Imagine real-life charges of \u20b92,000 and short-term tax of 20% on what is left. What is the net result?\n(Answer: 15,000 - 2,000 = \u20b913,000. Tax = 0.20 x 13,000 = \u20b92,600. Net = 13,000 - 2,600 = \u20b910,400.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nUse the simulator to build habits, then bring a parent or guardian, registered intermediaries and a net-of-cost mindset into any real step. No plan guarantees profit. Congratulations on finishing the Bull Run simulator module!",
+      "quiz": [
+        {
+          "question": "Who operates a minor\u2019s account?",
+          "options": [
+            "The child alone",
+            "A friend",
+            "The exchange",
+            "A parent or legal guardian"
+          ],
+          "correctIndex": 3,
+          "explanation": "A parent or guardian handles it until the child turns 18."
+        },
+        {
+          "question": "A gain is \u20b912,000, charges are \u20b91,500 and tax is \u20b92,100. What is the net?",
+          "options": [
+            "\u20b912,000",
+            "\u20b98,400",
+            "\u20b910,500",
+            "\u20b99,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "12,000 - 1,500 - 2,100 = \u20b98,400."
+        },
+        {
+          "question": "Which habit carries over from the simulator to real life?",
+          "options": [
+            "Ignoring costs",
+            "Using MAX every time",
+            "Trading on tips",
+            "Keeping a journal and reviewing it"
+          ],
+          "correctIndex": 3,
+          "explanation": "Journals and reviews help in any market."
+        },
+        {
+          "question": "A gain is \u20b915,000, charges are \u20b92,000 and tax is 20% of the rest. What is the net?",
+          "options": [
+            "\u20b913,000",
+            "\u20b912,000",
+            "\u20b910,400",
+            "\u20b99,600"
+          ],
+          "correctIndex": 2,
+          "explanation": "13,000 - 2,600 = \u20b910,400."
+        },
+        {
+          "question": "Whom should you use for real trading?",
+          "options": [
+            "SEBI-registered intermediaries",
+            "Anyone who messages you",
+            "Unregistered tip groups",
+            "Friends\u2019 accounts"
+          ],
+          "correctIndex": 0,
+          "explanation": "Registration is the first safety check."
+        }
+      ]
+    }
+  ]
+}
