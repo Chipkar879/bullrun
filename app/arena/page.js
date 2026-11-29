@@ -198,7 +198,7 @@ function Lobby({ save, onStart, onClose }) {
   );
 }
 
-function NewsDesk({ game }) {
+function NewsBox({ game, onOpen }) {
   const log = game.newsLog;
   const n = log[0];
   const age = n ? game.clock - n.at : 0;
@@ -207,26 +207,138 @@ function NewsDesk({ game }) {
     const st = x.sym ? game.stocks.find((s) => s.sym === x.sym) : null;
     return st ? st.name : x.sector === 'ALL' ? 'Whole market' : x.sector + ' sector';
   };
-  // Fixed height, so nothing jumps around while you are tapping
   return (
-    <div className="min-h-[92px] flex" aria-live="polite">
+    <button
+      type="button"
+      disabled={!n}
+      onClick={() => n && onOpen(n)}
+      aria-label="Open the latest news"
+      className={'block w-full min-h-[150px] rounded-2xl border-2 bg-bull-surface p-4 text-left transition ' + (n ? 'cursor-pointer ' : '') + (fresh ? 'ar-alert border-amber-500' : 'border-bull-line hover:border-bull-lime/60')}
+    >
+      <span className="flex items-center justify-between gap-2 text-xs font-black uppercase tracking-wider">
+        <span className={fresh ? 'text-amber-400' : 'text-slate-400'}>{'\u{1F4F0}'} {fresh ? 'Just in' : 'Market news'}</span>
+        {n && <span className="text-slate-500">Day {n.day}, {age}s ago</span>}
+      </span>
       {n ? (
-        <div key={n.id} className={'ar-pop w-full rounded-2xl border-2 bg-bull-surface p-3 sm:p-4 ' + (fresh ? 'ar-alert border-amber-500' : 'border-bull-line')}>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-black uppercase tracking-wider">
-            <span className={fresh ? 'text-amber-400' : 'text-slate-400'}>{'\u{1F4F0}'} {fresh ? 'Just in' : 'Latest news'}</span>
-            <span className="rounded-full border border-bull-line px-2 py-0.5 text-slate-300">{who(n)}</span>
-            <span className="text-slate-500">Day {n.day}, {age}s ago</span>
-          </div>
-          <p className="mt-1 text-base sm:text-lg font-black text-white leading-tight">{n.text}</p>
-          {log.length > 1 && (
-            <p className="hidden sm:block mt-1 truncate text-xs text-slate-500">Earlier: {log.slice(1, 3).map((x) => x.text).join('  |  ')}</p>
-          )}
-        </div>
+        <>
+          <span className="mt-2 inline-block rounded-full border border-bull-line px-2 py-0.5 text-xs font-black text-slate-300">{who(n)}</span>
+          <span className="mt-2 block text-base font-black leading-tight text-white">{n.text}</span>
+          <span className="mt-3 block text-xs font-black text-bull-lime">
+            {n.sym ? 'Tap to open ' + n.sym + ' and trade' : 'Tap to see the companies'} {'\u{2192}'}
+          </span>
+          {log.length > 1 && <span className="mt-2 block truncate text-xs text-slate-500">Earlier: {log[1].text}</span>}
+        </>
       ) : (
-        <div className="w-full rounded-2xl border-2 border-dashed border-bull-line p-4 grid place-items-center text-xs font-black uppercase tracking-widest text-slate-500">
+        <span className="mt-6 block text-center text-xs font-black uppercase tracking-widest text-slate-500">
           {'\u{1F4E1}'} Newsroom is quiet. Headlines can land at any moment...
-        </div>
+        </span>
       )}
+    </button>
+  );
+}
+
+function TradeChart({ stock, trades, avg, day }) {
+  const W = 320;
+  const H = 160;
+  const L = 6;
+  const R = 52;
+  const T = 10;
+  const B = 18;
+  const h = stock.history;
+  const mine = trades.filter((t) => t.sym === stock.sym);
+  const lo0 = Math.min(...h);
+  const hi0 = Math.max(...h);
+  const pad = (hi0 - lo0) * 0.12 || 1;
+  const lo = lo0 - pad;
+  const hi = hi0 + pad;
+  const x = (i) => L + (i / Math.max(1, h.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const line = h.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  const colour = stock.price >= h[0] ? '#19C6B4' : '#FF765E';
+  const ticks = [0.15, 0.5, 0.85].map((k) => lo + (hi - lo) * k);
+  return (
+    <svg viewBox={'0 0 ' + W + ' ' + H} className="w-full text-slate-500" role="img" aria-label={stock.name + ' price chart with your buys and sells'}>
+      {ticks.map((v) => (
+        <g key={v}>
+          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="currentColor" strokeOpacity="0.25" strokeDasharray="3 3" />
+          <text x={W - R + 4} y={y(v) + 3} fontSize="9" fill="currentColor">{money(v)}</text>
+        </g>
+      ))}
+      {avg && avg > lo && avg < hi && (
+        <g>
+          <line x1={L} x2={W - R} y1={y(avg)} y2={y(avg)} stroke="#facc15" strokeWidth="1" strokeDasharray="5 3" />
+          <text x={W - R + 4} y={y(avg) + 3} fontSize="9" fill="#facc15">Your avg</text>
+        </g>
+      )}
+      <polygon points={x(0) + ',' + (H - B) + ' ' + line + ' ' + x(h.length - 1) + ',' + (H - B)} fill={colour} fillOpacity="0.14" />
+      <polyline points={line} fill="none" stroke={colour} strokeWidth="2" strokeLinejoin="round" />
+      <text x={L} y={H - 4} fontSize="9" fill="currentColor">Day 1</text>
+      <text x={W - R} y={H - 4} fontSize="9" textAnchor="end" fill="currentColor">Day {day}</text>
+      {mine.map((t) => (
+        <g key={t.id}>
+          <line x1={x(t.hi)} x2={x(t.hi)} y1={y(t.price)} y2={H - B} stroke={t.side === 'buy' ? '#16a34a' : '#e11d48'} strokeOpacity="0.5" strokeDasharray="2 2" />
+          <circle cx={x(t.hi)} cy={y(t.price)} r="7.5" fill={t.side === 'buy' ? '#16a34a' : '#e11d48'} stroke="#ffffff" strokeWidth="1.5" />
+          <text x={x(t.hi)} y={y(t.price) + 3.2} fontSize="9" fontWeight="700" textAnchor="middle" fill="#ffffff">{t.side === 'buy' ? 'B' : 'S'}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function TradeLog({ stock, trades }) {
+  const mine = trades.filter((t) => t.sym === stock.sym).slice().reverse().slice(0, 6);
+  if (!mine.length) {
+    return <p className="text-center text-xs text-slate-500">You have not traded {stock.sym} yet. Your buys (B) and sells (S) will show on the chart.</p>;
+  }
+  return (
+    <div className="space-y-1.5 rounded-2xl border border-bull-line bg-bull-raised p-3">
+      <p className="text-xs font-black uppercase tracking-wider text-slate-400">Your trades in {stock.sym}</p>
+      {mine.map((t) => (
+        <div key={t.id} className="flex items-center justify-between gap-2 text-xs">
+          <span className={'rounded-md px-2 py-0.5 font-black text-white ' + (t.side === 'buy' ? 'bg-emerald-600' : 'bg-rose-700')}>{t.side === 'buy' ? 'BOUGHT' : 'SOLD'}</span>
+          <span className="font-mono text-slate-200">{t.shares} @ {money(t.price)}</span>
+          <span className="text-slate-500">Day {t.day}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function NewsPanel({ game, onPick, onClose }) {
+  const n = game.newsLog[0];
+  const affected = game.stocks.filter((s) => newsTouches(n, s));
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-bull-bg/80 p-4 backdrop-blur-md" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Market news" className="ar-pop my-auto w-full max-w-lg space-y-4 rounded-3xl border-2 border-bull-line bg-bull-surface p-5" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <span className="text-xs font-black uppercase tracking-wider text-amber-400">{'\u{1F4F0}'} {n.sector === 'ALL' ? 'Whole market' : n.sector + ' sector'}, day {n.day}</span>
+            <h2 className="text-xl font-black leading-tight text-white">{n.text}</h2>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close news" className="h-9 w-9 shrink-0 cursor-pointer rounded-xl border border-bull-line bg-bull-raised font-black text-slate-400">{'\u{2715}'}</button>
+        </div>
+        <p className="text-xs text-slate-400">Pick a company to see its chart and trade.</p>
+        <div className="grid grid-cols-2 gap-2">
+          {affected.map((s) => {
+            const pct = ((s.price - s.prevClose) / s.prevClose) * 100;
+            return (
+              <button key={s.sym} type="button" onClick={() => onPick(s.sym)} className="cursor-pointer rounded-xl border border-bull-line bg-bull-raised p-3 text-left transition hover:border-bull-lime">
+                <span className="block text-sm font-black text-white">{s.icon} {s.sym}</span>
+                <span className="block font-mono text-xs text-slate-300">{money(s.price)}</span>
+                <span className={'block font-mono text-xs font-black ' + (pct >= 0 ? 'text-emerald-400' : 'text-rose-400')}>{(pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'}</span>
+              </button>
+            );
+          })}
+        </div>
+        {game.newsLog.length > 1 && (
+          <div className="space-y-1 border-t border-bull-line pt-3">
+            <p className="text-xs font-black uppercase tracking-wider text-slate-400">Earlier headlines</p>
+            {game.newsLog.slice(1, 5).map((x) => (
+              <p key={x.id} className="text-xs text-slate-400">Day {x.day}: {x.text}</p>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }function Results({ game, save, record, onAgain, onLobby }) {
@@ -302,6 +414,7 @@ export default function ArenaPage() {
   const [countdown, setCountdown] = useState(null); // { n, mode }
   const [size, setSize] = useState(0.25);
   const [openSym, setOpenSym] = useState(null);
+  const [openNews, setOpenNews] = useState(false);
   const [qty, setQty] = useState(1);
   const [exitTo, setExitTo] = useState(null);
   const [record, setRecord] = useState(false);
@@ -345,6 +458,7 @@ export default function ArenaPage() {
       console.warn('Sound is not available', e);
     }
     playedRef.current = 0;
+    setOpenNews(false);
     setOpenSym(null);
     setRecord(false);
     dispatch({ type: 'quit' });
@@ -449,11 +563,24 @@ export default function ArenaPage() {
   const place = table.findIndex((p) => p.id === 'you') + 1;
   const ahead = place > 1 ? table[place - 2] : null;
   const open = game && openSym ? game.stocks.find((s) => s.sym === openSym) : null;
+  const openNewsItem = (n) => {
+    if (n.sym) {
+      setOpenSym(n.sym);
+      setQty(1);
+    } else {
+      setOpenNews(true);
+    }
+  };
+  const pickFromNews = (sym) => {
+    setOpenNews(false);
+    setOpenSym(sym);
+    setQty(1);
+  };
   const openHold = open ? game.holdings[open.sym] : null;
   
 
   return (
-    <main className={'min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-20 ' + (phase === 'RUNNING' ? 'pb-52 sm:pb-44' : 'pb-24')}>
+    <main className={'min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-20 ' + (phase === 'RUNNING' ? 'pb-24' : 'pb-24')}>
       <style>{CSS}</style>
       <Navbar />
       {game && game.party > 0 && <Confetti key={game.party} />}
@@ -508,6 +635,7 @@ export default function ArenaPage() {
             ))}
           </div>
 
+          <div className="lg:hidden"><NewsBox game={game} onOpen={openNewsItem} /></div>
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-3">
             <div className="min-w-0 space-y-3">
               <div className="flex items-center gap-2">
@@ -536,7 +664,7 @@ export default function ArenaPage() {
                         <span key={st.price} className={'block rounded-md font-mono text-lg font-black text-white tabular-nums ' + (st.price > last ? 'ar-flash-up' : st.price < last ? 'ar-flash-down' : '')}>
                           {money(st.price)}
                         </span>
-                        <Spark values={st.history} up={st.price >= st.history[0]} />
+                        <Spark values={st.history.slice(-40)} up={st.price >= st.history[Math.max(0, st.history.length - 40)]} />
                         <span className={'block h-4 text-xs font-black ' + (hold ? (gain >= 0 ? 'text-emerald-400' : 'text-rose-400') : 'text-slate-500')}>
                           {hold ? hold.shares + ' owned, ' + signed(gain) : 'Not owned'}
                         </span>
@@ -552,6 +680,7 @@ export default function ArenaPage() {
             </div>
 
             <div className="space-y-3">
+              <div className="hidden lg:block"><NewsBox game={game} onOpen={openNewsItem} /></div>
               <div className={card + ' p-4 space-y-3'}>
                 <h2 className="text-xs font-black uppercase tracking-wider text-slate-400">{'\u{1F3AF}'} Missions</h2>
                 {game.missions.map((m) => {
@@ -581,12 +710,7 @@ export default function ArenaPage() {
             </div>
           </div>
 
-          {/* News desk: docked at the bottom, so it is always in reach while you scroll */}
-          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bull-line bg-bull-bg p-2 sm:p-3 shadow-2xl">
-            <div className="mx-auto max-w-3xl">
-              <NewsDesk game={game} size={size} dispatch={dispatch} />
-            </div>
-          </div>
+          
 
           {/* Pop-up messages */}
           <div className="pointer-events-none fixed inset-x-0 top-20 z-[60] flex flex-col items-center gap-2 px-4" aria-live="polite">
@@ -614,7 +738,7 @@ export default function ArenaPage() {
             <p className="text-xs text-slate-300">{open.desc}</p>
             <div className="rounded-2xl border border-bull-line bg-bull-raised p-3">
               <p className="font-mono text-2xl font-black text-white">{money(open.price)}</p>
-              <Spark values={open.history} up={open.price >= open.history[0]} className="h-36" />
+              <TradeChart stock={open} trades={game.trades} avg={openHold ? openHold.avg : null} day={game.day} />
               <p className="text-xs text-slate-500">Made-up prices for practice, not live exchange data. Previous close {money(open.prevClose)}.</p>
             </div>
             <div className="flex items-center gap-2">
@@ -628,9 +752,12 @@ export default function ArenaPage() {
               <button type="button" className={sellBtn} disabled={!openHold} onClick={() => dispatch({ type: 'sell', sym: open.sym, qty })}>Sell</button>
             </div>
             {game.toasts.length > 0 && <p className="text-center text-xs font-black text-white">{game.toasts[game.toasts.length - 1].text}</p>}
+            <TradeLog stock={open} trades={game.trades} />
           </div>
         </div>
       )}
+
+      {openNews && game && phase === 'RUNNING' && game.newsLog[0] && <NewsPanel game={game} onPick={pickFromNews} onClose={() => setOpenNews(false)} />}
 
       {exitTo && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-bull-bg/80 backdrop-blur-md p-4">
