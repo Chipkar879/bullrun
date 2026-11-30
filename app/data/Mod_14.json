@@ -1,0 +1,762 @@
+{
+  "id": "mod-14",
+  "title": "Beyond Stocks: Bonds, Gold and Safe Savings",
+  "submodules": [
+    {
+      "id": "submod-14-1",
+      "title": "1. Why Look Beyond Stocks?",
+      "intro": "If stocks can fall, where else can your money go?",
+      "content": "\u26a1 MISSION BRIEFING: WHY LOOK BEYOND STOCKS?\nStocks can grow money over many years, but they can also fall sharply in the short run. Other homes for money, such as bonds, bank deposits, small savings schemes and gold, behave differently. Some pay steady interest. Some barely move. Mixing them with stocks is how many people keep their plans on track. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA stock market can fall 15% in a few weeks, yet a bank deposit never shows a falling price on your screen. That difference is why different goals need different homes for money.\n\n\u26a1 FINANCIAL INTEL: THE MAIN HOMES FOR MONEY\n\u2022 Stocks: part-ownership, high growth potential, big ups and downs.\n\u2022 Bonds: loans to governments or companies that pay steady interest.\n\u2022 Deposits and small savings: very steady, but lower growth.\n\u2022 Gold: pays no income, and its price follows its own cycles.\n\n\u26a1 FINANCIAL INTEL: MATCH MONEY TO TIME\n\u2022 Needed within 1 to 2 years: choose steadier options.\n\u2022 Needed in 10 years or more: stocks can take a bigger share.\n\u2022 Never put money you need soon into something that can fall.\n\n\u26a1 FINANCIAL INTEL: THE TRADE-OFF\n\u2022 A higher possible return usually means a higher chance of loss.\n\u2022 Steady options protect your money but may grow slowly.\n\u2022 No single option is best for every goal.\n\n\ud83c\udf55 MINI CASE: THE SCHOOL TRIP FUND\nAarav and Meera each have \u20b950,000 saved for a school trip in 6 months. Aarav puts all of it in stocks. The market falls 15%, so he has 50,000 - 7,500 = \u20b942,500 and cannot pay the full fee. Meera keeps hers in a 6.5% deposit. Six months of interest is 50,000 x 0.065 \u00f7 2 = \u20b91,625, so she has \u20b951,625.\n\n\ud83e\uddea TRY IT: COUNT THE RESULT\nA \u20b940,000 fund falls 10% in stocks. How much is left? Another \u20b940,000 sits in a 6% deposit for six months. How much interest does it earn?\n(Answer: stocks: 40,000 - 4,000 = \u20b936,000. Deposit interest = 40,000 x 0.06 \u00f7 2 = \u20b91,200.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nMatch each rupee to when you need it. Money needed soon belongs in steadier places, and long-term money can take more stock risk.",
+      "quiz": [
+        {
+          "question": "Which goal is best suited to a steady, low-risk option?",
+          "options": [
+            "Savings you will not touch for fifteen years",
+            "A retirement fund needed in forty years",
+            "A school trip fee due in six months",
+            "Money you are happy to risk for fun"
+          ],
+          "correctIndex": 2,
+          "explanation": "Money needed soon should not sit in something that can fall sharply."
+        },
+        {
+          "question": "What usually comes with a higher possible return?",
+          "options": [
+            "A guarantee from the government",
+            "A higher chance of losing money",
+            "Lower charges on every product",
+            "Less need to check your plan"
+          ],
+          "correctIndex": 1,
+          "explanation": "Higher possible returns are usually paid for with higher risk."
+        },
+        {
+          "question": "\u20b940,000 in stocks falls 10%. How much is left?",
+          "options": [
+            "\u20b94,000",
+            "\u20b944,000",
+            "\u20b930,000",
+            "\u20b936,000"
+          ],
+          "correctIndex": 3,
+          "explanation": "10% of 40,000 is 4,000, so 40,000 - 4,000 = \u20b936,000."
+        },
+        {
+          "question": "\u20b940,000 earns 6% a year in a deposit. What is the interest for six months?",
+          "options": [
+            "\u20b9120",
+            "\u20b9600",
+            "\u20b92,400",
+            "\u20b91,200"
+          ],
+          "correctIndex": 3,
+          "explanation": "A year gives 2,400, so six months gives 1,200."
+        },
+        {
+          "question": "Which statement is true?",
+          "options": [
+            "No single option is best for every goal",
+            "Gold pays a dividend every year",
+            "Bonds can never lose any value",
+            "Stocks are always the safest choice"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each option has strengths and weaknesses, so the goal decides."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-2",
+      "title": "2. How a Bond Works",
+      "intro": "What happens when you lend money to the government or a company?",
+      "content": "\u26a1 MISSION BRIEFING: HOW A BOND WORKS\nA bond is a loan. You lend money to a borrower, such as the government or a company, and the borrower promises to pay you interest and return your money on a set date. Three words matter most: face value, coupon and maturity. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nWhen you buy a government bond, you are lending to the government, one of the biggest borrowers in the country.\n\n\u26a1 FINANCIAL INTEL: THE KEY WORDS\n\u2022 Face value: the amount you get back at the end, such as \u20b91,000.\n\u2022 Coupon: the fixed yearly interest, shown as a percent of face value.\n\u2022 Maturity: the date the borrower repays the face value.\n\u2022 Issuer: the borrower, such as the government or a company.\n\n\u26a1 FINANCIAL INTEL: THE MATHS\n\u2022 Yearly interest = face value x coupon rate.\n\u2022 Total interest = yearly interest x number of years.\n\u2022 At maturity you also get the face value back.\n\n\u26a1 FINANCIAL INTEL: STOCK VERSUS BOND\n\u2022 A stock makes you a part-owner, and dividends are not promised.\n\u2022 A bond makes you a lender with a promised payment.\n\u2022 If a company is wound up, lenders are generally paid before shareholders.\n\n\ud83c\udf55 MINI CASE: THREE YEARS OF COUPONS\nMeera buys 10 fictional bonds with a face value of \u20b91,000 each and an 8% coupon, maturing in 3 years. Each bond pays \u20b980 a year, so 10 bonds pay \u20b9800 a year. Over 3 years she gets 800 x 3 = \u20b92,400 in interest, and then \u20b910,000 back.\n\n\ud83e\uddea TRY IT: FIND THE TOTAL\nYou buy \u20b95,000 of bonds with a 9% coupon for 4 years. What is the yearly interest, the total interest and the total you receive?\n(Answer: yearly = 5,000 x 0.09 = \u20b9450. Total interest = 450 x 4 = \u20b91,800. Total received = 1,800 + 5,000 = \u20b96,800.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nA bond is a loan with a promised coupon and a repayment date. Know the face value, coupon and maturity before you buy.",
+      "quiz": [
+        {
+          "question": "What is the face value of a bond?",
+          "options": [
+            "The fee charged by the broker",
+            "The amount repaid to you at maturity",
+            "The price it trades at on a given day",
+            "The interest paid in one year"
+          ],
+          "correctIndex": 1,
+          "explanation": "Face value is the amount the issuer repays at maturity."
+        },
+        {
+          "question": "A \u20b91,000 bond has an 8% coupon. What is the yearly interest?",
+          "options": [
+            "\u20b9800",
+            "\u20b9108",
+            "\u20b980",
+            "\u20b98"
+          ],
+          "correctIndex": 2,
+          "explanation": "1,000 x 0.08 = \u20b980."
+        },
+        {
+          "question": "What does the maturity date mean?",
+          "options": [
+            "The date the coupon rate is set again",
+            "The date the issuer repays the face value",
+            "The date the bond price stops changing",
+            "The date the broker closes your account"
+          ],
+          "correctIndex": 1,
+          "explanation": "Maturity is when the loan ends and the face value is repaid."
+        },
+        {
+          "question": "You hold \u20b95,000 of 9% bonds for 4 years. What is the total interest?",
+          "options": [
+            "\u20b96,800",
+            "\u20b92,250",
+            "\u20b91,800",
+            "\u20b9450"
+          ],
+          "correctIndex": 2,
+          "explanation": "450 a year x 4 years = \u20b91,800."
+        },
+        {
+          "question": "How is a bond holder different from a shareholder?",
+          "options": [
+            "A bond holder is a lender with a promised payment",
+            "A bond holder owns a part of the company",
+            "A bond holder never gets repaid",
+            "A bond holder votes on company decisions"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bonds are loans. Shares are ownership."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-3",
+      "title": "3. Bond Prices and Yields",
+      "intro": "Why does a bond's price fall when interest rates rise?",
+      "content": "\u26a1 MISSION BRIEFING: BOND PRICES AND YIELDS\nAfter you buy a bond, its price can change in the market. When interest rates rise, new bonds pay more, so older bonds with lower coupons look less attractive and their prices fall. When rates fall, older bonds look better and their prices rise. This see-saw is the most important idea in bonds. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nAs of late 2026, India's 10-year government bond yield moved from about 6.8% in August to roughly 7.1% to 7.5% in October and November. When yields rise like this, the prices of existing bonds fall.\n\n\u26a1 FINANCIAL INTEL: THE SEE-SAW\n\u2022 Interest rates up: existing bond prices go down.\n\u2022 Interest rates down: existing bond prices go up.\n\u2022 If you hold to maturity, you still get the face value back, if the issuer pays.\n\n\u26a1 FINANCIAL INTEL: YIELD IN SIMPLE TERMS\n\u2022 Current yield = yearly coupon \u00f7 price you pay x 100.\n\u2022 A bond bought below face value has a higher yield.\n\u2022 A bond bought above face value has a lower yield.\n\u2022 Real bonds also have a maturity date, so true price changes are smaller than these simple examples.\n\n\u26a1 FINANCIAL INTEL: WHO FEELS IT MOST\n\u2022 Bonds with a long time to maturity swing more than short ones.\n\u2022 If you will hold to maturity, price swings matter less.\n\u2022 If you must sell early, you may get less than you paid.\n\n\ud83c\udf55 MINI CASE: THE 8% BOND\nMeera owns a fictional \u20b91,000 bond with an 8% coupon, so it pays \u20b980 a year. Market rates rise and new bonds pay 10%. Nobody wants her 8% bond at \u20b91,000. A simple estimate: for a buyer to earn 10%, the price must be about 80 \u00f7 0.10 = \u20b9800. If she sells now she loses \u20b9200, but if she holds to maturity she still gets \u20b91,000 back.\n\n\ud83e\uddea TRY IT: FIND THE YIELD\nA bond pays \u20b990 a year and you buy it at \u20b9900. What is the current yield? What if you paid \u20b91,000 instead?\n(Answer: at \u20b9900, yield = 90 \u00f7 900 x 100 = 10%. At \u20b91,000, yield = 90 \u00f7 1,000 x 100 = 9%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nBond prices and interest rates move in opposite directions. Holding to maturity softens the swings, but selling early can lock in a loss.",
+      "quiz": [
+        {
+          "question": "Interest rates in the market rise. What usually happens to existing bond prices?",
+          "options": [
+            "They stay the same",
+            "They fall",
+            "They rise",
+            "They double"
+          ],
+          "correctIndex": 1,
+          "explanation": "Older, lower-coupon bonds become less attractive, so their prices fall."
+        },
+        {
+          "question": "A bond pays \u20b980 a year and costs \u20b91,000. What is the current yield?",
+          "options": [
+            "80%",
+            "8%",
+            "1.25%",
+            "12.5%"
+          ],
+          "correctIndex": 1,
+          "explanation": "80 \u00f7 1,000 x 100 = 8%."
+        },
+        {
+          "question": "The same \u20b980 bond is bought at \u20b9800. What is the current yield?",
+          "options": [
+            "10%",
+            "8%",
+            "1%",
+            "6.4%"
+          ],
+          "correctIndex": 0,
+          "explanation": "80 \u00f7 800 x 100 = 10%."
+        },
+        {
+          "question": "What happens if you hold a bond to maturity?",
+          "options": [
+            "You get the face value back, if the issuer pays",
+            "You always earn more than the coupon",
+            "You lose the interest already received",
+            "The price swings are added to your return"
+          ],
+          "correctIndex": 0,
+          "explanation": "Price swings fade if you hold to maturity and the issuer repays."
+        },
+        {
+          "question": "Which bond usually reacts more strongly to a change in rates?",
+          "options": [
+            "One that matures in a week",
+            "One with a very large face value",
+            "One that has just been repaid",
+            "One with a long time left to maturity"
+          ],
+          "correctIndex": 3,
+          "explanation": "Longer bonds are more sensitive to interest rate moves."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-4",
+      "title": "4. Government Securities and T-Bills",
+      "intro": "Why do people call government bonds the safest bonds?",
+      "content": "\u26a1 MISSION BRIEFING: GOVERNMENT SECURITIES AND T-BILLS\nThe Government of India borrows by issuing government securities, called G-secs. Short ones, with a life of up to a year, are Treasury bills, or T-bills. Longer ones are government bonds. Because the government collects taxes and borrows in rupees, a missed payment is considered very unlikely, so these are treated as the safest bonds in the country. State governments also borrow through State Development Loans. Individuals can buy G-secs through the RBI Retail Direct platform or through registered brokers, and a parent or legal guardian should handle any account for a minor. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nThe 10-year government bond yield is closely watched as a benchmark, because many other borrowing costs are compared with it.\n\n\u26a1 FINANCIAL INTEL: T-BILLS\n\u2022 Life of 91, 182 or 364 days.\n\u2022 No coupon: you buy at a discount and get the full face value at the end.\n\u2022 Gain = face value - price paid.\n\n\u26a1 FINANCIAL INTEL: GOVERNMENT BONDS\n\u2022 Longer life, often 5 to 40 years.\n\u2022 Pay a fixed coupon, usually twice a year.\n\u2022 Prices move with interest rates, as in the last lesson.\n\n\u26a1 FINANCIAL INTEL: SAFE DOES NOT MEAN NO RISK\n\u2022 Credit risk is very low.\n\u2022 Price risk remains if you sell before maturity.\n\u2022 Inflation can eat into the return.\n\n\ud83c\udf55 MINI CASE: THE DISCOUNT BILL\nMeera looks at a fictional 364-day T-bill with a face value of \u20b9100. She buys it at \u20b994. At the end she receives \u20b9100, so her gain is \u20b96. Her return is 6 \u00f7 94 x 100 = about 6.4%. She notices she gets no coupons: her gain comes from buying below face value.\n\n\ud83e\uddea TRY IT: FIND THE GAIN\nA 182-day T-bill with a face value of \u20b9100 is bought for \u20b997. What is the gain, and what is the return for that period?\n(Answer: gain = 100 - 97 = \u20b93. Return = 3 \u00f7 97 x 100 = about 3.1% over the 182 days.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nG-secs and T-bills are the safest bonds because the government is very unlikely to miss a payment. They still carry price risk if you sell early.",
+      "quiz": [
+        {
+          "question": "What is a T-bill?",
+          "options": [
+            "A short government security with a life of up to a year",
+            "A share issued by a state government",
+            "A loan from a bank to a company",
+            "A bond that never reaches maturity"
+          ],
+          "correctIndex": 0,
+          "explanation": "T-bills last 91, 182 or 364 days."
+        },
+        {
+          "question": "How does a T-bill pay you?",
+          "options": [
+            "It pays a monthly coupon forever",
+            "It pays you a fee for each trade",
+            "It pays a dividend out of profits",
+            "You buy below face value and receive face value later"
+          ],
+          "correctIndex": 3,
+          "explanation": "The gain is the difference between the discount price and face value."
+        },
+        {
+          "question": "A T-bill with a face value of \u20b9100 is bought at \u20b994. What is the gain?",
+          "options": [
+            "\u20b9106",
+            "\u20b994",
+            "\u20b90.60",
+            "\u20b96"
+          ],
+          "correctIndex": 3,
+          "explanation": "100 - 94 = \u20b96."
+        },
+        {
+          "question": "Why are G-secs considered very safe?",
+          "options": [
+            "Their prices never change at all",
+            "They can be bought only by banks",
+            "The government is very unlikely to miss a payment",
+            "They always beat inflation every year"
+          ],
+          "correctIndex": 2,
+          "explanation": "Credit risk is very low, but price risk still exists."
+        },
+        {
+          "question": "Which risk can still affect a government bond?",
+          "options": [
+            "Brokerage rules changing the face value",
+            "A dividend cut by the issuer",
+            "Company default on its coupon payments",
+            "A price fall if rates rise before you sell"
+          ],
+          "correctIndex": 3,
+          "explanation": "Selling early after rates rise can mean a loss."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-5",
+      "title": "5. Corporate Bonds and Credit Ratings",
+      "intro": "How do you know whether a company will repay its loan?",
+      "content": "\u26a1 MISSION BRIEFING: CORPORATE BONDS AND CREDIT RATINGS\nCompanies also borrow by issuing bonds. They usually pay a higher coupon than the government because there is a greater chance they will not repay. This is called credit risk. Rating agencies registered with SEBI, such as CRISIL, ICRA and CARE, give each bond a letter grade. AAA is the strongest. Lower grades pay more but are riskier, and D means the borrower has already defaulted. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA AAA bond and a BB bond can both trade in the same market, but the BB bond must offer a much higher coupon to attract buyers, because investors need to be paid for the extra risk.\n\n\u26a1 FINANCIAL INTEL: CREDIT RATINGS\n\u2022 AAA, AA and A: strong to good ability to repay.\n\u2022 BBB: the lowest investment-grade level.\n\u2022 BB and below: higher risk, often called non-investment grade.\n\u2022 D: default has already happened.\n\n\u26a1 FINANCIAL INTEL: RISK AND COUPON\n\u2022 Higher risk means a higher coupon is offered.\n\u2022 A very high coupon can be a warning sign, not a bargain.\n\u2022 A rating can be cut after you buy, which makes the price fall.\n\n\u26a1 FINANCIAL INTEL: SAFER HABITS\n\u2022 Check the rating and who gave it.\n\u2022 Do not put too much money in one issuer.\n\u2022 Never buy a bond only because of a high coupon.\n\u2022 Use only SEBI-registered platforms.\n\n\ud83c\udf55 MINI CASE: TWO BONDS, ONE CHOICE\nAarav compares two fictional 3-year bonds for \u20b950,000. Bond A is rated AAA and pays 7.5%. Bond B is rated BB and pays 12%. Bond A pays 50,000 x 0.075 = \u20b93,750 a year. Bond B pays 50,000 x 0.12 = \u20b96,000 a year, which is \u20b92,250 more. But if Bond B defaults, he could lose a large part of his \u20b950,000. Meera picks Bond A, because the possible loss is far bigger than the extra \u20b92,250 a year.\n\n\ud83e\uddea TRY IT: WEIGH THE EXTRA\nOne bond pays 7% and another pays 11%, each on \u20b920,000. How much more interest does the 11% bond pay in a year? If it defaults and returns only half your money, what is the loss?\n(Answer: extra = 4% of 20,000 = \u20b9800 a year. A loss of half is \u20b910,000, which is more than 12 years of the extra interest.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nHigher coupons come with higher credit risk. Check the rating, spread your money and be careful of offers that sound too good.",
+      "quiz": [
+        {
+          "question": "What is credit risk?",
+          "options": [
+            "The chance that interest rates change",
+            "The chance that inflation falls",
+            "The chance that your broker is closed",
+            "The chance that the borrower fails to repay"
+          ],
+          "correctIndex": 3,
+          "explanation": "Credit risk means the borrower may not pay interest or principal."
+        },
+        {
+          "question": "Which credit rating is the strongest?",
+          "options": [
+            "BB",
+            "AAA",
+            "BBB",
+            "D"
+          ],
+          "correctIndex": 1,
+          "explanation": "AAA is the highest rating."
+        },
+        {
+          "question": "Why does a weaker company offer a higher coupon?",
+          "options": [
+            "To make the bond easier to repay",
+            "Because the government requires it",
+            "Because its bonds are free of any risk",
+            "To pay investors for taking more risk"
+          ],
+          "correctIndex": 3,
+          "explanation": "Extra risk must be paid for with extra return."
+        },
+        {
+          "question": "A 7% bond and an 11% bond each hold \u20b920,000. How much more does the 11% bond pay in a year?",
+          "options": [
+            "\u20b98,000",
+            "\u20b9400",
+            "\u20b9800",
+            "\u20b92,200"
+          ],
+          "correctIndex": 2,
+          "explanation": "4% of 20,000 = \u20b9800."
+        },
+        {
+          "question": "A very high coupon on an unknown company's bond should make you:",
+          "options": [
+            "Buy as much as you can right away",
+            "Check the rating and the risk before anything else",
+            "Trust whoever sent you the offer",
+            "Ignore the rating because it is old"
+          ],
+          "correctIndex": 1,
+          "explanation": "High coupons are a reason for more checking, not less."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-6",
+      "title": "6. Fixed Deposits and Deposit Insurance",
+      "intro": "Is money in a bank deposit really safe?",
+      "content": "\u26a1 MISSION BRIEFING: FIXED DEPOSITS AND DEPOSIT INSURANCE\nA fixed deposit, or FD, locks money with a bank for a set time at a fixed interest rate. It is simple and predictable. If you break it early, the bank usually lowers the interest. Bank deposits are insured by the DICGC, a subsidiary of the RBI, but only up to \u20b95 lakh per depositor per bank, covering principal and interest together, as of late 2026. FD interest is added to your income and taxed at your slab rate. A parent or guardian opens a deposit for a minor. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nThe \u20b95 lakh cover is per depositor per bank, so \u20b98 lakh at one bank is only partly insured, while \u20b94 lakh at each of two banks is fully insured.\n\n\u26a1 FINANCIAL INTEL: HOW AN FD WORKS\n\u2022 You choose the amount and the time.\n\u2022 The rate is fixed on the day you book it.\n\u2022 Early withdrawal usually brings a lower rate or a penalty.\n\u2022 Interest is added to your taxable income.\n\n\u26a1 FINANCIAL INTEL: DEPOSIT INSURANCE\n\u2022 Cover is \u20b95 lakh per depositor per bank.\n\u2022 It includes principal plus interest.\n\u2022 Savings, fixed, current and recurring deposits at the same bank are added together.\n\n\u26a1 FINANCIAL INTEL: FD LIMITS\n\u2022 After tax and inflation the real return can be small.\n\u2022 Rates on new FDs move with interest rates in the economy.\n\u2022 Check that the bank is covered by DICGC and well regarded.\n\n\ud83c\udf55 MINI CASE: THE SEVEN LAKH QUESTION\nMeera has \u20b97,00,000 in one bank. Only \u20b95,00,000 is covered if the bank fails, so \u20b92,00,000 has no cover. She moves \u20b92,00,000 to a second bank. Now each bank holds less than \u20b95 lakh, including interest, and everything is covered.\n\n\ud83e\uddea TRY IT: SPLIT IT SAFELY\nYou have \u20b98,00,000 and split it equally between two banks. How much is in each bank, and is it covered? How much would be uncovered if all of it were in one bank?\n(Answer: \u20b94,00,000 in each bank, which is within the \u20b95 lakh limit, so it is covered. In one bank, 8,00,000 - 5,00,000 = \u20b93,00,000 would be uncovered.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nAn FD is simple and predictable, and deposit insurance protects up to \u20b95 lakh per bank. Spread large sums across banks.",
+      "quiz": [
+        {
+          "question": "What is the deposit insurance limit per depositor per bank, as of late 2026?",
+          "options": [
+            "\u20b95 lakh",
+            "\u20b91 lakh",
+            "There is no limit",
+            "\u20b950 lakh"
+          ],
+          "correctIndex": 0,
+          "explanation": "The DICGC cover is \u20b95 lakh per depositor per bank."
+        },
+        {
+          "question": "What does the \u20b95 lakh cover include?",
+          "options": [
+            "Only the principal amount",
+            "Principal and interest together",
+            "Only savings accounts",
+            "Only the interest earned"
+          ],
+          "correctIndex": 1,
+          "explanation": "Principal and interest are added together under the limit."
+        },
+        {
+          "question": "\u20b97,00,000 sits in one bank. How much is covered?",
+          "options": [
+            "\u20b95,00,000",
+            "\u20b92,00,000",
+            "\u20b97,00,000",
+            "\u20b93,50,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "The cover stops at \u20b95 lakh for that bank."
+        },
+        {
+          "question": "What usually happens if you break an FD early?",
+          "options": [
+            "Nothing changes at all",
+            "The rate is raised in your favour",
+            "The bank adds a bonus to your interest",
+            "The bank lowers the interest or charges a penalty"
+          ],
+          "correctIndex": 3,
+          "explanation": "Early withdrawal normally costs you part of the interest."
+        },
+        {
+          "question": "How is FD interest taxed?",
+          "options": [
+            "It is taxed at 12.5% for everyone",
+            "It is added to your income and taxed at your slab rate",
+            "It is always completely tax-free",
+            "It is taxed only after ten years"
+          ],
+          "correctIndex": 1,
+          "explanation": "Interest is part of your income, as you saw in Module 12."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-7",
+      "title": "7. Small Savings: PPF, SSY and NSC",
+      "intro": "Which savings schemes does the government offer?",
+      "content": "\u26a1 MISSION BRIEFING: SMALL SAVINGS: PPF, SSY AND NSC\nThe government runs small savings schemes through post offices and banks. Three well-known ones are the Public Provident Fund (PPF), the Sukanya Samriddhi Yojana (SSY) for a girl child, and the National Savings Certificate (NSC). They are backed by the government and their rates are reviewed every quarter. As of October to December 2026, PPF pays 7.1%, SSY 8.2% and NSC 7.7%. Rates can change in later quarters, so always check the latest notice. A parent or guardian opens these accounts for a minor. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nIndia's small savings rates stayed unchanged for ten quarters in a row, up to the October to December 2026 quarter.\n\n\u26a1 FINANCIAL INTEL: THE THREE SCHEMES\n\u2022 PPF: 15-year lock-in, deposits from \u20b9500 to \u20b91.5 lakh a year, and interest is tax-free under current rules.\n\u2022 SSY: for a girl child, a long lock-in and the highest rate of the three.\n\u2022 NSC: a 5-year certificate with interest added every year.\n\n\u26a1 FINANCIAL INTEL: WHY PEOPLE USE THEM\n\u2022 Government backing.\n\u2022 Rates can be higher than many bank FDs.\n\u2022 Lock-ins stop you from spending the money early.\n\n\u26a1 FINANCIAL INTEL: LIMITS\n\u2022 Money is locked, so it is not for emergencies.\n\u2022 Rates are reviewed each quarter and can change.\n\u2022 After inflation, the real return may still be small.\n\n\ud83c\udf55 MINI CASE: THE LONG LOCK-IN\nMeera puts \u20b910,000 in a fictional account paying 7.1%. After one year she has 10,000 x 1.071 = \u20b910,710. By the Rule of 72, money doubles in about 72 \u00f7 7.1 = 10.1 years. The long lock-in is a kind of discipline: she cannot spend it on impulse.\n\n\ud83e\uddea TRY IT: GROW THE CERTIFICATE\nYou put \u20b920,000 in an NSC at 7.7% a year for 5 years, with interest added each year. Roughly how much will you have?\n(Answer: 20,000 x 1.077 five times over = about \u20b928,980.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nSmall savings schemes are government-backed and disciplined, but locked in and reviewed each quarter. Check the latest rates before you decide.",
+      "quiz": [
+        {
+          "question": "Which scheme has a 15-year lock-in?",
+          "options": [
+            "PPF",
+            "A 91-day T-bill",
+            "NSC",
+            "A post office savings account"
+          ],
+          "correctIndex": 0,
+          "explanation": "PPF runs for 15 years."
+        },
+        {
+          "question": "Who is the Sukanya Samriddhi Yojana meant for?",
+          "options": [
+            "Only company employees",
+            "Only adults above sixty",
+            "A girl child",
+            "Any senior citizen"
+          ],
+          "correctIndex": 2,
+          "explanation": "SSY is for the future of a girl child."
+        },
+        {
+          "question": "How often does the government review small savings rates?",
+          "options": [
+            "Never",
+            "Every quarter",
+            "Every month",
+            "Every five years"
+          ],
+          "correctIndex": 1,
+          "explanation": "Rates are announced for each quarter."
+        },
+        {
+          "question": "\u20b910,000 earns 7.1% for one year. What is the amount after the year?",
+          "options": [
+            "\u20b910,100",
+            "\u20b911,710",
+            "\u20b910,710",
+            "\u20b910,071"
+          ],
+          "correctIndex": 2,
+          "explanation": "10,000 x 1.071 = \u20b910,710."
+        },
+        {
+          "question": "What is a downside of locked-in schemes?",
+          "options": [
+            "They are not backed by anyone",
+            "They never pay any interest",
+            "They charge a fee every day",
+            "The money cannot be used easily in an emergency"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lock-ins reduce flexibility, so keep emergency money elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-8",
+      "title": "8. Real Returns: Beating Inflation",
+      "intro": "Is a 7% return really 7%?",
+      "content": "\u26a1 MISSION BRIEFING: REAL RETURNS: BEATING INFLATION\nA headline interest rate is not the whole story. Inflation makes prices rise, so your money buys less. Tax takes a bite from interest too. The real return is what is left after both. A simple estimate is real return = interest rate - inflation rate. If it is zero or negative, your money is losing buying power even while the balance grows. You met inflation in Module 1. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nIf prices rise 5% a year, \u20b9100 of groceries costs \u20b9105 next year. A \u20b9100 deposit paying 5% only keeps up. It does not get ahead.\n\n\u26a1 FINANCIAL INTEL: THE FORMULAS\n\u2022 Real return = interest rate - inflation rate (a close estimate).\n\u2022 After-tax rate = interest rate x (1 - tax rate).\n\u2022 Real after-tax return = after-tax rate - inflation rate.\n\n\u26a1 FINANCIAL INTEL: EXAMPLE NUMBERS\n\u2022 An FD at 7% with inflation at 5%: real return of about 2%.\n\u2022 The same FD taxed at 20%: 5.6% after tax, and about 0.6% real.\n\n\u26a1 FINANCIAL INTEL: WHAT TO DO\n\u2022 Compare options after tax and inflation.\n\u2022 Long-term goals need some growth assets as well.\n\u2022 Do not lock all your money in low real-return places.\n\u2022 Do not take big risks just to beat inflation.\n\n\ud83c\udf55 MINI CASE: THE QUIET LEAK\nAman earns 6.5% on a deposit while inflation is 5%. His real return is about 1.5%. But his interest is taxed at 20%, so after tax he gets 6.5 x 0.8 = 5.2%. After inflation, 5.2 - 5 = 0.2%. His balance grows, but his buying power barely moves.\n\n\ud83e\uddea TRY IT: FIND THE REAL RETURN\nA deposit pays 8%, tax is 30% and inflation is 5%. What is the after-tax rate, and what is the real return after tax?\n(Answer: after tax = 8 x 0.7 = 5.6%. Real return = 5.6 - 5 = 0.6%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nLook past the headline rate. Tax and inflation decide how much your buying power really grows.",
+      "quiz": [
+        {
+          "question": "What does real return mean?",
+          "options": [
+            "The return promised by a broker",
+            "The return shown on the bank poster",
+            "The return left after inflation is taken out",
+            "The return before any charges"
+          ],
+          "correctIndex": 2,
+          "explanation": "Real return measures growth in buying power."
+        },
+        {
+          "question": "A deposit pays 7% and inflation is 5%. What is the approximate real return?",
+          "options": [
+            "7%",
+            "35%",
+            "2%",
+            "12%"
+          ],
+          "correctIndex": 2,
+          "explanation": "7 - 5 = 2%."
+        },
+        {
+          "question": "A deposit pays 8% and is taxed at 30%. What is the after-tax rate?",
+          "options": [
+            "5.6%",
+            "7.7%",
+            "8.0%",
+            "2.4%"
+          ],
+          "correctIndex": 0,
+          "explanation": "8 x 0.7 = 5.6%."
+        },
+        {
+          "question": "A deposit earns 5% after tax and inflation is 6%. What happens to buying power?",
+          "options": [
+            "It doubles over time",
+            "It stays exactly the same",
+            "It falls, even though the balance grows",
+            "It rises by 1% each year"
+          ],
+          "correctIndex": 2,
+          "explanation": "5 - 6 = -1%, so buying power shrinks."
+        },
+        {
+          "question": "Why can't long-term money all sit in low-rate options?",
+          "options": [
+            "Banks refuse large deposits",
+            "Interest is never paid on time",
+            "Growth may not beat inflation over many years",
+            "Governments ban long deposits"
+          ],
+          "correctIndex": 2,
+          "explanation": "Low real returns can leave long-term goals short."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-9",
+      "title": "9. Debt Funds and Liquid Funds",
+      "intro": "Can you invest in bonds without picking each one?",
+      "content": "\u26a1 MISSION BRIEFING: DEBT FUNDS AND LIQUID FUNDS\nA debt mutual fund pools money from many investors and puts it into bonds and other money-market instruments. You buy units, and the value of one unit is the NAV. Debt funds can look steady, but they are not guaranteed. If interest rates rise, the bonds inside fall in price and the NAV can dip. Liquid funds hold very short-term instruments, with a life of up to 91 days, so they move far less. For debt fund units bought on or after 1 April 2023, gains are taxed at your slab rate whatever the holding period, as of late 2026. Tax rules change often, so check the latest ones. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA fund can hold hundreds of bonds, so one company's default may hurt the fund much less than it would hurt someone holding that single bond alone.\n\n\u26a1 FINANCIAL INTEL: TYPES OF DEBT FUNDS\n\u2022 Liquid funds: instruments up to 91 days, often used for parking money.\n\u2022 Short-duration funds: bonds with a few years to maturity.\n\u2022 Gilt funds: only government securities, so low credit risk but bigger price swings.\n\n\u26a1 FINANCIAL INTEL: WHAT CAN GO WRONG\n\u2022 Interest rates rise, so bond prices and the NAV fall.\n\u2022 A borrower in the fund defaults.\n\u2022 Costs, called the expense ratio, reduce your returns.\n\u2022 Past returns never promise future returns.\n\n\u26a1 FINANCIAL INTEL: FD VERSUS DEBT FUND\n\u2022 FD: fixed rate, known amount at the end, insured up to \u20b95 lakh per bank.\n\u2022 Debt fund: no fixed rate, NAV moves, and no bank-style insurance.\n\n\ud83c\udf55 MINI CASE: THE DIP AND THE RECOVERY\nMeera puts \u20b910,000 in a fictional short-duration fund. When yields rise, the NAV falls 2% in a month, so her money is 10,000 x 0.98 = \u20b99,800. She does not panic. Over the next months the fund keeps earning interest from its bonds, and her holding reaches \u20b910,500. She sells with a gain of \u20b9500. At a 20% slab rate the tax is \u20b9100, so she keeps \u20b9400.\n\n\ud83e\uddea TRY IT: TAX THE GAIN\nYou sell debt fund units, bought after 1 April 2023, with a gain of \u20b96,000. Your slab rate is 20%. What is the tax and what do you keep?\n(Answer: tax = 0.20 x 6,000 = \u20b91,200. You keep 6,000 - 1,200 = \u20b94,800.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nDebt funds spread your money across many bonds, but their value moves and nothing is guaranteed. Know the fund type and the tax before you invest.",
+      "quiz": [
+        {
+          "question": "What does a debt mutual fund mainly invest in?",
+          "options": [
+            "Only gold and silver",
+            "Only real estate",
+            "Only shares of large companies",
+            "Bonds and money-market instruments"
+          ],
+          "correctIndex": 3,
+          "explanation": "Debt funds invest in fixed income instruments."
+        },
+        {
+          "question": "What is the NAV of a fund?",
+          "options": [
+            "The value of one unit of the fund",
+            "The interest rate on a bank FD",
+            "The total profit of the fund house",
+            "The fee paid to the broker"
+          ],
+          "correctIndex": 0,
+          "explanation": "NAV is the price of one unit."
+        },
+        {
+          "question": "Why can a debt fund's NAV fall?",
+          "options": [
+            "The government sets a new face value",
+            "Interest rates rise and its bonds lose value",
+            "Units are repriced every month",
+            "The fund house closes on weekends"
+          ],
+          "correctIndex": 1,
+          "explanation": "Rising rates push bond prices down."
+        },
+        {
+          "question": "Liquid funds hold instruments with a life of up to:",
+          "options": [
+            "30 years",
+            "91 days",
+            "5 years",
+            "10 years"
+          ],
+          "correctIndex": 1,
+          "explanation": "Liquid funds stay in very short-term instruments."
+        },
+        {
+          "question": "A debt fund gain of \u20b96,000 (bought after 1 April 2023) is taxed at a 20% slab. What is the tax?",
+          "options": [
+            "\u20b9750",
+            "\u20b9600",
+            "\u20b94,800",
+            "\u20b91,200"
+          ],
+          "correctIndex": 3,
+          "explanation": "0.20 x 6,000 = \u20b91,200."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-10",
+      "title": "10. Gold: Safe Haven or Just Shiny?",
+      "intro": "Does gold protect your money?",
+      "content": "\u26a1 MISSION BRIEFING: GOLD: SAFE HAVEN OR JUST SHINY?\nGold pays no interest or dividend. You earn only if its price rises. Many people hold some gold because it often moves differently from stocks and can hold value when other things are shaky. But gold can also go sideways or fall for years. You can hold it as jewellery or coins, or through gold ETFs and gold funds that track its price. Tax rules differ by form and change often. As of late 2026, physical gold needs more than 24 months to count as long-term and a listed gold ETF more than 12 months, with long-term gains taxed at 12.5%. Always check the latest rules. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nThe government has not issued any new Sovereign Gold Bonds since February 2024, so people who want gold now usually choose gold ETFs, gold funds or physical gold.\n\n\u26a1 FINANCIAL INTEL: WAYS TO HOLD GOLD\n\u2022 Jewellery and coins: you pay making charges and need safe storage.\n\u2022 Gold ETF: units on the exchange that track the gold price, held in a demat account.\n\u2022 Gold fund: a mutual fund that invests in a gold ETF.\n\u2022 Sovereign Gold Bonds: old ones still exist, but no new ones are issued.\n\n\u26a1 FINANCIAL INTEL: WHAT MOVES GOLD\n\u2022 Global gold prices in dollars.\n\u2022 The rupee exchange rate.\n\u2022 Fear in markets and changes in interest rates.\n\n\u26a1 FINANCIAL INTEL: HOW MUCH?\n\u2022 Many plans keep gold to a small slice.\n\u2022 Gold gives no income while you wait.\n\u2022 Do not buy gold only because the price has been rising.\n\n\ud83c\udf55 MINI CASE: JEWELLERY VERSUS ETF\nTake a fictional gold price of \u20b910,000 per gram. Aarav buys 10 g of jewellery at that price plus 12% making charges: 1,00,000 + 12,000 = \u20b91,12,000. The price rises 10% to \u20b911,000 per gram. Selling at the gold price he gets \u20b91,10,000, a loss of \u20b92,000. Meera buys 10 g worth of a gold ETF for \u20b91,00,000, ignoring small costs. It rises 10% to \u20b91,10,000, a gain of \u20b910,000.\n\n\ud83e\uddea TRY IT: FIND THE GAIN\nGold is \u20b910,000 per gram and you buy 5 g through a gold ETF. The price rises to \u20b910,800 per gram. What is your gain, and what is the percent return?\n(Answer: cost = \u20b950,000. Value = 5 x 10,800 = \u20b954,000. Gain = \u20b94,000, which is 8%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nGold pays nothing while you hold it and its price can stall for years. If you want some, keep it small and watch the costs of the form you choose.",
+      "quiz": [
+        {
+          "question": "What does gold pay while you hold it?",
+          "options": [
+            "Nothing, you gain only if the price rises",
+            "A fixed coupon every year",
+            "Interest from the bank every month",
+            "A dividend out of profits"
+          ],
+          "correctIndex": 0,
+          "explanation": "Gold has no income, only price changes."
+        },
+        {
+          "question": "Which is a way to hold gold through the stock exchange?",
+          "options": [
+            "A credit rating",
+            "A corporate bond",
+            "A gold ETF",
+            "A fixed deposit"
+          ],
+          "correctIndex": 2,
+          "explanation": "Gold ETFs trade like shares and track the gold price."
+        },
+        {
+          "question": "10 g of jewellery costs \u20b91,00,000 plus 12% making charges. What is the total cost?",
+          "options": [
+            "\u20b91,12,000",
+            "\u20b91,20,000",
+            "\u20b988,000",
+            "\u20b91,01,200"
+          ],
+          "correctIndex": 0,
+          "explanation": "1,00,000 + 12,000 = \u20b91,12,000."
+        },
+        {
+          "question": "Gold rises from \u20b910,000 to \u20b910,800 per gram. You hold 5 g. What is the gain?",
+          "options": [
+            "\u20b940,000",
+            "\u20b9800",
+            "\u20b94,000",
+            "\u20b954,000"
+          ],
+          "correctIndex": 2,
+          "explanation": "800 x 5 = \u20b94,000."
+        },
+        {
+          "question": "Which statement about gold is true?",
+          "options": [
+            "New SGBs are issued every month",
+            "It pays a guaranteed return",
+            "It can go sideways or fall for long periods",
+            "It always beats inflation every single year"
+          ],
+          "correctIndex": 2,
+          "explanation": "Gold has no guarantee and can stall for years."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-11",
+      "title": "11. REITs and InvITs: Income From Property",
+      "intro": "Can you own a share of rent-earning buildings?",
+      "content": "\u26a1 MISSION BRIEFING: REITS AND INVITS: INCOME FROM PROPERTY\nA REIT, or Real Estate Investment Trust, owns income-earning buildings such as offices and malls and collects rent. You buy its units on the stock exchange, like a share. SEBI rules require a REIT to pass most of its income, at least 90% of its net distributable cash, to unit holders. An InvIT works the same way for roads, power lines and similar projects. Unit prices still rise and fall. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nWith a REIT you can own a small share of large office buildings without buying a whole building.\n\n\u26a1 FINANCIAL INTEL: HOW IT WORKS\n\u2022 The REIT collects rent from tenants.\n\u2022 It pays out most of the income to unit holders.\n\u2022 Units trade on the exchange, so you can sell on any trading day.\n\n\u26a1 FINANCIAL INTEL: WHAT AFFECTS A REIT\n\u2022 Occupancy: how many offices are rented.\n\u2022 Rent changes and the quality of tenants.\n\u2022 Interest rates, because rising rates can lower unit prices.\n\n\u26a1 FINANCIAL INTEL: READING THE PAYOUT\n\u2022 Yield = yearly payout \u00f7 unit price x 100.\n\u2022 Payouts are not guaranteed and can change.\n\u2022 The unit price can fall even while payouts continue.\n\n\ud83c\udf55 MINI CASE: INCOME VERSUS PRICE\nMeera buys 100 fictional REIT units at \u20b9300 each, so she invests \u20b930,000. Over the year she receives \u20b921 per unit, which is \u20b92,100, or 7% of her cost. The unit price then falls to \u20b9270, so her units are worth \u20b927,000, down \u20b93,000. Her total result is 2,100 - 3,000 = -\u20b9900. A good payout did not protect her from a price fall.\n\n\ud83e\uddea TRY IT: FIND THE YIELD\nA REIT unit costs \u20b9250 and pays \u20b915 a year. What is the yield? If you buy 200 units, how much is the yearly payout?\n(Answer: yield = 15 \u00f7 250 x 100 = 6%. Payout = 15 x 200 = \u20b93,000.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nREITs let you earn from property income through the stock market, but payouts can change and prices can fall. Treat them as one small part of a mix.",
+      "quiz": [
+        {
+          "question": "What does a REIT own?",
+          "options": [
+            "Income-earning real estate such as offices",
+            "Only gold bars in a vault",
+            "Only shares of private banks",
+            "Only short-term government bills"
+          ],
+          "correctIndex": 0,
+          "explanation": "REITs own rent-earning property."
+        },
+        {
+          "question": "How can you buy REIT units?",
+          "options": [
+            "Only through a bank FD",
+            "Only directly from the RBI",
+            "By buying a whole building",
+            "On the stock exchange, like a share"
+          ],
+          "correctIndex": 3,
+          "explanation": "REIT units are listed and traded on exchanges."
+        },
+        {
+          "question": "A REIT unit costs \u20b9250 and pays \u20b915 a year. What is the yield?",
+          "options": [
+            "1.7%",
+            "6%",
+            "16.7%",
+            "15%"
+          ],
+          "correctIndex": 1,
+          "explanation": "15 \u00f7 250 x 100 = 6%."
+        },
+        {
+          "question": "Meera gets \u20b92,100 in payouts, but her units lose \u20b93,000 in value. What is her overall result?",
+          "options": [
+            "A gain of \u20b95,100",
+            "A loss of \u20b93,000",
+            "A gain of \u20b9900",
+            "A loss of \u20b9900"
+          ],
+          "correctIndex": 3,
+          "explanation": "2,100 - 3,000 = -\u20b9900."
+        },
+        {
+          "question": "What can lower REIT unit prices?",
+          "options": [
+            "Higher rents with long contracts",
+            "Falling occupancy or rising interest rates",
+            "More tenants paying rent on time",
+            "A guaranteed payout each month"
+          ],
+          "correctIndex": 1,
+          "explanation": "Weaker rent income or higher rates can pull prices down."
+        }
+      ]
+    },
+    {
+      "id": "submod-14-12",
+      "title": "12. Building Your Mix: Growth, Safety and Extras",
+      "intro": "How do all these pieces fit together?",
+      "content": "\u26a1 MISSION BRIEFING: BUILDING YOUR MIX: GROWTH, SAFETY AND EXTRAS\nYou now know the main homes for money. A mix puts them together. Growth assets, such as stocks, aim to grow money over many years. Safety assets, such as bonds, deposits and small savings, steady the ride and protect near-term goals. Gold or REITs can be a small extra. The right mix depends on your goal, how soon you need the money and how large a fall you can handle. Rebalance when the mix drifts, as you learned in Module 9. For a minor, a parent or guardian operates any real account. Tax rules and rates change, so check the latest ones. No mix guarantees a profit. All examples are fictional and this is education, not advice.\n\n\ud83e\udd2f WOW FACT:\nA mix that is 50% stocks can still show only a small loss in a year when stocks fall 10%, because the other half cushions the blow.\n\n\u26a1 FINANCIAL INTEL: THE THREE JOBS\n\u2022 Growth: stocks and equity funds for long-term goals.\n\u2022 Safety: bonds, deposits and small savings for steadiness.\n\u2022 Extras: a small slice of gold or REITs.\n\n\u26a1 FINANCIAL INTEL: MATCH THE MIX TO THE GOAL\n\u2022 Goal in 1 to 2 years: mostly safe options.\n\u2022 Goal in around 5 years: a balance of both.\n\u2022 Goal in 10 years or more: more growth assets.\n\n\u26a1 FINANCIAL INTEL: KEEP IT HEALTHY\n\u2022 Build an emergency fund first, in a safe and easy-to-reach place.\n\u2022 Rebalance once or twice a year.\n\u2022 Write down your goals and your mix.\n\u2022 Do not chase whatever did best last year.\n\n\ud83c\udf55 MINI CASE: ALL STOCKS OR A MIX\nMeera has \u20b91,00,000: \u20b950,000 in stocks, \u20b930,000 in a 7% savings scheme, \u20b910,000 in a gold ETF and \u20b910,000 in a 6.5% FD. In one year stocks fall 10% and gold rises 10%. Stocks lose 5,000. The scheme gains 2,100. Gold gains 1,000. The FD gains 650. Net result: -5,000 + 2,100 + 1,000 + 650 = -\u20b91,250, or -1.25%. Aarav, with everything in stocks, lost \u20b910,000.\n\n\ud83e\uddea TRY IT: TEST THE MIX\n\u20b950,000 is split 60% stocks, 30% bonds and 10% gold. Stocks fall 10%, bonds rise 7% and gold rises 10%. What is the net result?\n(Answer: stocks: 30,000 x -0.10 = -\u20b93,000. Bonds: 15,000 x 0.07 = +\u20b91,050. Gold: 5,000 x 0.10 = +\u20b9500. Net = -3,000 + 1,050 + 500 = -\u20b91,450, or -2.9%.)\n\n\ud83d\udca1 CORE TAKEAWAY:\nA good mix puts growth, safety and a small extra to work for different goals. Review it often, keep emergency money safe and remember that no plan guarantees profit. Congratulations on finishing the Beyond Stocks module!",
+      "quiz": [
+        {
+          "question": "What is the main job of safety assets in a mix?",
+          "options": [
+            "To avoid paying any tax at all",
+            "To steady the ride and protect near-term goals",
+            "To replace all growth assets",
+            "To guarantee the highest return"
+          ],
+          "correctIndex": 1,
+          "explanation": "Safety assets add steadiness, while growth assets add long-term growth."
+        },
+        {
+          "question": "A goal is 1 to 2 years away. Which mix fits best?",
+          "options": [
+            "Mostly safe options",
+            "All in stocks",
+            "All in penny stocks",
+            "All in gold"
+          ],
+          "correctIndex": 0,
+          "explanation": "Near-term money should avoid big price swings."
+        },
+        {
+          "question": "\u20b950,000 is split 60% stocks, 30% bonds and 10% gold. How much is in bonds?",
+          "options": [
+            "\u20b915,000",
+            "\u20b910,000",
+            "\u20b95,000",
+            "\u20b930,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "30% of 50,000 = \u20b915,000."
+        },
+        {
+          "question": "Stocks fall 10% on a \u20b930,000 holding. What is the loss?",
+          "options": [
+            "\u20b910,000",
+            "\u20b927,000",
+            "\u20b9300",
+            "\u20b93,000"
+          ],
+          "correctIndex": 3,
+          "explanation": "10% of 30,000 = \u20b93,000."
+        },
+        {
+          "question": "What should be built first?",
+          "options": [
+            "A large gold position",
+            "A loan to buy more shares",
+            "An emergency fund in a safe place",
+            "A bet on one hot stock"
+          ],
+          "correctIndex": 2,
+          "explanation": "An emergency fund stops you from selling investments at a bad time."
+        }
+      ]
+    }
+  ]
+}

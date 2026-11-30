@@ -1,0 +1,762 @@
+{
+  "id": "mod-15",
+  "title": "Business and Entrepreneurship: From Idea to Income",
+  "submodules": [
+    {
+      "id": "submod-15-1",
+      "title": "1. What Is a Business?",
+      "intro": "Can a good idea become a business without any big money?",
+      "content": "⚡ MISSION BRIEFING: WHAT IS A BUSINESS?\nA business solves a problem for people who are willing to pay. Every business has a customer, a problem, an offer and a price. Big or small, it survives only when customers feel they get more value than the money they hand over. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nSeveral famous companies began in a garage, a spare room or a hostel, with one simple idea and very little money.\n\n⚡ FINANCIAL INTEL: THE FOUR PARTS\n• Customer: the person who pays.\n• Problem: what is missing, slow or annoying for them.\n• Offer: the product or service you provide.\n• Price: what they pay for it.\n\n⚡ FINANCIAL INTEL: PRODUCT OR SERVICE\n• Product: a thing you make or buy and sell, such as candles or notebooks.\n• Service: work or time you provide, such as tutoring or repairs.\n• Many businesses mix both.\n\n⚡ FINANCIAL INTEL: TEST BEFORE YOU BUILD\n• Ask who would use it and how often.\n• Ask what they do today without your offer.\n• Ask what they would pay, then check with real people.\n\n🍕 MINI CASE: THE PUNCTURE PROBLEM\nAarav notices that many classmates cycle to school, and the nearest repair shop is 3 km away. His customer is the cycling classmate, the problem is a flat tyre with no quick fix, and his offer is a simple repair for ₹50. If 20 classmates use it once a month, he earns 20 x 50 = ₹1,000 a month, before costs.\n\n🧪 TRY IT: COUNT THE SALES\nA student sells 25 handmade bookmarks at ₹20 each. How much money comes in? Is that profit?\n(Answer: 25 x 20 = ₹500 of sales. It is not yet profit, because the cost of making them has not been taken out.)\n\n💡 CORE TAKEAWAY:\nA business starts with a real customer problem. Find who is hurting, offer a fix and check that they will pay.",
+      "quiz": [
+        {
+          "question": "What is the main job of a business?",
+          "options": [
+            "Print the biggest signboard in the area",
+            "Sell only products that cost very little",
+            "Copy whatever the nearest shop is doing",
+            "Solve a problem for people who will pay"
+          ],
+          "correctIndex": 3,
+          "explanation": "A business earns by solving a real problem for paying customers."
+        },
+        {
+          "question": "Which of these is a service?",
+          "options": [
+            "A pair of new sports shoes",
+            "A box of fresh dairy sweets",
+            "A set of printed notebooks",
+            "Fixing a friend's cycle tyre"
+          ],
+          "correctIndex": 3,
+          "explanation": "A service is work or time, not a thing you hand over."
+        },
+        {
+          "question": "Which question best tests a business idea early?",
+          "options": [
+            "Which colour logo looks coolest online?",
+            "How big can the shop sign be?",
+            "Can we skip talking to customers?",
+            "Who would pay for this, and how much?"
+          ],
+          "correctIndex": 3,
+          "explanation": "Checking real demand comes before spending on looks."
+        },
+        {
+          "question": "A student sells 25 bookmarks at ₹20 each. What are the total sales?",
+          "options": [
+            "₹45",
+            "₹250",
+            "₹5,000",
+            "₹500"
+          ],
+          "correctIndex": 3,
+          "explanation": "25 x 20 = ₹500."
+        },
+        {
+          "question": "In Aarav's repair idea, who is the customer?",
+          "options": [
+            "The repair shop 3 km away",
+            "Classmates who cycle to school",
+            "The school's sports teacher",
+            "The company making the tyres"
+          ],
+          "correctIndex": 1,
+          "explanation": "The customer is the person who pays for the fix."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-2",
+      "title": "2. How a Business Earns Money",
+      "intro": "Is selling a lot the same as making money?",
+      "content": "⚡ MISSION BRIEFING: HOW A BUSINESS EARNS MONEY\nMoney comes into a business as revenue, which is the price multiplied by the number of units sold. Money goes out as costs. What is left is profit. Revenue is exciting, but profit is what the owner actually keeps. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nRevenue is often called the top line and profit the bottom line, because of where they appear on a company's results page.\n\n⚡ FINANCIAL INTEL: THE THREE WORDS\n• Revenue: all the money from sales.\n• Costs: all the money spent to run the business.\n• Profit = revenue - costs.\n• If costs are bigger than revenue, it is a loss.\n\n⚡ FINANCIAL INTEL: WAYS TO EARN\n• Selling products at a price.\n• Charging for a service or for time.\n• Subscriptions: a regular payment for continued use.\n• Commission: a small cut for helping to make a sale.\n\n⚡ FINANCIAL INTEL: WATCH OUT\n• High sales with higher costs still means a loss.\n• Count every cost, including materials and travel.\n• Do not mix up money taken with money kept.\n\n🍕 MINI CASE: THE REVISION SHEETS\nMeera prints revision sheets and sells 40 sets at ₹30 each, so revenue is 40 x 30 = ₹1,200. Paper, ink and printing cost her ₹500 in total. Her profit is 1,200 - 500 = ₹700. If costs had been ₹1,300, she would have had a loss of ₹100.\n\n🧪 TRY IT: FIND THE PROFIT\nA student sells 60 candles at ₹150 each. Costs are ₹6,200. What are the revenue and the profit?\n(Answer: Revenue = 60 x 150 = ₹9,000. Profit = 9,000 - 6,200 = ₹2,800.)\n\n💡 CORE TAKEAWAY:\nRevenue is money in, costs are money out, and profit is what is left. Always check profit, not only sales.",
+      "quiz": [
+        {
+          "question": "What is revenue?",
+          "options": [
+            "The money left after paying costs",
+            "The money borrowed to start",
+            "The money paid to the tax office",
+            "All the money earned from sales"
+          ],
+          "correctIndex": 3,
+          "explanation": "Revenue is the total from sales, before costs."
+        },
+        {
+          "question": "Revenue is ₹5,000 and costs are ₹3,800. What is the profit?",
+          "options": [
+            "₹1,200",
+            "₹8,800",
+            "₹3,800",
+            "₹5,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "5,000 - 3,800 = ₹1,200."
+        },
+        {
+          "question": "Costs are ₹9,000 and revenue is ₹8,200. What is the result?",
+          "options": [
+            "A loss of ₹800",
+            "A profit of ₹800",
+            "A profit of ₹17,200",
+            "Exactly break-even"
+          ],
+          "correctIndex": 0,
+          "explanation": "Costs are higher, so 9,000 - 8,200 = ₹800 is lost."
+        },
+        {
+          "question": "Which is an example of a subscription?",
+          "options": [
+            "A one-time purchase of a pencil",
+            "A single bus ticket for today",
+            "A one-off lunch bought at school",
+            "A monthly fee for a learning app"
+          ],
+          "correctIndex": 3,
+          "explanation": "A subscription is a regular payment for continued use."
+        },
+        {
+          "question": "Why is profit more useful to watch than sales alone?",
+          "options": [
+            "Profit is always a bigger number than sales",
+            "Sales can be high while costs eat everything",
+            "Sales figures are never checked by anyone",
+            "Costs matter only for very large companies"
+          ],
+          "correctIndex": 1,
+          "explanation": "High sales can still end in a loss."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-3",
+      "title": "3. Fixed and Variable Costs",
+      "intro": "Which costs stay put and which grow with every sale?",
+      "content": "⚡ MISSION BRIEFING: FIXED AND VARIABLE COSTS\nCosts come in two main kinds. Fixed costs stay the same however many units you make, such as a stall fee or a monthly software plan. Variable costs rise with each unit, such as ingredients and packaging. Total cost = fixed costs + (variable cost per unit x units). All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nWhen a business makes more units, the fixed cost in each unit shrinks, which is one reason big producers can often sell for less.\n\n⚡ FINANCIAL INTEL: FIXED COSTS\n• Rent for a stall or a room.\n• Tools bought once.\n• A monthly subscription.\n• You pay them even if you sell nothing.\n\n⚡ FINANCIAL INTEL: VARIABLE COSTS\n• Ingredients, packaging and delivery per order.\n• They rise and fall with the number sold.\n• They are zero if you make nothing.\n\n⚡ FINANCIAL INTEL: WHY IT MATTERS\n• Fixed costs are the risk you carry before the first sale.\n• Spreading fixed costs over more units lowers the cost of each unit.\n• Cutting the wrong variable cost can hurt quality.\n\n🍕 MINI CASE: THE COOKIE STALL\nAarav pays ₹300 for a stall at the school fair. Each cookie costs ₹12 in ingredients and packaging. For 50 cookies his total cost is 300 + (12 x 50) = 300 + 600 = ₹900. The average cost of each cookie is 900 ÷ 50 = ₹18.\n\n🧪 TRY IT: ADD IT UP\nA stall fee is ₹500 and each item costs ₹20 to make. What is the total cost for 40 items, and the average cost per item?\n(Answer: Total = 500 + (20 x 40) = ₹1,300. Average = 1,300 ÷ 40 = ₹32.50.)\n\n💡 CORE TAKEAWAY:\nKnow which costs are fixed and which are variable. Fixed costs set your starting risk, and variable costs shape each sale.",
+      "quiz": [
+        {
+          "question": "Which is a fixed cost?",
+          "options": [
+            "Flour used for each batch",
+            "Boxes used for each order",
+            "A monthly fee for a stall",
+            "Delivery charge for each parcel"
+          ],
+          "correctIndex": 2,
+          "explanation": "A fixed cost stays the same however much you sell."
+        },
+        {
+          "question": "Which is a variable cost?",
+          "options": [
+            "Packaging used for every item sold",
+            "Yearly rent for a small workshop",
+            "A machine bought once for the shop",
+            "A fixed monthly phone plan for work"
+          ],
+          "correctIndex": 0,
+          "explanation": "Packaging grows with each unit sold."
+        },
+        {
+          "question": "Fixed cost is ₹400 and variable cost is ₹15 a unit. What is the total cost for 100 units?",
+          "options": [
+            "₹1,900",
+            "₹1,500",
+            "₹2,300",
+            "₹415"
+          ],
+          "correctIndex": 0,
+          "explanation": "400 + (15 x 100) = ₹1,900."
+        },
+        {
+          "question": "A fixed cost of ₹600 is spread over 200 units. How much fixed cost is in each unit?",
+          "options": [
+            "₹6",
+            "₹30",
+            "₹3",
+            "₹120"
+          ],
+          "correctIndex": 2,
+          "explanation": "600 ÷ 200 = ₹3."
+        },
+        {
+          "question": "What happens to the fixed cost per unit as you make more units?",
+          "options": [
+            "It rises because more units need more rent",
+            "It falls because it is shared by more units",
+            "It stays the same because costs never change",
+            "It becomes variable once volume is high"
+          ],
+          "correctIndex": 1,
+          "explanation": "The same fixed cost is divided across more units."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-4",
+      "title": "4. Profit, Loss and Margins",
+      "intro": "How do you tell a healthy business from a busy one?",
+      "content": "⚡ MISSION BRIEFING: PROFIT, LOSS AND MARGINS\nProfit tells you how many rupees you keep. Margin tells you how many rupees you keep out of every 100 you sell. Gross profit = revenue - direct costs of making the product. Net profit = revenue - all costs. Profit margin = profit ÷ revenue x 100. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nTwo businesses can have the same sales, yet one keeps ₹5 of every ₹100 and the other keeps ₹20.\n\n⚡ FINANCIAL INTEL: TWO KINDS OF PROFIT\n• Gross profit: after the direct cost of making the items.\n• Net profit: after every cost, including rent, wages and tax.\n• Net profit is what finally remains.\n\n⚡ FINANCIAL INTEL: MARGIN\n• Margin % = profit ÷ revenue x 100.\n• Margin lets you compare businesses of different sizes.\n• A higher margin gives more cushion if costs rise.\n\n⚡ FINANCIAL INTEL: READING MARGINS\n• A thin margin means small changes can wipe out profit.\n• Compare with similar businesses.\n• A margin that rises over time is a good sign.\n\n🍕 MINI CASE: BIG SHOP OR SMALL STALL\nShop A has revenue of ₹1,00,000 and a profit of ₹5,000, so its margin is 5,000 ÷ 1,00,000 x 100 = 5%. Stall B has revenue of ₹40,000 and a profit of ₹8,000, so its margin is 8,000 ÷ 40,000 x 100 = 20%. Shop A sells 2.5 times as much, but Stall B keeps more money and a much bigger share of each sale.\n\n🧪 TRY IT: FIND THE MARGIN\nRevenue is ₹12,000 and all costs are ₹9,600. What are the profit and the margin?\n(Answer: Profit = 12,000 - 9,600 = ₹2,400. Margin = 2,400 ÷ 12,000 x 100 = 20%.)\n\n💡 CORE TAKEAWAY:\nProfit shows the amount and margin shows the share. Use both to judge whether a business is healthy.",
+      "quiz": [
+        {
+          "question": "How is profit margin worked out?",
+          "options": [
+            "Revenue divided by costs, times 100",
+            "Profit divided by revenue, times 100",
+            "Costs divided by profit, times 100",
+            "Profit plus revenue, divided by two"
+          ],
+          "correctIndex": 1,
+          "explanation": "Margin = profit ÷ revenue x 100."
+        },
+        {
+          "question": "Revenue is ₹20,000 and profit is ₹3,000. What is the margin?",
+          "options": [
+            "3%",
+            "17%",
+            "85%",
+            "15%"
+          ],
+          "correctIndex": 3,
+          "explanation": "3,000 ÷ 20,000 x 100 = 15%."
+        },
+        {
+          "question": "What is net profit?",
+          "options": [
+            "Revenue left after paying only materials",
+            "Revenue before any costs are counted",
+            "The cash you hold in the bank today",
+            "Revenue left after every cost is paid"
+          ],
+          "correctIndex": 3,
+          "explanation": "Net profit comes after all costs."
+        },
+        {
+          "question": "Shop A has a 5% margin and Stall B has 20%. Which keeps more of each ₹100 sold?",
+          "options": [
+            "Stall B keeps ₹20; Shop A keeps ₹5",
+            "Shop A keeps ₹20; Stall B keeps ₹5",
+            "Both keep the same share of sales",
+            "Neither keeps anything from sales"
+          ],
+          "correctIndex": 0,
+          "explanation": "A 20% margin means ₹20 kept per ₹100 of sales."
+        },
+        {
+          "question": "Why is a thin margin risky?",
+          "options": [
+            "It means the owner pays no tax at all",
+            "A small rise in costs can erase profit",
+            "It guarantees prices can never be cut",
+            "It shows the business has no customers"
+          ],
+          "correctIndex": 1,
+          "explanation": "With little cushion, small changes cause losses."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-5",
+      "title": "5. The Break-Even Point",
+      "intro": "How many sales until you stop losing money?",
+      "content": "⚡ MISSION BRIEFING: THE BREAK-EVEN POINT\nThe break-even point is the number of units you must sell to cover all your costs, with zero profit and zero loss. Each unit sold adds a contribution: price minus variable cost. Break-even units = fixed costs ÷ contribution per unit. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nMany new businesses make a loss at first, and the break-even point shows how far away profit really is.\n\n⚡ FINANCIAL INTEL: THE FORMULA\n• Contribution per unit = price - variable cost per unit.\n• Break-even units = fixed costs ÷ contribution.\n• Round up, because you cannot sell part of a unit.\n\n⚡ FINANCIAL INTEL: BELOW AND ABOVE\n• Below break-even: a loss.\n• At break-even: no profit and no loss.\n• Above it: each extra unit adds its contribution as profit.\n\n⚡ FINANCIAL INTEL: MOVING THE POINT\n• Higher fixed costs push break-even up.\n• A higher price or a lower variable cost brings it down.\n• Always ask whether the break-even number is a realistic amount of sales.\n\n🍕 MINI CASE: THE COOKIE BREAK-EVEN\nAarav's stall fee is ₹300. A cookie sells for ₹30 and costs ₹12, so each sale adds 30 - 12 = ₹18. Break-even = 300 ÷ 18 = 16.7, so he needs 17 cookies. At 17 cookies the contribution is 17 x 18 = ₹306, just above the ₹300 fee. Cookie number 18 onward is profit.\n\n🧪 TRY IT: FIND THE BREAK-EVEN\nFixed costs are ₹2,000, the price is ₹100 and the variable cost is ₹60. What is the break-even? What is the profit if you sell 70 units?\n(Answer: Contribution = 100 - 60 = ₹40. Break-even = 2,000 ÷ 40 = 50 units. At 70 units: 70 x 40 = 2,800, minus 2,000 = ₹800 profit.)\n\n💡 CORE TAKEAWAY:\nBreak-even tells you the sales you need before you earn a rupee of profit. Check it before you spend.",
+      "quiz": [
+        {
+          "question": "What does break-even mean?",
+          "options": [
+            "Sales where the shop closes for the day",
+            "Sales where prices are always doubled",
+            "Sales where only variable costs are paid",
+            "Sales where profit and loss are both zero"
+          ],
+          "correctIndex": 3,
+          "explanation": "At break-even, revenue exactly covers all costs."
+        },
+        {
+          "question": "Price is ₹50 and variable cost is ₹30 a unit. What is the contribution per unit?",
+          "options": [
+            "₹80",
+            "₹30",
+            "₹20",
+            "₹50"
+          ],
+          "correctIndex": 2,
+          "explanation": "50 - 30 = ₹20."
+        },
+        {
+          "question": "Fixed costs are ₹1,000 and contribution is ₹20 a unit. What is the break-even?",
+          "options": [
+            "20 units",
+            "50 units",
+            "200 units",
+            "1,020 units"
+          ],
+          "correctIndex": 1,
+          "explanation": "1,000 ÷ 20 = 50 units."
+        },
+        {
+          "question": "Fixed costs rise while price and variable cost stay the same. What happens?",
+          "options": [
+            "Break-even sales go up",
+            "Break-even sales go down",
+            "Break-even sales stay unchanged",
+            "Contribution per unit goes up"
+          ],
+          "correctIndex": 0,
+          "explanation": "More fixed cost needs more units to cover it."
+        },
+        {
+          "question": "Break-even is 50 units and contribution is ₹40. What is the profit at 70 units?",
+          "options": [
+            "₹800",
+            "₹2,800",
+            "₹1,400",
+            "₹80"
+          ],
+          "correctIndex": 0,
+          "explanation": "20 units above break-even x ₹40 = ₹800."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-6",
+      "title": "6. Pricing: Finding the Right Price",
+      "intro": "How do you decide what to charge?",
+      "content": "⚡ MISSION BRIEFING: PRICING: FINDING THE RIGHT PRICE\nPrice decides how many people buy and how much you keep. Three common ways to set it are cost-plus (cost plus a markup), competitor-based (near what similar sellers charge) and value-based (what the customer feels it is worth). Markup % = (price - cost) ÷ cost x 100. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nA price that is too low can hurt a business as much as a price that is too high, because it may never cover the costs.\n\n⚡ FINANCIAL INTEL: THREE WAYS TO PRICE\n• Cost-plus: add a markup to your cost.\n• Competitor-based: check what others charge.\n• Value-based: price by the benefit the customer feels.\n\n⚡ FINANCIAL INTEL: THE MARKUP MATHS\n• Price = cost x (1 + markup rate).\n• A markup of 50% on ₹80 gives 80 x 1.5 = ₹120.\n• Check that the price still beats your full cost per unit.\n\n⚡ FINANCIAL INTEL: PRICE AND DEMAND\n• Higher prices usually mean fewer buyers.\n• Discounts cut the profit per unit, so more sales are needed.\n• Test a price with a small group before settling on it.\n\n🍕 MINI CASE: THE CANDLE PRICE\nMeera's candle costs ₹80 to make. With a 50% markup she gets 80 x 1.5 = ₹120. A similar candle at the fair sells for ₹110, so she tests ₹110 with 10 friends and 8 say yes. She decides on ₹110, which still leaves ₹30 per candle.\n\n🧪 TRY IT: SET THE PRICE\nAn item costs ₹200 and you add a 25% markup. What are the price and the profit per unit?\n(Answer: Price = 200 x 1.25 = ₹250. Profit per unit = 250 - 200 = ₹50.)\n\n💡 CORE TAKEAWAY:\nSet a price that covers costs, suits your customers and holds up against competitors. Test it before you commit.",
+      "quiz": [
+        {
+          "question": "What is cost-plus pricing?",
+          "options": [
+            "Adding a markup to the cost of making it",
+            "Matching the lowest price you can find",
+            "Charging whatever feels lucky that day",
+            "Halving the price after each sale made"
+          ],
+          "correctIndex": 0,
+          "explanation": "Cost-plus means cost plus a markup."
+        },
+        {
+          "question": "A product costs ₹60 and the markup is 50%. What is the price?",
+          "options": [
+            "₹110",
+            "₹30",
+            "₹90",
+            "₹120"
+          ],
+          "correctIndex": 2,
+          "explanation": "60 x 1.5 = ₹90."
+        },
+        {
+          "question": "Price ₹100, cost ₹70, then a 20% discount. What is the profit per unit?",
+          "options": [
+            "₹30",
+            "₹10",
+            "₹20",
+            "₹80"
+          ],
+          "correctIndex": 1,
+          "explanation": "The price falls to ₹80, so profit is 80 - 70 = ₹10."
+        },
+        {
+          "question": "What is value-based pricing?",
+          "options": [
+            "Pricing by the weight of the finished product",
+            "Pricing equal to what the owner paid",
+            "Pricing by how useful it feels to customers",
+            "Pricing only by the colour of the packaging"
+          ],
+          "correctIndex": 2,
+          "explanation": "Value-based pricing follows the benefit customers feel."
+        },
+        {
+          "question": "Why can a very low price be a problem?",
+          "options": [
+            "It always makes the competitor close down",
+            "It may not cover the costs of making it",
+            "It is banned for all small businesses",
+            "It stops customers from ever comparing prices"
+          ],
+          "correctIndex": 1,
+          "explanation": "A price below cost means a loss on every sale."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-7",
+      "title": "7. Customers, Competition and Testing",
+      "intro": "How do you find out if anyone wants your idea?",
+      "content": "⚡ MISSION BRIEFING: CUSTOMERS, COMPETITION AND TESTING\nBefore you spend money, learn who your customers are, how many there are and who else serves them. Your target customer is the group most likely to buy. Competition is anyone who solves the same problem, including doing nothing. Test with a small trial before you invest more. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nA simple survey of 30 people can save weeks of work, because it shows whether anyone wants the idea at all.\n\n⚡ FINANCIAL INTEL: KNOW YOUR CUSTOMER\n• Who are they and how old are they?\n• What do they already do or buy?\n• How often would they buy, and how much would they pay?\n\n⚡ FINANCIAL INTEL: SIZE UP COMPETITION\n• Direct: sellers of the same thing.\n• Indirect: other ways to solve the same problem.\n• Find what you can do better, cheaper, quicker or nicer.\n\n⚡ FINANCIAL INTEL: TEST SMALL\n• Survey: ask many people a few questions.\n• Pilot: sell to a small group first.\n• Friends often say yes to be kind, so trust real purchases more than promises.\n\n🍕 MINI CASE: THE SURVEY\nAarav asks 30 classmates if they would pay ₹50 for a cycle repair at school. 12 say yes, so 12 ÷ 30 x 100 = 40%. His school has 600 students, so 40% would be 240 buyers. Because people often overstate, he halves it to 120 and plans for that.\n\n🧪 TRY IT: READ THE SURVEY\nYou ask 50 people and 15 say they would buy. What percent is that? If the whole group has 400 people, how many buyers does that suggest?\n(Answer: 15 ÷ 50 x 100 = 30%. 30% of 400 = 120 possible buyers.)\n\n💡 CORE TAKEAWAY:\nKnow your customer, study competitors and test with a small trial. Real purchases are worth more than polite promises.",
+      "quiz": [
+        {
+          "question": "What is a target customer?",
+          "options": [
+            "The person who owns the nearest shop",
+            "The group most likely to buy your offer",
+            "Anyone who walks past without stopping",
+            "Your closest friend who supports you"
+          ],
+          "correctIndex": 1,
+          "explanation": "A target customer is the group you aim to serve."
+        },
+        {
+          "question": "Which is indirect competition?",
+          "options": [
+            "A shop selling the exact same thing",
+            "A supplier who sells you materials",
+            "Another way to solve the same problem",
+            "A customer who wants a lower price"
+          ],
+          "correctIndex": 2,
+          "explanation": "Indirect competitors solve the same need differently."
+        },
+        {
+          "question": "12 of 30 people say yes. What percent is that?",
+          "options": [
+            "12%",
+            "30%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "12 ÷ 30 x 100 = 40%."
+        },
+        {
+          "question": "Why trust real purchases over friends' promises?",
+          "options": [
+            "Friends may say yes only to be polite",
+            "Purchases are always smaller than promises",
+            "Friends never know anything about prices",
+            "Promises are always more accurate than sales"
+          ],
+          "correctIndex": 0,
+          "explanation": "People often say yes to be kind, but money is honest."
+        },
+        {
+          "question": "What is a pilot?",
+          "options": [
+            "A full launch across the whole city",
+            "A small first sale to test the idea",
+            "A loan taken before the first sale",
+            "A contract that cannot be changed"
+          ],
+          "correctIndex": 1,
+          "explanation": "A pilot is a low-risk trial before a bigger launch."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-8",
+      "title": "8. Cash Flow: Profit Is Not Cash",
+      "intro": "Why do profitable businesses still run out of money?",
+      "content": "⚡ MISSION BRIEFING: CASH FLOW: PROFIT IS NOT CASH\nCash flow is the movement of money in and out of a business. A business can show a profit on paper and still run out of cash, because customers may pay late while bills fall due now. Many young businesses struggle not from a lack of profit but from a lack of cash at the right time. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nRunning out of cash is one of the most common reasons small businesses close, even ones that look profitable.\n\n⚡ FINANCIAL INTEL: PROFIT VERSUS CASH\n• Profit counts a sale when it is made.\n• Cash counts money only when it actually moves.\n• A sale on credit is profit now and cash later.\n\n⚡ FINANCIAL INTEL: COMMON CASH TRAPS\n• Paying for materials before customers pay you.\n• Large orders that pay after 30 to 60 days.\n• Spending the profit before the cash has arrived.\n\n⚡ FINANCIAL INTEL: KEEPING CASH HEALTHY\n• Ask for part payment in advance.\n• Keep a small cash buffer.\n• Track what you are owed and chase it early.\n\n🍕 MINI CASE: THE LATE PAYER\nMeera sells 100 bags to a shop at ₹300 each, so sales are ₹30,000. She paid ₹18,000 for materials in advance, so her profit on paper is 30,000 - 18,000 = ₹12,000. The shop pays in 60 days. She had ₹20,000, spent ₹18,000 and has only ₹2,000 left. Rent of ₹3,000 falls due next week, so she cannot pay it even though the business is profitable.\n\n🧪 TRY IT: CASH OR PROFIT\nOpening cash is ₹10,000. You pay ₹7,000 for materials and sell goods worth ₹15,000 on credit, to be paid in 45 days. What is your cash today, and your profit on paper?\n(Answer: Cash today = 10,000 - 7,000 = ₹3,000. Profit on paper = 15,000 - 7,000 = ₹8,000.)\n\n💡 CORE TAKEAWAY:\nProfit is not cash. Plan when money comes in and goes out, and keep a buffer.",
+      "quiz": [
+        {
+          "question": "What is cash flow?",
+          "options": [
+            "The profit written in the year's report",
+            "The price printed on a product's label",
+            "Money moving into and out of a business",
+            "The total value of unsold goods"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cash flow tracks real money as it moves."
+        },
+        {
+          "question": "A sale is made on credit. What does it add today?",
+          "options": [
+            "Cash in hand, but no profit yet",
+            "Neither profit nor cash in any way",
+            "Profit on paper, but no cash yet",
+            "A fixed cost for the whole month"
+          ],
+          "correctIndex": 2,
+          "explanation": "The sale counts as profit, but the money has not arrived."
+        },
+        {
+          "question": "Cash is ₹10,000 and you pay ₹7,000 for materials. How much cash is left?",
+          "options": [
+            "₹3,000",
+            "₹17,000",
+            "₹7,000",
+            "₹10,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "10,000 - 7,000 = ₹3,000."
+        },
+        {
+          "question": "Which habit protects cash flow?",
+          "options": [
+            "Giving every customer 90 days to pay",
+            "Spending all profit as soon as booked",
+            "Asking for part payment in advance",
+            "Ordering extra stock without checking"
+          ],
+          "correctIndex": 2,
+          "explanation": "Advance payment brings cash in sooner."
+        },
+        {
+          "question": "Why can a profitable business still fail?",
+          "options": [
+            "Profitable businesses never pay any rent",
+            "Customers always pay before they order",
+            "Profit and cash are always identical",
+            "It may lack cash when bills are due"
+          ],
+          "correctIndex": 3,
+          "explanation": "Bills must be paid in cash on time."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-9",
+      "title": "9. Funding a Small Venture",
+      "intro": "Where does the starting money come from?",
+      "content": "⚡ MISSION BRIEFING: FUNDING A SMALL VENTURE\nStarting costs money. Funding can come from your own savings, family and friends, loans, investors, or grants and competitions. A loan must be repaid with interest, while an investor gets a share of the business. Each choice has a cost, so raise only what you really need. A parent or guardian must handle any loan or legal paperwork for someone under 18. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nMany small ventures start with the owner's own savings, long before anyone else puts in money.\n\n⚡ FINANCIAL INTEL: SOURCES OF MONEY\n• Own savings: no repayment, but it is your own risk.\n• Family and friends: flexible, but agree the terms in writing.\n• Loan: repay the amount plus interest.\n• Investor: gives money for a share of the business.\n• Grants and contests: free money, but competitive.\n\n⚡ FINANCIAL INTEL: LOAN VERSUS INVESTOR\n• Simple loan interest = amount x rate x years.\n• Investor share = money put in ÷ business value.\n• A loan keeps your ownership, while an investor shares the risk and the profit.\n\n⚡ FINANCIAL INTEL: GOVERNMENT SUPPORT\n• The Mudra scheme gives small business loans in bands: Shishu up to ₹50,000, Kishor above ₹50,000 up to ₹5 lakh, and Tarun above ₹5 lakh up to ₹10 lakh, as far as we know in late 2026.\n• Other startup and small business schemes also exist.\n• Limits change, so check the official website for the latest.\n\n🍕 MINI CASE: THE ₹50,000 NEED\nAarav needs ₹50,000 for a small workshop. A bank loan at 12% a year would cost 50,000 x 0.12 = ₹6,000 in interest for one year, so he repays ₹56,000. An investor offers ₹50,000 for a 25% share, which values the business at 50,000 ÷ 0.25 = ₹2,00,000. The loan costs him ₹6,000 a year, while the investor takes a quarter of every future profit.\n\n🧪 TRY IT: COMPARE THE COST\nYou borrow ₹80,000 at 10% a year for one year. How much interest do you pay, and how much do you repay in all? Another investor puts in ₹1,00,000 for 20%. What is the business value?\n(Answer: Interest = 80,000 x 0.10 = ₹8,000. Total repaid = ₹88,000. Value = 1,00,000 ÷ 0.20 = ₹5,00,000.)\n\n💡 CORE TAKEAWAY:\nBorrow only what you can repay, and give away ownership only when the trade is worth it. Start small.",
+      "quiz": [
+        {
+          "question": "What must you do with a loan?",
+          "options": [
+            "Repay it only if the business grows",
+            "Give the lender part of the business",
+            "Repay the amount borrowed plus interest",
+            "Pay it back only with free gifts"
+          ],
+          "correctIndex": 2,
+          "explanation": "A loan is repaid with interest, whatever happens."
+        },
+        {
+          "question": "What does an investor usually receive?",
+          "options": [
+            "A promise of fixed monthly interest",
+            "A guaranteed refund of money on demand",
+            "A free copy of the product forever",
+            "A part-ownership share in the business"
+          ],
+          "correctIndex": 3,
+          "explanation": "Investors take a share, not a fixed repayment."
+        },
+        {
+          "question": "You borrow ₹50,000 at 12% a year for one year. What is the interest?",
+          "options": [
+            "₹600",
+            "₹12,000",
+            "₹62,000",
+            "₹6,000"
+          ],
+          "correctIndex": 3,
+          "explanation": "50,000 x 0.12 = ₹6,000."
+        },
+        {
+          "question": "An investor puts ₹1,00,000 for 20%. What is the business value?",
+          "options": [
+            "₹20,000",
+            "₹5,00,000",
+            "₹1,20,000",
+            "₹2,00,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "1,00,000 ÷ 0.20 = ₹5,00,000."
+        },
+        {
+          "question": "Who must handle a loan for someone under 18?",
+          "options": [
+            "A parent or legal guardian",
+            "A friend of the same age",
+            "The shopkeeper next door",
+            "A classmate who owns a shop"
+          ],
+          "correctIndex": 0,
+          "explanation": "A minor cannot sign a loan alone."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-10",
+      "title": "10. Business Forms, Rules and Risk",
+      "intro": "What happens if the business owes more than it has?",
+      "content": "⚡ MISSION BRIEFING: BUSINESS FORMS, RULES AND RISK\nA business needs a legal form. Common ones in India are a sole proprietorship (one owner), a partnership (two or more owners under a deed), an LLP (limited liability partnership) and a private limited company. The key difference is liability: whether the owner's own money is at risk if the business owes more than it has. Rules about age, registration and tax apply, so adults and professionals must handle them. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nA private limited company is treated by law as a separate person from its owners, so it can own property and sign contracts in its own name.\n\n⚡ FINANCIAL INTEL: THE MAIN FORMS\n• Sole proprietorship: simplest, and the owner is liable for all debts.\n• Partnership: shared profit, and partners are usually liable.\n• LLP: each partner's liability is limited to their contribution.\n• Private limited company: a separate legal person, with the most paperwork.\n\n⚡ FINANCIAL INTEL: RULES TO KNOW\n• Contracts and loans normally need an adult, and a minor needs a guardian.\n• Businesses above a turnover limit usually must register for GST.\n• Udyam registration is for micro, small and medium enterprises.\n• Limits and rules change, so check the official websites.\n\n⚡ FINANCIAL INTEL: STAY SAFE\n• Keep business money separate from personal money.\n• Keep records of every sale and bill.\n• Ask a parent, a guardian or an accountant before registering.\n\n🍕 MINI CASE: THE UNLIMITED RISK\nTwo 19-year-olds run a candle business as a sole proprietorship. It owes suppliers ₹5,00,000 but has only ₹2,00,000 of assets. With unlimited liability, they could be asked to pay the remaining 5,00,000 - 2,00,000 = ₹3,00,000 from personal money. Under a limited-liability form, their risk would be limited to what they put in, though a lender may still ask for a personal guarantee.\n\n🧪 TRY IT: COUNT THE RISK\nA business owes ₹4,00,000 and has ₹1,50,000 of assets. As a sole proprietor, how much could you be asked to cover from personal money?\n(Answer: 4,00,000 - 1,50,000 = ₹2,50,000, because liability is unlimited.)\n\n💡 CORE TAKEAWAY:\nPick a legal form to match the risk and the rules. Adults and professionals handle the paperwork, and young founders should start with a parent or guardian.",
+      "quiz": [
+        {
+          "question": "What does limited liability mean?",
+          "options": [
+            "Owners can lose only what they put in",
+            "Owners can never earn more than a limit",
+            "Owners pay no tax on any profit made",
+            "Owners cannot sell any of their shares"
+          ],
+          "correctIndex": 0,
+          "explanation": "Limited liability caps the owner risk at their investment."
+        },
+        {
+          "question": "Which form has one owner and unlimited liability?",
+          "options": [
+            "A private limited company",
+            "A limited liability partnership",
+            "A sole proprietorship",
+            "A government-owned company"
+          ],
+          "correctIndex": 2,
+          "explanation": "A sole proprietor is personally liable for all debts."
+        },
+        {
+          "question": "What does a partnership deed record?",
+          "options": [
+            "The price tag of each product sold",
+            "The names of all regular customers",
+            "How partners share money and duties",
+            "The tax slab of every single partner"
+          ],
+          "correctIndex": 2,
+          "explanation": "The deed sets the rules between partners."
+        },
+        {
+          "question": "A sole proprietor's business owes ₹4,00,000 and has ₹1,50,000 of assets. What more could the owner be asked to pay?",
+          "options": [
+            "₹1,50,000",
+            "₹2,50,000",
+            "₹4,00,000",
+            "₹5,50,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "4,00,000 - 1,50,000 = ₹2,50,000."
+        },
+        {
+          "question": "Who should handle registrations and contracts for a minor's venture?",
+          "options": [
+            "A parent or guardian with a professional",
+            "The student alone, after school hours",
+            "A friend who also happens to be a minor",
+            "Nobody, because rules do not apply"
+          ],
+          "correctIndex": 0,
+          "explanation": "Legal paperwork needs an adult and often a professional."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-11",
+      "title": "11. Reading a Business Like an Investor",
+      "intro": "How do business basics help you judge a stock?",
+      "content": "⚡ MISSION BRIEFING: READING A BUSINESS LIKE AN INVESTOR\nEverything you learned about businesses helps you judge stocks. A listed company shows its revenue, profit and debt in its results. Revenue growth shows whether sales are rising. Margin shows how much of each sale is kept. EPS is profit per share, and P/E compares the share price with EPS. Numbers from a single quarter never tell the whole story. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nWhen you buy a share, you become a part-owner of a real business, so its sales, costs and cash all matter to you.\n\n⚡ FINANCIAL INTEL: FOUR QUICK CHECKS\n• Revenue growth = (new - old) ÷ old x 100.\n• Net profit margin = net profit ÷ revenue x 100.\n• EPS = net profit ÷ number of shares.\n• P/E = share price ÷ EPS.\n\n⚡ FINANCIAL INTEL: WHAT TO LOOK FOR\n• Steady growth over several years.\n• Healthy margins compared with similar companies.\n• Debt that the company can comfortably repay.\n• Cash that matches the reported profit.\n\n⚡ FINANCIAL INTEL: WARNING SIGNS\n• Sales rising but profit falling.\n• Profit shown, but cash always short.\n• Growing debt to fund growth.\n• One good quarter treated as a trend.\n\n🍕 MINI CASE: A FICTIONAL COMPANY\nCompany X had revenue of ₹100 crore last year and ₹120 crore this year, which is growth of 20 ÷ 100 x 100 = 20%. Its net profit is ₹12 crore, a margin of 12 ÷ 120 x 100 = 10%. With 6 crore shares, EPS is 12 ÷ 6 = ₹2. At a share price of ₹40, P/E = 40 ÷ 2 = 20.\n\n🧪 TRY IT: READ THE RESULTS\nRevenue grew from ₹200 crore to ₹230 crore, and net profit is ₹23 crore. What are the growth and the margin?\n(Answer: Growth = 30 ÷ 200 x 100 = 15%. Margin = 23 ÷ 230 x 100 = 10%.)\n\n💡 CORE TAKEAWAY:\nBusiness basics make stock numbers meaningful. Look at growth, margin, debt and cash together, and over several years.",
+      "quiz": [
+        {
+          "question": "Revenue goes from ₹100 crore to ₹120 crore. What is the growth?",
+          "options": [
+            "12%",
+            "120%",
+            "20%",
+            "83%"
+          ],
+          "correctIndex": 2,
+          "explanation": "20 ÷ 100 x 100 = 20%."
+        },
+        {
+          "question": "Net profit is ₹12 crore and revenue is ₹120 crore. What is the margin?",
+          "options": [
+            "1%",
+            "10%",
+            "12%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "12 ÷ 120 x 100 = 10%."
+        },
+        {
+          "question": "Net profit is ₹12 crore and there are 6 crore shares. What is the EPS?",
+          "options": [
+            "₹2",
+            "₹6",
+            "₹12",
+            "₹72"
+          ],
+          "correctIndex": 0,
+          "explanation": "12 ÷ 6 = ₹2 per share."
+        },
+        {
+          "question": "Which is a warning sign for a company?",
+          "options": [
+            "Steady growth over five years of data",
+            "Debt that is easily repaid from cash",
+            "Profit that matches the cash earned",
+            "Sales rising while profit keeps falling"
+          ],
+          "correctIndex": 3,
+          "explanation": "Rising sales with falling profit suggests costs are out of control."
+        },
+        {
+          "question": "Why avoid judging a firm on one quarter?",
+          "options": [
+            "One quarter can be unusually good or bad",
+            "Quarterly results are never published anywhere",
+            "A quarter is too long to measure anything",
+            "Only the share price matters, never sales"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trends over years are more reliable than one result."
+        }
+      ]
+    },
+    {
+      "id": "submod-15-12",
+      "title": "12. Your Student Venture Plan",
+      "intro": "Can you fit a business idea on one page?",
+      "content": "⚡ MISSION BRIEFING: YOUR STUDENT VENTURE PLAN\nA one-page plan turns an idea into something you can test. Write down the customer, the problem, your offer, your price, your costs, your break-even, your funding and your biggest risks. Then run a tiny trial before spending real money. Always get a parent or guardian's permission, follow school rules and never borrow money for a first experiment. All examples are fictional and this is education, not advice.\n\n🤯 WOW FACT:\nA plan that fits on one page is often clearer than a long one, because it forces you to keep only what matters.\n\n⚡ FINANCIAL INTEL: THE ONE-PAGE PLAN\n• Customer and problem.\n• Offer and price.\n• Fixed and variable costs.\n• Break-even units and expected profit.\n• Funding source and the first test.\n\n⚡ FINANCIAL INTEL: RUN A SMALL TEST\n• Start with 10 to 20 customers you can reach.\n• Keep records of sales, costs and feedback.\n• Compare the results with your plan and adjust.\n\n⚡ FINANCIAL INTEL: STAY SAFE AND LEGAL\n• Get a parent's or guardian's permission.\n• Follow school and local rules.\n• Never share bank or OTP details with buyers.\n• Use only your own savings for a first test.\n\n🍕 MINI CASE: MEERA'S PLAN\nMeera plans to sell fabric pencil pouches. The price is ₹150, the variable cost is ₹90 and the fixed cost is ₹600 for a stall. Contribution = 150 - 90 = ₹60 per pouch. Break-even = 600 ÷ 60 = 10 pouches. If she sells 60, revenue is ₹9,000, variable costs are ₹5,400, fixed costs are ₹600, and profit is 9,000 - 5,400 - 600 = ₹3,000.\n\n🧪 TRY IT: BUILD YOUR NUMBERS\nPrice is ₹120, variable cost is ₹70 and fixed cost is ₹1,000. What is the break-even, and the profit if you sell 80 units?\n(Answer: Contribution = 120 - 70 = ₹50. Break-even = 1,000 ÷ 50 = 20 units. Profit at 80 units = 80 x 50 - 1,000 = ₹3,000.)\n\n💡 CORE TAKEAWAY:\nWrite a one-page plan, test small, track your numbers and stay safe. Congratulations on finishing the Business and Entrepreneurship module!",
+      "quiz": [
+        {
+          "question": "What should a one-page venture plan include?",
+          "options": [
+            "Only the logo and the shop's name",
+            "Only a long list of future dreams",
+            "Only the names of all competitors",
+            "Customer, price, costs and break-even"
+          ],
+          "correctIndex": 3,
+          "explanation": "A plan covers the customer, the money and the first test."
+        },
+        {
+          "question": "Price is ₹150, variable cost is ₹90 and fixed cost is ₹600. What is the break-even?",
+          "options": [
+            "4 units",
+            "6 units",
+            "10 units",
+            "60 units"
+          ],
+          "correctIndex": 2,
+          "explanation": "Contribution is ₹60, so 600 ÷ 60 = 10 units."
+        },
+        {
+          "question": "Meera sells 60 pouches in that plan. What is the profit?",
+          "options": [
+            "₹3,600",
+            "₹3,000",
+            "₹9,000",
+            "₹5,400"
+          ],
+          "correctIndex": 1,
+          "explanation": "9,000 - 5,400 - 600 = ₹3,000."
+        },
+        {
+          "question": "What is a sensible first step for a teen founder?",
+          "options": [
+            "A large loan to buy plenty of stock",
+            "Quitting school to focus on sales",
+            "Skipping the plan and renting a shop",
+            "A tiny trial using your own savings"
+          ],
+          "correctIndex": 3,
+          "explanation": "Small and safe tests limit the damage if it fails."
+        },
+        {
+          "question": "Which is a safe habit when selling?",
+          "options": [
+            "Share your OTP to speed up payments",
+            "Never share bank or OTP details",
+            "Accept payments through unknown links",
+            "Send goods before checking any payment"
+          ],
+          "correctIndex": 1,
+          "explanation": "OTP and bank details must stay private."
+        }
+      ]
+    }
+  ]
+}
