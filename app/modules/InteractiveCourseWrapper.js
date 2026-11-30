@@ -7,7 +7,7 @@ import Mascot from '@/components/Mascot';
 const STORE_PREFIX = 'bullrun_progress_v3_';
 let storeKey = STORE_PREFIX + 'guest';
 
-// XP plan: every module is worth exactly 1200 XP (12 modules x 1200 = 14,400 XP in total).
+// XP plan: every module is worth exactly 1200 XP (15 modules x 1200 = 18,000 XP in total).
 // Early lessons in a module are easier, so they give less XP. The last lessons are the hardest and give the most.
 const MODULE_XP = 1200;
 const LESSON_XP_12 = [70, 75, 80, 85, 90, 95, 100, 105, 110, 120, 130, 140];
@@ -36,7 +36,9 @@ const LEVELS = [
   { name: 'Market Strategist', min: 9200 },
   { name: 'Money Mentor', min: 11000 },
   { name: 'Bull Run Master', min: 12800 },
-  { name: 'Bull Run Legend', min: 14400 },
+  { name: 'Bull Run Champion', min: 14400 },
+  { name: 'Bull Run Grandmaster', min: 16100 },
+  { name: 'Bull Run Legend', min: 18000 },
 ];
 
 const CSS = `
@@ -136,11 +138,11 @@ function Confetti({ count = 36 }) {
 }
 
 // One chat message from Bulzo
-function Msg({ line, big }) {
+function Msg({ line, big, light, ink }) {
   const isBullet = line.charAt(0) === '\u2022' || /^\d+\.\s/.test(line);
   return (
-    <div className="br-msg flex items-start gap-2.5 bg-bull-bg/70 border border-bull-line rounded-2xl rounded-tl-md p-3 text-slate-100">
-      {isBullet && <span className="text-bull-lime font-black font-mono">{'\u27a4'}</span>}
+    <div className={'br-msg flex items-start gap-2.5 border rounded-2xl rounded-tl-md p-3' + (light ? '' : ' bg-bull-bg/70 border-bull-line text-slate-100')} style={light ? { ...LIGHT_BUBBLE, color: ink } : undefined}>
+      {isBullet && <span className={'font-black font-mono' + (light ? '' : ' text-bull-lime')}>{'\u27a4'}</span>}
       <span className={(big ? 'text-base sm:text-lg font-bold ' : 'text-sm font-medium ') + 'leading-relaxed'}>
         {line.replace(/^[\u2022]\s*/, '')}
       </span>
@@ -148,9 +150,9 @@ function Msg({ line, big }) {
   );
 }
 
-function Typing() {
+function Typing({ light, ink }) {
   return (
-    <div className="br-msg inline-flex items-center gap-1.5 bg-bull-bg/70 border border-bull-line rounded-2xl rounded-tl-md px-4 py-3 text-slate-400" aria-label="Bulzo is typing">
+    <div className={'br-msg inline-flex items-center gap-1.5 border rounded-2xl rounded-tl-md px-4 py-3' + (light ? '' : ' bg-bull-bg/70 border-bull-line text-slate-400')} style={light ? { ...LIGHT_BUBBLE, color: ink } : undefined} aria-label="Bulzo is typing">
       <span className="br-dot" />
       <span className="br-dot" style={{ animationDelay: '.15s' }} />
       <span className="br-dot" style={{ animationDelay: '.3s' }} />
@@ -675,6 +677,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                     role="log"
                     aria-live="polite"
                     className={'br-slide rounded-3xl border p-4 sm:p-6 space-y-4 ' + st.box}
+                    style={light ? { colorScheme: 'light' } : undefined}
                   >
                     {/* Bulzo and his title bubble */}
                     <div className="flex items-end gap-3 sm:gap-4">
@@ -710,9 +713,9 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                     {/* Bulzo's messages */}
                     <div className="space-y-2.5">
                       {curLines.slice(0, shown).map((l, i) => (
-                        <Msg key={i} line={l} big={(b.kind === 'wow' || b.kind === 'takeaway') && !(card === 0 && i === 0)} />
+                        <Msg key={i} line={l} big={(b.kind === 'wow' || b.kind === 'takeaway') && !(card === 0 && i === 0)} light={light} ink={TITLE_COLOR[b.kind]} />
                       ))}
-                      {!allShown && <Typing />}
+                      {!allShown && <Typing light={light} ink={TITLE_COLOR[b.kind]} />}
                     </div>
 
                     {/* Reactions */}
@@ -725,8 +728,8 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                           <button
                             key={k}
                             onClick={(e) => { e.stopPropagation(); onReact(k); }}
-                            className="br-msg px-3.5 py-2 rounded-full border border-bull-line bg-bull-surface text-slate-100 text-xs font-black hover:border-bull-lime/60 active:scale-95 transition"
-                            style={{ animationDelay: delay + 's' }}
+                            className={'br-msg px-3.5 py-2 rounded-full border text-xs font-black active:scale-95 transition' + (light ? '' : ' border-bull-line bg-bull-surface text-slate-100 hover:border-bull-lime/60')}
+                            style={{ animationDelay: delay + 's', ...(light ? { ...LIGHT_BUBBLE, color: TITLE_COLOR[b.kind] } : {}) }}
                           >
                             {label}
                           </button>
