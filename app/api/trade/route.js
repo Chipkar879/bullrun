@@ -19,7 +19,7 @@ const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 const round4 = (n) => Math.round((n + Number.EPSILON) * 10000) / 10000;
 
 // XP per sale (unlimited). Retune here.
-const TRADE_XP = { profit: 30, bigProfit: 70, loss: 10, bigPct: 0.02 };
+const TRADE_XP = { profit: 30, bigProfit: 70, loss: 0, bigPct: 0.02 };
 // Sales below this value earn no XP. 0 = all sales count.
 const MIN_SELL_VALUE = 500;
 
