@@ -13,8 +13,10 @@ import m10 from '@/app/data/Mod_10.json';
 import m11 from '@/app/data/Mod_11.json';
 import m12 from '@/app/data/Mod_12.json';
 import m13 from '@/app/data/Mod_13.json';
+import m14 from '@/app/data/Mod_14.json';
+import m15 from '@/app/data/Mod_15.json';
 
-const MODS = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13];
+const MODS = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15];
 
 // Remove correct answers and explanations before data is sent to the browser.
 // Answers are checked on the server at /api/quiz-check.
