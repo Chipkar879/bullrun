@@ -705,7 +705,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                           style={light ? LIGHT_BUBBLE : undefined}
                         />
                         <div className="text-xs font-mono font-black uppercase tracking-widest opacity-70">{st.label}</div>
-                        <h4 className={'font-black text-base sm:text-xl leading-tight' + (light ? '' : ' text-white')}>{b.head}</h4>
+                        <h4 className={'font-black text-base sm:text-xl leading-tight' + (light ? '' : ' text-white')} style={light ? { color: TITLE_COLOR[b.kind] } : undefined}>{b.head}</h4>
                         {rx && <p className="mt-1.5 text-sm font-bold">{rx.say}</p>}
                       </div>
                     </div>
