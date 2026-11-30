@@ -467,6 +467,30 @@ export default function Leaderboard() {
     };
   }, []);
 
+  // Keep every trader's saved net worth current, even for people who are not logged in
+  useEffect(() => {
+    if (!user) return undefined;
+    let active = true;
+    const refreshAll = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session || !active) return;
+        await fetch('/api/refresh-leaderboard', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + session.access_token },
+        });
+      } catch (error) {
+        console.warn('Net worth refresh failed', error);
+      }
+    };
+    refreshAll();
+    const timer = setInterval(refreshAll, 60000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [user]);
+
   const isPersonalTrack = profile?.role === 'personal';
 
   // ---- display-only values, all derived from the rows already loaded ----

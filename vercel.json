@@ -7,6 +7,10 @@
     {
       "path": "/api/cron/penalties",
       "schedule": "35 18 * * *"
+    },
+    {
+      "path": "/api/cron/refresh-networth",
+      "schedule": "50 18 * * *"
     }
   ]
 }
