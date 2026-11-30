@@ -18,6 +18,11 @@ const bad = (message, status = 400) => Response.json({ error: message }, { statu
 const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 const round4 = (n) => Math.round((n + Number.EPSILON) * 10000) / 10000;
 
+// XP per sale (unlimited). Retune here.
+const TRADE_XP = { profit: 30, bigProfit: 70, loss: 10, bigPct: 0.02 };
+// Sales below this value earn no XP. 0 = all sales count.
+const MIN_SELL_VALUE = 500;
+
 // Works out the price, charges and cash effect. Used for both the preview and the real trade,
 // so the number the student sees before confirming is the number the server charges.
 async function buildQuote(userId, sym, side, qty, marketPrice) {
@@ -168,6 +173,26 @@ export async function POST(req) {
       }
     } catch (penErr) { console.error('penalty failed', penErr); }
 
+    let xpEarned = 0;
+    if (side === 'SELL') {
+      try {
+        const basis = built.avgCost * qty;
+        const pnl = Number(data.realized_gross);
+        const value = built.quote.price * qty;
+        if (basis > 0 && Number.isFinite(pnl) && value >= MIN_SELL_VALUE) {
+          if (pnl > 0) {
+            xpEarned = pnl / basis > TRADE_XP.bigPct
+              ? TRADE_XP.bigProfit : TRADE_XP.profit;
+          } else {
+            xpEarned = TRADE_XP.loss;
+          }
+          const r = await admin.from('trade_history')
+            .update({ xp: xpEarned }).eq('id', data.history_id);
+          if (r.error) { console.error(r.error.message); xpEarned = 0; }
+        }
+      } catch (e) { console.error(e); xpEarned = 0; }
+    }
+
     const netWorth = await recomputeNetWorth(user.id, prices);
 
     return Response.json({
@@ -183,6 +208,7 @@ export async function POST(req) {
       historyId: data.history_id,
       netWorth,
       xpNote,
+      xpEarned,
     });
   } catch (e) {
     console.error('trade failed', e);

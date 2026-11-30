@@ -1182,6 +1182,7 @@ export default function RealSimulatorPage() {
         cashEffect: Number(result.cashEffect),
         newBalance: Number(result.balance),
         xpNote: result.xpNote || null,
+        xpEarned: Number(result.xpEarned) || 0,
       });
 
       setOrderStage('SUCCESS');
@@ -1626,9 +1627,14 @@ export default function RealSimulatorPage() {
                       </div>
                       <div className="sim-scroll sim-body space-y-3">
                         <div className="flex items-center gap-3">
-                          <Mascot mood={executedReceipt.xpNote ? 'encouraging' : 'celebrating'} size={56} eager />
+                          <Mascot mood={executedReceipt.xpNote || executedReceipt.xpEarned === 10 ? 'encouraging' : executedReceipt.xpEarned === 70 ? 'trophy' : 'celebrating'} size={56} eager />
                           <p className="text-sm font-bold text-emerald-300">Your simulated order went through.</p>
                         </div>
+                        {executedReceipt.xpEarned > 0 && (
+                          <p className="animate-scaleUp text-sm font-black text-bull-lime">
+                            +{executedReceipt.xpEarned} XP{executedReceipt.xpEarned >= 70 ? ' - Big win, over 2% profit!' : executedReceipt.xpEarned >= 30 ? ' - Profitable trade!' : ' - Every trade teaches you something.'}
+                          </p>
+                        )}
                         {executedReceipt.xpNote && <p className="text-xs font-bold text-amber-200">{executedReceipt.xpNote}</p>}
                         <dl className="text-sm divide-y divide-bull-line">
                           {[
