@@ -482,6 +482,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
   const takeawayDone = mode === 'read' && curBlock && curBlock.kind === 'takeaway' && allShown;
   const mascotSize = small ? 92 : 128;
   const lastCard = card >= blocks.length - 1;
+  const blockCopy = (e) => e.preventDefault();
 
   return (
     <div className="space-y-8 relative antialiased font-sans">
@@ -623,7 +624,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
 
       {/* LESSON PLAYER */}
       {lesson && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xl bg-bull-bg/90">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-xl bg-bull-bg/90 select-none" style={{ userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }} onCopy={blockCopy} onCut={blockCopy} onContextMenu={blockCopy} onDragStart={blockCopy}>
           {result && result.passed && <Confetti />}
           {takeawayDone && <Confetti key={lesson.id + '-t'} count={24} />}
           <div className="bg-bull-surface border border-bull-lime/50 rounded-3xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh] shadow-[0_0_60px_rgba(163,230,53,0.2)] br-slide relative">
@@ -800,7 +801,13 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                     {result.passed && <p className="font-mono font-black text-amber-400">+{xpFor(lesson.id)} XP {'\ud83d\udd25'}</p>}
                   </div>
                   <div className="space-y-3">
-                    {quiz.map((q, qi) => {
+                    {!result.passed && (
+                      <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 text-sm text-amber-100 space-y-1">
+                        <p className="font-black">Answers stay hidden until you pass.</p>
+                        <p className="text-amber-200/80">Read the lesson again, then retake the quiz. You need {result.needed} correct to pass.</p>
+                      </div>
+                    )}
+                    {result.passed && quiz.map((q, qi) => {
                       const r = result.results[qi];
                       return (
                         <div key={qi} className={'p-4 rounded-2xl border space-y-2 ' + (r.correct ? 'bg-emerald-950/30 border-emerald-700/60' : 'bg-rose-950/30 border-rose-700/60')}>
