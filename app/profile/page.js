@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
@@ -12,6 +12,105 @@ import { AVATARS, BADGES, LEVELS, RARITY, BB_TO_CASH, MIN_BB, avatarById } from 
 
 const inr = (n) => '\u20B9' + Math.round(Number(n) || 0).toLocaleString('en-IN');
 const announceAvatar = (id) => window.dispatchEvent(new CustomEvent('bullrun-avatar', { detail: id }));
+
+const CSS = `
+@keyframes pfSpin{to{transform:rotate(360deg)}}
+@keyframes pfDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.15)}}
+@keyframes pfDrift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-36px,24px) scale(.95)}}
+@keyframes pfTwinkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+@keyframes pfGrad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes pfRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pfShine{0%{transform:translateX(-130%) skewX(-20deg)}55%,100%{transform:translateX(230%) skewX(-20deg)}}
+@keyframes pfPulse{0%,100%{box-shadow:0 0 0 0 var(--pf-glow, rgba(183,243,74,.0))}50%{box-shadow:0 0 30px 4px var(--pf-glow, rgba(183,243,74,.45))}}
+@keyframes pfTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pfRing{from{stroke-dashoffset:100}}
+@keyframes pfFlame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.18) rotate(4deg)}}
+@keyframes pfFall{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@keyframes pfFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pf-spin{animation:pfSpin 5s linear infinite}
+.pf-drift{animation:pfDrift 11s ease-in-out infinite}
+.pf-drift2{animation:pfDrift2 14s ease-in-out infinite}
+.pf-twinkle{animation:pfTwinkle 3.2s ease-in-out infinite}
+.pf-gradtext{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pfGrad 6s linear infinite}
+.pf-rise{animation:pfRise .6s cubic-bezier(.22,1,.36,1) both}
+.pf-shine{position:relative;overflow:hidden}
+.pf-shine::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:pfShine 3.8s ease-in-out infinite;pointer-events:none}
+.pf-pulse{animation:pfPulse 2.4s ease-in-out infinite}
+.pf-ticker{display:flex;width:max-content;animation:pfTicker 38s linear infinite}
+.pf-ticker:hover{animation-play-state:paused}
+.pf-ring{animation:pfRing 1.4s cubic-bezier(.22,1,.36,1) both}
+.pf-flame{display:inline-block;animation:pfFlame 1.1s ease-in-out infinite}
+.pf-float{animation:pfFloatY 3.4s ease-in-out infinite}
+.pf-tilt{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pf-tilt:hover{transform:translateY(-5px) scale(1.02)}
+.pf-fall{position:fixed;top:0;animation-name:pfFall;animation-timing-function:linear;animation-fill-mode:forwards}
+.badge-pop{animation:badgePop 2.6s ease-in-out infinite}
+@keyframes badgePop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){
+  .pf-spin,.pf-drift,.pf-drift2,.pf-twinkle,.pf-gradtext,.pf-rise,.pf-shine::after,.pf-pulse,.pf-ticker,.pf-ring,.pf-flame,.pf-float,.badge-pop{animation:none!important}
+  .pf-tilt:hover{transform:none}
+}
+`;
+
+// Counts up to a number. Starts from the last value, so refreshes glide instead of jumping.
+function useCountUp(target, ms) {
+  const duration = ms || 1100;
+  const [v, setV] = useState(0);
+  const prev = useRef(0);
+  useEffect(() => {
+    const end = Number(target) || 0;
+    const calm = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { prev.current = end; setV(end); return undefined; }
+    const from = prev.current;
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / duration);
+      const e = 1 - Math.pow(1 - p, 3);
+      const cur = from + (end - from) * e;
+      prev.current = cur;
+      setV(cur);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  return v;
+}
+
+function CountUp({ value, format }) {
+  const v = useCountUp(value);
+  return <>{format ? format(v) : Math.round(v).toLocaleString('en-IN')}</>;
+}
+
+function Confetti({ count = 40 }) {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: count }).map((_, i) => ({
+        left: (i * 37) % 100,
+        delay: (i % 8) * 0.12,
+        dur: 2.4 + (i % 5) * 0.35,
+        size: 16 + (i % 4) * 5,
+        ch: ['\u{1F389}', '\u2728', '\u26A1', '\u{1F4B0}', '\u{1F525}', '\u{1F3C6}'][i % 6],
+      })),
+    [count]
+  );
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[70] overflow-hidden" aria-hidden="true">
+      {bits.map((b, i) => (
+        <span key={i} className="pf-fall" style={{ left: b.left + '%', animationDelay: b.delay + 's', animationDuration: b.dur + 's', fontSize: b.size }}>{b.ch}</span>
+      ))}
+    </div>
+  );
+}
+
+const SPARKS = Array.from({ length: 14 }).map((_, i) => ({
+  left: (i * 29 + 7) % 96,
+  top: (i * 41 + 11) % 88,
+  delay: (i % 7) * 0.45,
+  size: 10 + (i % 3) * 5,
+  ch: i % 3 === 0 ? '\u2728' : i % 3 === 1 ? '\u2B50' : '\u2726',
+}));
 
 function Avatar({ id, size = 'h-24 w-24', text = 'text-5xl' }) {
   const a = avatarById(id);
@@ -27,12 +126,17 @@ function Avatar({ id, size = 'h-24 w-24', text = 'text-5xl' }) {
   );
 }
 
-function BadgeTile({ b, got }) {
+function BadgeTile({ b, got, i }) {
   const r = RARITY[b.rarity] || RARITY.common;
+  const legendary = got && b.rarity === 'legendary';
   return (
     <div
-      className={'rounded-2xl border p-3 text-center transition-transform ' + (got ? 'hover:-translate-y-1' : 'border-bull-line bg-bull-bg')}
-      style={got ? { borderColor: r.color, background: 'linear-gradient(160deg, ' + b.c[0] + '26, ' + b.c[1] + '40)', boxShadow: '0 0 20px ' + b.c[1] + '55' } : undefined}
+      className={'pf-rise pf-tilt rounded-2xl border p-3 text-center ' + (got ? 'pf-shine' : 'border-bull-line bg-bull-bg') + (legendary ? ' pf-pulse' : '')}
+      style={{
+        animationDelay: Math.min(i, 20) * 0.04 + 's',
+        '--pf-glow': b.c[1] + '99',
+        ...(got ? { borderColor: r.color, background: 'linear-gradient(160deg, ' + b.c[0] + '26, ' + b.c[1] + '40)', boxShadow: '0 0 20px ' + b.c[1] + '55' } : {}),
+      }}
     >
       <div
         className={'mx-auto h-16 w-16 rounded-full grid place-items-center text-3xl ' + (got ? 'badge-pop' : 'bg-bull-raised border border-bull-line')}
@@ -53,6 +157,31 @@ function BadgeTile({ b, got }) {
   );
 }
 
+function ProgressRing({ pct, size = 112, children }) {
+  const p = Math.max(0, Math.min(100, pct));
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg viewBox="0 0 120 120" width={size} height={size} className="-rotate-90">
+        <defs>
+          <linearGradient id="pfRingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#B7F34A" />
+            <stop offset="55%" stopColor="#19C6B4" />
+            <stop offset="100%" stopColor="#B28DFF" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,.18)" strokeWidth="11" />
+        <circle
+          className="pf-ring"
+          cx="60" cy="60" r="50" fill="none" stroke="url(#pfRingGrad)" strokeWidth="11" strokeLinecap="round"
+          pathLength="100" strokeDasharray="100" strokeDashoffset={100 - p}
+          style={{ filter: 'drop-shadow(0 0 6px rgba(183,243,74,.55))', transition: 'stroke-dashoffset 1s ease' }}
+        />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
+    </div>
+  );
+}
+
 export default function ProfilePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -60,6 +189,7 @@ export default function ProfilePage() {
   const [data, setData] = useState(null);
   const [rank, setRank] = useState(null);
   const [toast, setToast] = useState('');
+  const [party, setParty] = useState(false);
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState('');
   const [status, setStatus] = useState({ message: '', ok: false, busy: false });
@@ -115,6 +245,14 @@ export default function ProfilePage() {
   useEffect(() => {
     loadAll().catch((e) => console.error('Profile load error', e)).finally(() => setLoading(false));
   }, [loadAll]);
+
+  // Confetti burst for a new badge
+  useEffect(() => {
+    if (!String(toast).startsWith('New badge')) return undefined;
+    setParty(true);
+    const t = setTimeout(() => setParty(false), 4500);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   // Same number as the World tab on the leaderboard, refreshed every 10 seconds
   const rankedId = me && !me.staff ? me.id : null;
@@ -188,6 +326,7 @@ export default function ProfilePage() {
   if (loading || !me) {
     return (
       <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans">
+        <style>{CSS}</style>
         <Navbar />
         <div className="max-w-5xl mx-auto px-6 pt-32 pb-24 flex justify-center">
           <div className="text-center space-y-3">
@@ -207,13 +346,40 @@ export default function ProfilePage() {
   const capLeft = data ? Math.max(0, data.bb.cap - data.bb.used30) : 0;
   const card = 'bg-bull-surface border border-bull-line rounded-3xl';
 
+  const c0 = rk ? rk.rank.c[0] : '#B7F34A';
+  const c1 = rk ? rk.rank.c[1] : '#19C6B4';
+  const c2 = rk ? rk.rank.c[2] : '#B28DFF';
+  const hour = new Date().getHours();
+  const greeting = hour < 5 ? 'Burning the midnight oil' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 22 ? 'Good evening' : 'Late night grind';
+  const lessonPct = data && data.stats.totalLessons ? (data.stats.lessons / data.stats.totalLessons) * 100 : 0;
+
+  const tickerItems = data ? [
+    '\u{1F525} ' + data.xp.toLocaleString('en-IN') + ' XP earned',
+    '\u{1F3C5} Rank: ' + (rk ? rk.rank.name : ''),
+    '\u{1F396}\uFE0F ' + earnedCount + ' badges collected',
+    '\u{1F4DA} ' + data.stats.lessons + ' lessons passed',
+    '\u{1F4C8} ' + data.stats.trades + ' trades made',
+    '\u26A1 ' + data.streak + ' day quiz streak',
+    '\u{1F402} Keep the bull running',
+  ] : [];
+
+  const statCards = [
+    ['Net worth', me.netWorth, inr, 'text-white', '\u{1F4B8}', '#19C6B4'],
+    ['Practice cash', me.cash, inr, 'text-white', '\u{1F4B5}', '#B7F34A'],
+    ['Bazaar Bucks', me.bb, (v) => Math.round(v).toLocaleString('en-IN') + ' BB', 'text-bull-lime', '\u{1FA99}', '#F5C542'],
+    ['Quiz streak', data ? data.streak : 0, (v) => Math.round(v) + ' days', 'text-amber-300', 'flame', '#FF8A3D'],
+    ['World place', rank || null, (v) => '#' + Math.round(v), 'text-emerald-400', '\u{1F30D}', '#B28DFF'],
+  ];
+
   return (
     <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-24 pb-20">
+      <style>{CSS}</style>
       <Navbar />
+      {party && <Confetti />}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5 animate-fadeInFast">
 
         {toast && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-bull-lime/50 bg-bull-raised px-4 py-3 text-sm font-bold text-white" role="status">
+          <div className="pf-rise flex items-center justify-between gap-3 rounded-2xl border border-bull-lime/50 bg-bull-raised px-4 py-3 text-sm font-bold text-white pf-pulse" style={{ '--pf-glow': 'rgba(183,243,74,.45)' }} role="status">
             <span className="flex items-center gap-3"><Mascot mood={String(toast).startsWith('New badge') ? 'celebrating' : 'oops'} size={48} eager />{toast}</span>
             <button onClick={() => setToast('')} className="text-xs text-slate-400 hover:text-white" aria-label="Dismiss">Close</button>
           </div>
@@ -229,31 +395,41 @@ export default function ProfilePage() {
         )}
 
         {/* Header */}
-        <section className={card + ' p-6 sm:p-8 relative overflow-hidden'}>
-          <div className="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-bull-lime/15 blur-3xl pointer-events-none" />
+        <section className={card + ' p-6 sm:p-8 relative overflow-hidden pf-rise'} style={{ borderColor: c1 + '66', boxShadow: '0 0 60px ' + c1 + '22' }}>
+          <div className="pf-drift absolute -top-24 -right-16 w-72 h-72 rounded-full blur-3xl pointer-events-none" style={{ background: c1 + '33' }} />
+          <div className="pf-drift2 absolute -bottom-28 -left-20 w-72 h-72 rounded-full blur-3xl pointer-events-none" style={{ background: c2 + '26' }} />
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+            {SPARKS.map((s, i) => (
+              <span key={i} className="pf-twinkle absolute" style={{ left: s.left + '%', top: s.top + '%', animationDelay: s.delay + 's', fontSize: s.size, color: c0 }}>{s.ch}</span>
+            ))}
+          </div>
           <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
             <div className="relative self-center sm:self-auto">
-              <Avatar id={me.avatar} />
+              <div className="relative rounded-[28px] overflow-hidden p-1" style={{ boxShadow: '0 0 36px ' + c1 + '77' }}>
+                <div className="pf-spin absolute -inset-1/2" style={{ background: 'conic-gradient(' + c0 + ', ' + c1 + ', ' + c2 + ', ' + c0 + ')' }} />
+                <div className="relative pf-float"><Avatar id={me.avatar} /></div>
+              </div>
               {!me.staff && (
-                <button onClick={() => setPicker(true)} aria-label="Edit avatar" className="absolute -bottom-2 -right-2 h-9 w-9 rounded-full bg-bull-lime text-bull-ink font-black text-xs shadow-lg grid place-items-center hover:scale-105 transition-transform">
+                <button onClick={() => setPicker(true)} aria-label="Edit avatar" className="absolute -bottom-2 -right-2 h-9 w-9 rounded-full bg-bull-lime text-bull-ink font-black text-xs shadow-lg grid place-items-center hover:scale-110 transition-transform">
                   Edit
                 </button>
               )}
             </div>
             <div className="flex-1 min-w-0 text-center sm:text-left space-y-2">
+              <p className="text-xs font-black uppercase tracking-widest font-mono" style={{ color: c0 }}>{greeting}</p>
               {rk && (
                 <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                  <RankBadge rank={rk.rank} size={40} />
-                  <span className="text-lg font-black" style={{ color: rk.rank.c[1] }}>{rk.rank.name}</span>
+                  <span className="pf-float"><RankBadge rank={rk.rank} size={44} /></span>
+                  <span className="text-lg font-black" style={{ color: c1, textShadow: '0 0 18px ' + c1 + '88' }}>{rk.rank.name}</span>
                 </div>
               )}
-              <h1 className="text-2xl sm:text-3xl font-black text-white break-words">{me.name}</h1>
+              <h1 className="pf-gradtext text-3xl sm:text-4xl font-black break-words" style={{ backgroundImage: 'linear-gradient(90deg, #ffffff, ' + c0 + ', ' + c2 + ', #ffffff)' }}>{me.name}</h1>
               {lvl && (
                 <div className="max-w-sm mx-auto sm:mx-0">
-                  <div className="h-3 rounded-full bg-bull-raised border border-bull-line overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={rk.pct} aria-label="XP progress">
-                    <div className="h-full rounded-full transition-all" style={{ width: rk.pct + '%', background: 'linear-gradient(90deg, ' + rk.rank.c[2] + ', ' + rk.rank.c[1] + ', ' + rk.rank.c[0] + ')' }} />
+                  <div className="h-3.5 rounded-full bg-bull-raised border border-bull-line overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={rk.pct} aria-label="XP progress">
+                    <div className="pf-shine h-full rounded-full transition-all duration-1000" style={{ width: rk.pct + '%', background: 'linear-gradient(90deg, ' + c2 + ', ' + c1 + ', ' + c0 + ')', boxShadow: '0 0 14px ' + c1 + 'aa' }} />
                   </div>
-                  <p className="text-sm text-slate-400 mt-1.5"><b className="font-black text-white">{data.xp.toLocaleString('en-IN')} XP</b>{rk.next ? ' (' + rk.toNext.toLocaleString('en-IN') + ' XP left to ' + rk.next.name + ')' : ' (top rank reached)'}</p>
+                  <p className="text-sm text-slate-400 mt-1.5"><b className="font-black text-white"><CountUp value={data.xp} /> XP</b>{rk.next ? ' (' + rk.toNext.toLocaleString('en-IN') + ' XP left to ' + rk.next.name + ')' : ' (top rank reached)'}</p>
                 </div>
               )}
             </div>
@@ -263,6 +439,23 @@ export default function ProfilePage() {
             </div>
           </div>
         </section>
+
+        {/* Ticker */}
+        {!me.staff && tickerItems.length > 0 && (
+          <div className="pf-rise overflow-hidden rounded-2xl border border-bull-line bg-bull-surface/70 py-2.5" style={{ animationDelay: '.1s' }} aria-label="Your highlights">
+            <div className="pf-ticker">
+              {[0, 1].map((k) => (
+                <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
+                  {tickerItems.map((t, i) => (
+                    <span key={i} className="px-6 text-sm font-black font-mono whitespace-nowrap text-slate-200">
+                      {t}<span className="ml-6 text-bull-lime">{'\u2022'}</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {editing && (
           <form onSubmit={saveName} className={card + ' p-6 space-y-3 animate-scaleUp border-bull-lime/50'}>
@@ -284,34 +477,48 @@ export default function ProfilePage() {
           <>
             {/* Stats */}
             <section className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-              {[
-                ['Net worth', inr(me.netWorth), 'text-white'],
-                ['Practice cash', inr(me.cash), 'text-white'],
-                ['Bazaar Bucks', me.bb + ' BB', 'text-bull-lime'],
-                ['Quiz streak', (data ? data.streak : 0) + ' days', 'text-amber-300'],
-                ['World place', rank ? '#' + rank : '-', 'text-emerald-400'],
-              ].map(([l, v, c]) => (
-                <div key={l} className={card + ' p-4'}>
-                  <p className="text-xs font-bold text-slate-400">{l}</p>
-                  <p className={'text-xl font-black font-mono tabular-nums mt-1 break-words ' + c}>{v}</p>
+              {statCards.map(([l, v, fmt, c, icon, accent], i) => (
+                <div
+                  key={l}
+                  className={card + ' pf-rise pf-tilt p-4 relative overflow-hidden'}
+                  style={{ animationDelay: 0.15 + i * 0.07 + 's', borderColor: accent + '55' }}
+                >
+                  <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'linear-gradient(90deg, transparent, ' + accent + ', transparent)' }} />
+                  <div className="absolute -top-8 -right-8 h-24 w-24 rounded-full blur-2xl pointer-events-none" style={{ background: accent + '30' }} />
+                  <p className="relative text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                    <span className="text-base" aria-hidden="true">{icon === 'flame' ? <span className={data && data.streak > 0 ? 'pf-flame' : ''}>{'\u{1F525}'}</span> : icon}</span>
+                    {l}
+                  </p>
+                  <p className={'relative text-xl font-black font-mono tabular-nums mt-1 break-words ' + c}>
+                    {v === null ? '-' : <CountUp value={v} format={fmt} />}
+                  </p>
                 </div>
               ))}
             </section>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Learning and trading */}
-              <section className={card + ' p-6 space-y-4'}>
+              <section className={card + ' pf-rise p-6 space-y-4'} style={{ animationDelay: '.3s' }}>
                 <h2 className="text-lg font-black text-white">Your progress</h2>
                 {data && (
                   <>
-                    <div>
-                      <div className="flex justify-between text-sm"><span className="text-slate-300">Lessons passed</span><span className="font-mono font-bold">{data.stats.lessons} / {data.stats.totalLessons}</span></div>
-                      <div className="h-2.5 mt-1.5 rounded-full bg-bull-raised border border-bull-line overflow-hidden"><div className="h-full bg-bull-lime" style={{ width: (data.stats.totalLessons ? (data.stats.lessons / data.stats.totalLessons) * 100 : 0) + '%' }} /></div>
+                    <div className="flex items-center gap-5">
+                      <ProgressRing pct={lessonPct}>
+                        <div>
+                          <p className="text-2xl font-black font-mono text-white leading-none">{Math.round(lessonPct)}%</p>
+                          <p className="text-[10px] font-bold text-slate-400 mt-0.5">LESSONS</p>
+                        </div>
+                      </ProgressRing>
+                      <div>
+                        <p className="text-sm text-slate-300">Lessons passed</p>
+                        <p className="text-2xl font-black font-mono text-white"><CountUp value={data.stats.lessons} /> <span className="text-slate-500 text-base">/ {data.stats.totalLessons}</span></p>
+                      </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center">
-                      {[['Trades', data.stats.trades], ['Sectors', data.stats.sectors], ['Quiz days', data.stats.quizDays]].map(([l, v]) => (
-                        <div key={l} className="bg-bull-raised border border-bull-line rounded-2xl py-3">
-                          <p className="text-xl font-black font-mono">{v}</p>
+                      {[['Trades', data.stats.trades, '\u{1F4C8}'], ['Sectors', data.stats.sectors, '\u{1F9E9}'], ['Quiz days', data.stats.quizDays, '\u{1F9E0}']].map(([l, v, ic]) => (
+                        <div key={l} className="pf-tilt bg-bull-raised border border-bull-line rounded-2xl py-3">
+                          <p className="text-lg" aria-hidden="true">{ic}</p>
+                          <p className="text-xl font-black font-mono"><CountUp value={v} /></p>
                           <p className="text-xs text-slate-400">{l}</p>
                         </div>
                       ))}
@@ -319,13 +526,13 @@ export default function ProfilePage() {
                   </>
                 )}
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <a href="/modules" className="px-4 py-2 rounded-xl bg-bull-lime text-bull-ink text-sm font-black hover:bg-bull-lime-light">Continue learning</a>
+                  <a href="/modules" className="pf-shine px-4 py-2 rounded-xl bg-bull-lime text-bull-ink text-sm font-black hover:bg-bull-lime-light">Continue learning</a>
                   <a href="/simulator" className="px-4 py-2 rounded-xl border border-bull-line bg-bull-raised text-sm font-bold hover:border-bull-lime/50">Open simulator</a>
                 </div>
               </section>
 
               {/* BB wallet */}
-              <section className={card + ' p-6 space-y-3'}>
+              <section className={card + ' pf-rise p-6 space-y-3'} style={{ animationDelay: '.38s' }}>
                 <h2 className="text-lg font-black text-white">Bazaar Bucks wallet</h2>
                 <p className="text-sm text-slate-300">1 BB = {inr(BB_TO_CASH)} of practice cash. You have <span className="font-mono font-bold text-bull-lime">{me.bb} BB</span>.</p>
                 <div className="flex gap-2">
@@ -350,38 +557,47 @@ export default function ProfilePage() {
 
             {/* Rank ladder */}
             {rk && (
-              <section className={card + ' p-6 space-y-4'}>
+              <section className={card + ' pf-rise p-6 space-y-4'} style={{ animationDelay: '.45s' }}>
                 <div className="flex items-baseline justify-between">
                   <h2 className="text-lg font-black text-white">Rank ladder</h2>
-                  <span className="text-sm font-bold text-bull-lime">{rk.rank.name}{rk.next ? ' > ' + rk.next.name : ''}</span>
+                  <span className="text-sm font-bold" style={{ color: c0 }}>{rk.rank.name}{rk.next ? ' > ' + rk.next.name : ''}</span>
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-                  {RANKS.map((r, i) => (
-                    <div key={r.id} className={'rounded-2xl border p-3 text-center ' + (i === rk.index ? 'border-bull-lime bg-bull-raised' : 'border-bull-line bg-bull-bg')}>
-                      <div className="flex justify-center"><RankBadge rank={r} size={52} locked={i > rk.index} /></div>
-                      <p className={'text-sm font-black mt-1.5 ' + (i > rk.index ? 'text-slate-400' : 'text-white')}>{r.name}</p>
-                      <p className="text-xs text-slate-400">{i === rk.index ? 'You are here' : i < rk.index ? 'Reached' : r.min.toLocaleString('en-IN') + ' XP'}</p>
-                    </div>
-                  ))}
+                  {RANKS.map((r, i) => {
+                    const here = i === rk.index;
+                    const reached = i < rk.index;
+                    return (
+                      <div
+                        key={r.id}
+                        className={'pf-tilt rounded-2xl border p-3 text-center ' + (here ? 'pf-pulse bg-bull-raised' : reached ? 'bg-bull-raised/60' : 'border-bull-line bg-bull-bg')}
+                        style={{ '--pf-glow': r.c[1] + '99', ...(here ? { borderColor: r.c[1], boxShadow: '0 0 24px ' + r.c[1] + '66' } : reached ? { borderColor: r.c[1] + '55' } : {}) }}
+                      >
+                        <div className={'flex justify-center ' + (here ? 'pf-float' : '')}><RankBadge rank={r} size={52} locked={i > rk.index} /></div>
+                        <p className={'text-sm font-black mt-1.5 ' + (i > rk.index ? 'text-slate-400' : 'text-white')}>{r.name}</p>
+                        <p className="text-xs" style={{ color: here ? r.c[1] : undefined }}>
+                          <span className={here ? 'font-black' : 'text-slate-400'}>{here ? '\u2B50 You are here' : reached ? '\u2713 Reached' : r.min.toLocaleString('en-IN') + ' XP'}</span>
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             )}
 
             {/* Badges */}
-            <section className={card + ' p-6 space-y-4'}>
-              <style>{'@keyframes badgePop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(-3deg)}}.badge-pop{animation:badgePop 2.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.badge-pop{animation:none}}'}</style>
+            <section className={card + ' pf-rise p-6 space-y-4'} style={{ animationDelay: '.5s' }}>
               <div className="flex items-baseline justify-between">
                 <h2 className="text-lg font-black text-white">Badges</h2>
                 <span className="text-sm font-bold text-bull-lime">{earnedCount} of {BADGES.length} earned</span>
               </div>
-              <div className="h-2.5 rounded-full bg-bull-raised border border-bull-line overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: Math.round((earnedCount / BADGES.length) * 100) + '%', background: 'linear-gradient(90deg, #B7F34A, #19C6B4, #B28DFF)' }} />
+              <div className="h-3 rounded-full bg-bull-raised border border-bull-line overflow-hidden">
+                <div className="pf-shine h-full rounded-full transition-all duration-1000" style={{ width: Math.round((earnedCount / BADGES.length) * 100) + '%', background: 'linear-gradient(90deg, #B7F34A, #19C6B4, #B28DFF)', boxShadow: '0 0 12px rgba(25,198,180,.6)' }} />
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {BADGES
                   .map((x) => ({ b: x, got: !!(data && data.badges.find((y) => y.id === x.id)?.earned) }))
                   .sort((p, q) => Number(q.got) - Number(p.got))
-                  .map(({ b, got }) => <BadgeTile key={b.id} b={b} got={got} />)}
+                  .map(({ b, got }, i) => <BadgeTile key={b.id} b={b} got={got} i={i} />)}
               </div>
             </section>
           </>
@@ -396,7 +612,7 @@ export default function ProfilePage() {
 
       {picker && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-bull-bg/80 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-label="Choose your avatar" onClick={() => setPicker(false)}>
-          <div className={card + ' w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl'} onClick={(e) => e.stopPropagation()}>
+          <div className={card + ' pf-rise w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl'} onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-white">Choose your avatar</h2>
               <button onClick={() => setPicker(false)} className="text-sm text-slate-400 hover:text-white" aria-label="Close">Close</button>
@@ -405,7 +621,7 @@ export default function ProfilePage() {
               {AVATARS.map((a) => {
                 const locked = a.minLevel > 0 && (!lvl || lvl.index < a.minLevel);
                 return (
-                  <button key={a.id} disabled={locked} onClick={() => chooseAvatar(a.id)} className={'rounded-2xl border p-2 text-center transition ' + (me.avatar === a.id ? 'border-bull-lime bg-bull-raised' : 'border-bull-line bg-bull-bg hover:border-bull-lime/50') + (locked ? ' opacity-50 cursor-not-allowed' : '')}>
+                  <button key={a.id} disabled={locked} onClick={() => chooseAvatar(a.id)} className={'pf-tilt rounded-2xl border p-2 text-center ' + (me.avatar === a.id ? 'border-bull-lime bg-bull-raised' : 'border-bull-line bg-bull-bg hover:border-bull-lime/50') + (locked ? ' opacity-50 cursor-not-allowed' : '')}>
                     <Avatar id={a.id} size="h-16 w-16 mx-auto" text="text-3xl" />
                     <p className="text-xs font-bold mt-1.5">{a.name}</p>
                     <p className="text-xs text-slate-400">{locked ? 'Level ' + (a.minLevel + 1) : a.minLevel > 0 ? 'Unlocked' : 'Free'}</p>
