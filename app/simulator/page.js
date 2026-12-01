@@ -1,10 +1,14 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'react';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
 import { supabase } from '@/lib/supabase';
 import { ASSETS, ASSET_BY_SYM, CATEGORIES } from '@/lib/catalog';
+import OrderCharges, { NetPnl } from '@/components/OrderCharges';
+import { buildReport } from '@/lib/tax';
+import { reserveFor } from '@/lib/reservations';
+import { STREAK_TARGET } from '@/lib/discipline';
 
 const START_BALANCE = 50000;
 const PRICE_REFRESH_MS = 15000;
@@ -839,10 +843,10 @@ export default function RealSimulatorPage() {
     setHistoryLoading(true);
     const { data, error } = await supabase
       .from('trade_history')
-      .select('id, sym, side, qty, price, gross, fees_total, asset_class, trade_type, realized_gross, created_at')
+      .select('id, sym, side, qty, price, gross, fees_total, fees, asset_class, trade_type, realized_gross, created_at')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
-      .limit(100);
+      .limit(1000);
     if (error) {
       setHistoryError('Could not load your order history.');
     } else {
@@ -926,6 +930,10 @@ export default function RealSimulatorPage() {
   const [orderTrigger, setOrderTrigger] = useState('');
   const [orderNote, setOrderNote] = useState('');
   const [orderBusy, setOrderBusy] = useState(false);
+  const [blockedAmount, setBlockedAmount] = useState(0);
+  const [streak, setStreak] = useState(null);
+  const [openRow, setOpenRow] = useState(null);
+  const toggleRow = (key) => setOpenRow((current) => (current === key ? null : key));
 
   const callOrdersApi = useCallback(async (body) => {
     const { data: { session: s } } = await supabase.auth.getSession();
@@ -946,6 +954,8 @@ export default function RealSimulatorPage() {
     try {
       const json = await callOrdersApi({ action: 'list' });
       setOrderRows(json.orders || []);
+      setBlockedAmount(Number(json.blocked) || 0);
+      setStreak(json.streak || null);
     } catch (e) {}
   }, [user, callOrdersApi]);
 
@@ -978,6 +988,10 @@ export default function RealSimulatorPage() {
   }, [user, portfolioReady, checkOrdersNow, loadOrders]);
 
   const openOrders = orderRows.filter((o) => o.status === 'OPEN');
+  const blockedCash = user ? blockedAmount : 0;
+  const availableCash = Math.max(0, Number((realBalance - blockedCash).toFixed(2)));
+
+  useEffect(() => { loadOrders(); }, [loadOrders, executedReceipt, activePanel]);
 
   const placePendingOrder = async () => {
     if (orderBusy) return;
@@ -1101,8 +1115,8 @@ export default function RealSimulatorPage() {
     const total = Number((price * qty).toFixed(2));
     const holding = realHoldings[sym];
 
-    if (type === 'BUY' && total > realBalance) {
-      alert('Insufficient cash balance.');
+    if (type === 'BUY' && total > availableCash) {
+      alert(blockedCash > 0 ? 'Not enough available cash. Some cash is blocked for pending buy orders.' : 'Insufficient cash balance.');
       return;
     }
 
@@ -1257,7 +1271,9 @@ export default function RealSimulatorPage() {
   const [orderSearch, setOrderSearch] = useState('');
   const [assetSearch, setAssetSearch] = useState('');
   const [watchSort, setWatchSort] = useState('ALL');
-  useEffect(() => { loadHistory(); }, [loadHistory, executedReceipt]);
+  useEffect(() => { loadHistory(); }, [loadHistory, executedReceipt, chartRefresh]);
+  // Net P/L of each sale, matched the same way as the report card (earliest buys first).
+  const netById = useMemo(() => buildReport([...historyRows].reverse()).netById, [historyRows]);
   const recentRows = historyRows
     .filter((r) => (historyFilter === 'ALL' || r.side === historyFilter) && String(r.sym).toLowerCase().includes(orderSearch.trim().toLowerCase()))
     .slice(0, 8);
@@ -1380,11 +1396,26 @@ export default function RealSimulatorPage() {
                         {(netReturn >= 0 ? '+' : '-') + money(Math.abs(netReturn))}
                       </dd>
                     </div>
+                    {blockedCash > 0 && (
+                      <div className="flex items-center justify-between gap-2 py-2">
+                        <dt className="text-slate-400">Blocked for pending orders</dt>
+                        <dd className="font-bold font-mono tabular-nums text-amber-300">{money(blockedCash)}</dd>
+                      </div>
+                    )}
                   </dl>
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-bull-lime/50 bg-bull-lime/20 px-3 py-2.5 text-sm">
                     <span className="font-bold text-white">Available cash</span>
-                    <span className="font-bold font-mono tabular-nums text-white break-words text-right">{money(realBalance)}</span>
+                    <span className="font-bold font-mono tabular-nums text-white break-words text-right">{money(availableCash)}</span>
                   </div>
+                  {user && streak && (
+                    <div className="mt-2 flex items-center justify-between gap-2 text-xs" title="Sales in a row closed by a stop-loss or take-profit order, counted back from your latest sale.">
+                      <span className="text-slate-400">{streak.current >= STREAK_TARGET ? '\u{1F3C5}' : '\u{1F3AF}'} Discipline Streak</span>
+                      <span className={'font-bold font-mono ' + (streak.current >= STREAK_TARGET ? 'text-bull-lime' : 'text-slate-200')}>
+                        {streak.current >= STREAK_TARGET ? streak.current + ' in a row' : streak.current + ' / ' + STREAK_TARGET}
+                        {streak.best >= STREAK_TARGET && streak.current < STREAK_TARGET ? ' (best ' + streak.best + ')' : ''}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className={card + ' p-4 flex flex-col max-h-80 lg:max-h-none lg:flex-1 lg:min-h-0'}>
@@ -1539,7 +1570,7 @@ export default function RealSimulatorPage() {
                         <dl className="space-y-1 text-sm">
                           {[
                             ['Approx. value', activeQuote.price && Number(realQtyInput) > 0 ? money(Number(realQtyInput) * activeQuote.price) : '-'],
-                            ['Cash available', money(realBalance)],
+                            ['Cash available', money(availableCash)],
                             ['You own', heldUnits + ' units'],
                           ].map(([label, value]) => (
                             <div key={label} className="flex justify-between gap-2">
@@ -1690,7 +1721,10 @@ export default function RealSimulatorPage() {
           {/* Row 3: recent orders */}
           <section className={card + ' p-4 sm:p-5'}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-              <h3 className={heading}>Recent orders</h3>
+              <div>
+                <h3 className={heading}>Recent orders</h3>
+                <p className="text-xs text-slate-500">Select a row to see its charges. Net P/L is after buy and sell charges.</p>
+              </div>
               <div className="flex gap-2">
                 <input value={orderSearch} onChange={(e) => setOrderSearch(e.target.value)} placeholder="Search asset" aria-label="Search orders" className="bg-bull-raised border border-bull-line rounded-xl px-3 py-2 text-sm w-full sm:w-48 focus:outline-none focus:border-bull-lime" />
                 <select value={historyFilter} onChange={(e) => setHistoryFilter(e.target.value)} aria-label="Filter orders" className="bg-bull-raised border border-bull-line rounded-xl px-3 py-2 text-sm">
@@ -1708,19 +1742,31 @@ export default function RealSimulatorPage() {
               <div className="overflow-x-auto rounded-xl border border-bull-line">
                 <table className="w-full text-sm min-w-[640px]">
                   <thead className="bg-bull-raised text-slate-400 text-xs">
-                    <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Status', 'Date'].map((h) => <th key={h} className="text-left font-bold px-4 py-3">{h}</th>)}</tr>
+                    <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Net P/L', 'Status', 'Date'].map((h) => <th key={h} className="text-left font-bold px-4 py-3">{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {recentRows.map((row) => (
-                      <tr key={row.id} className="border-t border-bull-line">
-                        <td className="px-4 py-3 font-bold">{row.sym}</td>
+                      <Fragment key={row.id}>
+                      <tr onClick={() => toggleRow('t:' + row.id)} className="border-t border-bull-line cursor-pointer hover:bg-bull-raised">
+                        <td className="px-4 py-3 font-bold">
+                          <button type="button" aria-expanded={openRow === 't:' + row.id} className="font-bold cursor-pointer">
+                            {row.sym} <span className="text-slate-500">{openRow === 't:' + row.id ? '\u{25BE}' : '\u{25B8}'}</span>
+                          </button>
+                        </td>
                         <td className="px-4 py-3"><span className={'text-xs font-black px-2 py-0.5 rounded-full ' + (row.side === 'BUY' ? 'bg-emerald-900/50 text-bull-teal' : 'bg-rose-900/50 text-bull-coral')}>{row.side === 'BUY' ? 'Bought' : 'Sold'}</span></td>
                         <td className="px-4 py-3 font-mono">{Number(row.qty)}</td>
                         <td className="px-4 py-3 font-mono">{money(row.price)}</td>
                         <td className="px-4 py-3 font-mono">{money(row.gross)}</td>
+                        <td className="px-4 py-3"><NetPnl row={row} net={netById[row.id]} /></td>
                         <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-bull-teal" />Completed</span></td>
                         <td className="px-4 py-3 text-slate-400 whitespace-nowrap">{new Date(row.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })}</td>
                       </tr>
+                      {openRow === 't:' + row.id && (
+                        <tr className="border-t border-bull-line">
+                          <td colSpan={8} className="px-4 py-3"><OrderCharges row={row} net={netById[row.id]} /></td>
+                        </tr>
+                      )}
+                      </Fragment>
                     ))}
                   </tbody>
                 </table>
@@ -1851,6 +1897,11 @@ export default function RealSimulatorPage() {
                         className="bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100"
                       />
                     </div>
+                    {orderKind === 'LIMIT_BUY' && Number(orderQty) > 0 && Number(orderTrigger) > 0 && (
+                      <p className="text-xs text-slate-300">
+                        This order will block {money(reserveFor({ sym: selectedRealStock, qty: Number(orderQty), trigger: Number(orderTrigger) }))}. Available cash: {money(availableCash)}.
+                      </p>
+                    )}
                     <button
                       onClick={placePendingOrder}
                       disabled={orderBusy || !user}
@@ -1873,6 +1924,9 @@ export default function RealSimulatorPage() {
                         </span>
                         <div className="text-xs text-slate-500">
                           Expires {new Date(new Date(o.created_at).getTime() + 86400000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false, day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} India time
+                          {o.kind === 'LIMIT_BUY' && (
+                            <div className="text-amber-300">{money(reserveFor({ sym: o.sym, qty: Number(o.qty), trigger: Number(o.trigger_price) }))} blocked</div>
+                          )}
                         </div>
                       </div>
                       <button
@@ -1896,7 +1950,7 @@ export default function RealSimulatorPage() {
                   ))}
 
                   <p className="text-xs text-slate-500 pt-3">
-                    Orders last 24 hours. The server watches the simulated price: when it first meets your trigger, the order fills at that price, even if it happened while you were away. Slippage and practice charges apply. Cash is not set aside for a buy: you need enough cash at the moment it triggers, or the order fails. Stop-loss and take-profit orders sell what you own at the time.
+                    Orders last 24 hours. The server watches the simulated price: when it first meets your trigger, the order fills at that price, even if it happened while you were away. Slippage and practice charges apply. A limit buy blocks the cash it needs, including charges, until it fills, expires or you cancel it. Stop-loss and take-profit orders sell what you own at the time.
                   </p>
                 </div>
               )}
@@ -1975,6 +2029,7 @@ export default function RealSimulatorPage() {
                   <div className="divide-y divide-bull-line">
                     {historyRows
                       .filter((row) => historyFilter === 'ALL' || row.side === historyFilter)
+                      .slice(0, 100)
                       .map((row) => {
                         const fees = Number(row.fees_total || 0);
                         const gross = Number(row.gross || 0);
@@ -1990,7 +2045,15 @@ export default function RealSimulatorPage() {
                           hour12: true,
                         });
                         return (
-                          <div key={row.id} className="py-3 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs items-center">
+                          <div key={row.id} className="py-3">
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            aria-expanded={openRow === 'h:' + row.id}
+                            onClick={() => toggleRow('h:' + row.id)}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRow('h:' + row.id); } }}
+                            className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs items-center cursor-pointer"
+                          >
                             <div>
                               <span className={'inline-block text-xs font-black px-2 py-0.5 rounded-md ' + (row.side === 'BUY' ? 'bg-emerald-900/50 text-bull-teal' : 'bg-rose-900/50 text-bull-coral')}>
                                 {row.side === 'BUY' ? 'BOUGHT' : 'SOLD'}
@@ -2016,12 +2079,14 @@ export default function RealSimulatorPage() {
                                 {row.side === 'BUY' ? 'Cash paid' : 'Cash received'}
                               </span>
                               <b className="font-mono">{money(cash)}</b>
-                              {row.side === 'SELL' && row.realized_gross !== null && row.realized_gross !== undefined && (
-                                <span className={'block text-xs font-mono ' + (Number(row.realized_gross) >= 0 ? 'text-bull-teal' : 'text-bull-coral')}>
-                                  {'P/L before charges ' + (Number(row.realized_gross) >= 0 ? '+' : '-') + money(Math.abs(Number(row.realized_gross)))}
-                                </span>
+                              {row.side === 'SELL' && (
+                                <span className="block text-xs text-slate-400">Net P/L <NetPnl row={row} net={netById[row.id]} /></span>
                               )}
                             </div>
+                          </div>
+                          {openRow === 'h:' + row.id && (
+                            <div className="mt-2"><OrderCharges row={row} net={netById[row.id]} /></div>
+                          )}
                           </div>
                         );
                       })}

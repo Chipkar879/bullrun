@@ -2,6 +2,8 @@ import { admin, getUserFromRequest } from '@/lib/supabaseAdmin';
 import { getServerPrices } from '@/lib/serverMarket';
 import { isTradable } from '@/lib/catalog';
 import { ORDER_KINDS, SELL_KINDS, processOrders } from '@/lib/orderEngine';
+import { reserveFor } from '@/lib/reservations';
+import { availableCashFor, blockedCashFor, disciplineFor } from '@/lib/simAccount';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
@@ -43,6 +45,14 @@ async function createOrder(user, body, prices) {
   if (countError) throw countError;
   if ((count || 0) >= MAX_OPEN_ORDERS) return bad('You can have at most ' + MAX_OPEN_ORDERS + ' open orders. Cancel one first.');
 
+  if (kind === 'LIMIT_BUY') {
+    const need = reserveFor({ sym, qty, trigger });
+    const available = await availableCashFor(user.id);
+    if (need > available) {
+      return bad('Not enough available cash. This order blocks ' + rs(need) + ' and you have ' + rs(Math.max(0, available)) + ' free.');
+    }
+  }
+
   if (SELL_KINDS.includes(kind)) {
     const { data: holding, error: holdingError } = await admin
       .from('user_holdings').select('shares').eq('user_id', user.id).eq('sym', sym).maybeSingle();
@@ -50,11 +60,14 @@ async function createOrder(user, body, prices) {
     if (!holding || Number(holding.shares) < qty) return bad('You do not own enough units of this asset for that order.');
   }
 
+  // The database stores the blocked amount and refuses orders or buys that would spend it twice.
+  const blocked = kind === 'LIMIT_BUY' ? reserveFor({ sym, qty, trigger }) : 0;
   const { data, error } = await admin
     .from('pending_orders')
-    .insert({ user_id: user.id, sym, kind, qty, trigger_price: trigger })
+    .insert({ user_id: user.id, sym, kind, qty, trigger_price: trigger, blocked })
     .select('id')
     .single();
+  if (error && /available cash/i.test(error.message)) return bad(error.message);
   if (error) throw error;
   return Response.json({ ok: true, id: data.id });
 }
@@ -81,7 +94,10 @@ async function listOrders(user) {
     .order('created_at', { ascending: false })
     .limit(40);
   if (error) throw error;
-  return Response.json({ orders: data || [] });
+  const blocked = await blockedCashFor(user.id);
+  let streak = null;
+  try { streak = await disciplineFor(user.id); } catch (e) { console.error('streak failed', e); }
+  return Response.json({ orders: data || [], blocked, streak });
 }
 
 export async function POST(req) {

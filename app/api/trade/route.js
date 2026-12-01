@@ -11,6 +11,7 @@ import {
   istDayStartMs,
 } from '@/lib/costs';
 import { penalise, istDay } from '@/lib/penalties';
+import { blockedCashFor } from '@/lib/simAccount';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,9 @@ async function buildQuote(userId, sym, side, qty, marketPrice) {
   if (profileError) throw profileError;
 
   const balance = Number(profile.wallet_balance);
+  // Cash held for open limit buys cannot be spent again.
+  const blocked = side === 'BUY' ? await blockedCashFor(userId) : 0;
+  const available = round2(balance - blocked);
   let costs;
   let avgCost = 0;
 
@@ -99,7 +103,8 @@ async function buildQuote(userId, sym, side, qty, marketPrice) {
       fees: { lines: costs.lines, total: costs.total },
       cashEffect,
       balance,
-      affordable: side === 'BUY' ? balance >= cashEffect : true,
+      blocked,
+      affordable: side === 'BUY' ? available >= cashEffect : true,
       intradayQty: costs.intradayQty || 0,
       deliveryQty: side === 'SELL' ? (costs.deliveryQty ?? qty) : 0,
     },
@@ -136,11 +141,20 @@ export async function POST(req) {
     if (action === 'quote') {
       if (side === 'BUY' && !built.quote.affordable) {
         return Response.json(
-          { ...built.quote, error: 'Insufficient cash balance for this order plus charges.' },
+          {
+            ...built.quote,
+            error: built.quote.blocked > 0
+              ? 'Not enough available cash. Some cash is blocked for pending buy orders.'
+              : 'Insufficient cash balance for this order plus charges.',
+          },
           { status: 200 }
         );
       }
       return Response.json(built.quote);
+    }
+
+    if (side === 'BUY' && !built.quote.affordable) {
+      return bad('Not enough available cash for this order plus charges.');
     }
 
     const { data, error } = await admin.rpc('execute_trade_v2', {
