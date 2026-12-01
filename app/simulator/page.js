@@ -9,6 +9,9 @@ import OrderCharges, { NetPnl } from '@/components/OrderCharges';
 import { buildReport } from '@/lib/tax';
 import { reserveFor } from '@/lib/reservations';
 import { STREAK_TARGET } from '@/lib/discipline';
+import ChartWorkspace from '@/components/ChartWorkspace';
+import AssetProfile from '@/components/AssetProfile';
+import { parseBracket } from '@/lib/bracketRules';
 
 const START_BALANCE = 50000;
 const PRICE_REFRESH_MS = 15000;
@@ -67,369 +70,6 @@ const SIM_CSS = `
 }
 `;
 
-function PriceChart({ history, symbol, session, markers }) {
-  const [hoverIndex, setHoverIndex] = useState(null);
-  const svgRef = useRef(null);
-  const [box, setBox] = useState(null);
-  const [boxWidth, setBoxWidth] = useState(0);
-
-  useEffect(() => {
-    if (!box) return undefined;
-    const observer = new ResizeObserver(([entry]) => setBoxWidth(Math.round(entry.contentRect.width)));
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, [box]);
-
-  const width = Math.max(320, boxWidth || 960);
-  const height = width < 560 ? 240 : 360;
-  const pad = { top: 22, right: 96, bottom: 32, left: 12 };
-  const plotWidth = width - pad.left - pad.right;
-  const plotHeight = height - pad.top - pad.bottom;
-
-  const points = useMemo(
-    () =>
-      (history || [])
-        .map((point, index) => ({
-          value: Number(point.close ?? point.price),
-          time: point.time ?? point.timestamp ?? point.date,
-          index,
-        }))
-        .filter((point) => Number.isFinite(point.value)),
-    [history]
-  );
-
-  const values = points.map((point) => point.value);
-  const first = values[0] ?? 0;
-  const last = values[values.length - 1] ?? 0;
-  const rising = last >= first;
-  const lineColor = rising ? 'var(--color-bull-teal)' : 'var(--color-bull-coral)';
-  const gradientId = `chart-gradient-${symbol.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const rawMin = values.length ? Math.min(...values) : 0;
-  const rawMax = values.length ? Math.max(...values) : 1;
-  const spread = rawMax - rawMin;
-  const padding = spread > 0 ? spread * 0.16 : Math.max(rawMax * 0.005, 1);
-  const min = Math.max(0, rawMin - padding);
-  const max = rawMax + padding;
-  const range = max - min || 1;
-
-  const sessionStart = Number(session?.start);
-  const sessionSpan = session && Number(session.end) > sessionStart ? Number(session.end) - sessionStart : 0;
-
-  const coordinates = points.map((point, index) => ({
-    ...point,
-    x:
-      sessionSpan && Number.isFinite(Number(point.time))
-        ? pad.left + Math.max(0, Math.min(1, (Number(point.time) - sessionStart) / sessionSpan)) * plotWidth
-        : pad.left + (points.length <= 1 ? 0 : (index / (points.length - 1)) * plotWidth),
-    y: pad.top + ((max - point.value) / range) * plotHeight,
-  }));
-
-  // Your orders: O = buy, X = sell. Each sits on the line at the time of the order.
-  const markerPoints = (markers || [])
-    .map((m) => {
-      if (!coordinates.length) return null;
-      if (sessionSpan && (m.time < sessionStart || m.time > sessionStart + sessionSpan)) return null;
-      let best = null;
-      let bestDist = Infinity;
-      coordinates.forEach((c) => {
-        const d = Math.abs(Number(c.time) - m.time);
-        if (d < bestDist) { bestDist = d; best = c; }
-      });
-      if (!best) return null;
-      const x = sessionSpan
-        ? pad.left + ((m.time - sessionStart) / sessionSpan) * plotWidth
-        : best.x;
-      return { ...m, x, y: best.y };
-    })
-    .filter(Boolean);
-
-  const smoothPath = coordinates.reduce((path, point, index, array) => {
-    if (index === 0) return `M ${point.x} ${point.y}`;
-    const previous = array[index - 1];
-    const middleX = (previous.x + point.x) / 2;
-    return `${path} C ${middleX} ${previous.y}, ${middleX} ${point.y}, ${point.x} ${point.y}`;
-  }, '');
-
-  const areaPath = coordinates.length
-    ? `${smoothPath} L ${coordinates[coordinates.length - 1].x} ${pad.top + plotHeight} L ${coordinates[0].x} ${pad.top + plotHeight} Z`
-    : '';
-
-  const activePoint =
-    hoverIndex !== null ? coordinates[hoverIndex] : coordinates[coordinates.length - 1];
-
-  const handlePointerMove = (event) => {
-    const svg = svgRef.current;
-    if (!svg || !coordinates.length) return;
-
-    const rect = svg.getBoundingClientRect();
-    const relativeX = ((event.clientX - rect.left) / rect.width) * width;
-    const plotX = Math.max(pad.left, Math.min(width - pad.right, relativeX));
-    let index = 0;
-    let best = Infinity;
-    coordinates.forEach((c, i) => {
-      const d = Math.abs(c.x - plotX);
-      if (d < best) { best = d; index = i; }
-    });
-
-    setHoverIndex(index);
-  };
-
-  const formatTime = (time, index) => {
-    if (time !== undefined && time !== null && time !== '') {
-      const date =
-        typeof time === 'number'
-          ? new Date(time < 1e12 ? time * 1000 : time)
-          : new Date(time);
-
-      if (!Number.isNaN(date.getTime())) {
-        return date.toLocaleTimeString('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        });
-      }
-
-      return String(time);
-    }
-
-    return `Point ${index + 1}`;
-  };
-
-  if (!points.length) {
-    return (
-      <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">
-        No chart data available.
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative w-full">
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <div>
-          <div className="text-xs uppercase tracking-[0.18em] text-slate-500 font-bold">
-            Generated price series
-          </div>
-          <div className={`text-lg sm:text-xl font-black font-mono mt-1 ${rising ? 'text-emerald-300' : 'text-rose-300'}`}>
-            {money(last)}
-            <span className="ml-2 text-xs font-bold tracking-wide text-slate-500">
-              {rising ? '\u{2197} UPTREND' : '\u{2198} DOWNTREND'}
-            </span>
-          </div>
-        </div>
-
-        <div className="text-right shrink-0">
-          <div className={'text-sm font-black font-mono mb-1 ' + (rising ? 'text-emerald-300' : 'text-rose-300')}>
-            {(rising ? '+' : '') + (first ? (((last - first) / first) * 100).toFixed(2) : '0.00') + '%'}
-            <span className="ml-1 text-xs font-bold text-slate-500">in this view</span>
-          </div>
-          <div className="text-xs text-slate-500 uppercase tracking-wider">Range</div>
-          <div className="text-xs font-mono text-slate-300 mt-1">
-            {money(rawMin)} {'\u{2013}'} {money(rawMax)}
-          </div>
-        </div>
-      </div>
-
-      <div ref={setBox} className="rounded-xl border border-bull-line bg-bull-bg overflow-hidden">
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label={`${symbol} simulated price chart`}
-          className="block w-full h-auto touch-pan-y"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={() => setHoverIndex(null)}
-        >
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={lineColor} stopOpacity="0.28" />
-              <stop offset="65%" stopColor={lineColor} stopOpacity="0.07" />
-              <stop offset="100%" stopColor={lineColor} stopOpacity="0" />
-            </linearGradient>
-            <clipPath id={`${gradientId}-clip`}>
-              <rect x={pad.left} y={pad.top} width={plotWidth} height={plotHeight} />
-            </clipPath>
-          </defs>
-
-          {Array.from({ length: 5 }, (_, index) => {
-            const y = pad.top + (plotHeight / 4) * index;
-            const value = max - (range / 4) * index;
-
-            return (
-              <g key={`grid-${index}`}>
-                <line
-                  x1={pad.left}
-                  x2={width - pad.right + 5}
-                  y1={y}
-                  y2={y}
-                  stroke="var(--color-bull-line)"
-                  strokeOpacity="0.9"
-                  strokeDasharray={index === 4 ? '0' : '3 6'}
-                />
-                <text
-                  x={width - pad.right + 12}
-                  y={y + 4}
-                  fill="#64748b"
-                  fontSize="11"
-                  fontFamily="monospace"
-                >
-                  {value.toLocaleString('en-IN', {
-                    maximumFractionDigits: 2,
-                    notation: 'compact',
-                  })}
-                </text>
-              </g>
-            );
-          })}
-
-          {Array.from({ length: 5 }, (_, index) => {
-            const x = pad.left + (plotWidth / 4) * index;
-            const pointIndex = Math.round(((points.length - 1) * index) / 4);
-            const point = points[pointIndex];
-
-            return (
-              <g key={`time-${index}`}>
-                <line
-                  x1={x}
-                  x2={x}
-                  y1={pad.top}
-                  y2={pad.top + plotHeight}
-                  stroke="var(--color-bull-line)"
-                  strokeOpacity="0.5"
-                />
-                <text
-                  x={x}
-                  y={height - 8}
-                  textAnchor={index === 0 ? 'start' : index === 4 ? 'end' : 'middle'}
-                  fill="#64748b"
-                  fontSize="11"
-                  fontFamily="monospace"
-                >
-                  {sessionSpan
-                    ? session.range && session.range !== 'day'
-                      ? formatTime(sessionStart + (sessionSpan * index) / 4, pointIndex)
-                      : index === 0 ? '00:00' : index === 4 ? '24:00' : formatTime(sessionStart + (sessionSpan * index) / 4, pointIndex)
-                    : formatTime(point?.time, pointIndex)}
-                </text>
-              </g>
-            );
-          })}
-
-          <g clipPath={`url(#${gradientId}-clip)`}>
-            <path d={areaPath} fill={`url(#${gradientId})`} />
-            <path
-              d={smoothPath}
-              fill="none"
-              stroke={lineColor}
-              strokeOpacity="0.13"
-              strokeWidth="8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d={smoothPath}
-              fill="none"
-              stroke={lineColor}
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-            {activePoint && (
-              <>
-                <line
-                  x1={activePoint.x}
-                  x2={activePoint.x}
-                  y1={pad.top}
-                  y2={pad.top + plotHeight}
-                  stroke={lineColor}
-                  strokeOpacity="0.45"
-                  strokeDasharray="4 5"
-                />
-                <circle
-                  cx={activePoint.x}
-                  cy={activePoint.y}
-                  r="8"
-                  fill={lineColor}
-                  fillOpacity="0.14"
-                />
-                <circle
-                  cx={activePoint.x}
-                  cy={activePoint.y}
-                  r="3.5"
-                  fill={lineColor}
-                  stroke="var(--color-bull-bg)"
-                  strokeWidth="1.5"
-                />
-              </>
-            )}
-          </g>
-
-          {markerPoints.map((m, i) => (
-            <g key={'mk-' + i}>
-              <title>
-                {(m.side === 'BUY' ? 'Bought ' : 'Sold ') + m.qty + ' at ' + money(m.price) + ' (' + formatTime(m.time, i) + ')'}
-              </title>
-              {m.side === 'BUY' ? (
-                <>
-                  <circle className="mk-halo" cx={m.x} cy={m.y} r="10" fill="var(--color-bull-teal)" fillOpacity="0.16" />
-                  <circle cx={m.x} cy={m.y} r="4.6" fill="var(--color-bull-teal)" stroke="var(--color-bull-bg)" strokeWidth="1.6" />
-                </>
-              ) : (
-                <>
-                  <circle className="mk-halo" cx={m.x} cy={m.y} r="9" fill="var(--color-bull-coral)" fillOpacity="0.14" />
-                  <path
-                    d={'M ' + (m.x - 3.2) + ' ' + (m.y - 3.2) + ' L ' + (m.x + 3.2) + ' ' + (m.y + 3.2) + ' M ' + (m.x + 3.2) + ' ' + (m.y - 3.2) + ' L ' + (m.x - 3.2) + ' ' + (m.y + 3.2)}
-                    stroke="var(--color-bull-coral)"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                </>
-              )}
-            </g>
-          ))}
-
-          {activePoint && (
-            <g>
-              <rect
-                x={width - pad.right + 5}
-                y={Math.max(pad.top, Math.min(pad.top + plotHeight - 23, activePoint.y - 11))}
-                width={pad.right - 7}
-                height="22"
-                rx="5"
-                fill={lineColor}
-                fillOpacity="0.13"
-              />
-              <text
-                x={width - pad.right + 10}
-                y={Math.max(pad.top + 14, Math.min(pad.top + plotHeight - 7, activePoint.y + 4))}
-                fill={lineColor}
-                fontSize="11"
-                fontWeight="700"
-                fontFamily="monospace"
-              >
-                {Number(activePoint.value).toLocaleString('en-IN', {
-                  maximumFractionDigits: 2,
-                })}
-              </text>
-            </g>
-          )}
-        </svg>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-500">
-        <div className="flex items-center gap-2">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: lineColor }} />
-          <span>{symbol} {'\u{B7}'} {points.length} generated points</span>
-        </div>
-        <span>{activePoint ? formatTime(activePoint.time, activePoint.index) : 'Hover to inspect'}</span>
-      </div>
-    </div>
-  );
-}
 export default function RealSimulatorPage() {
   const [user, setUser] = useState(null);
   const [realBalance, setRealBalance] = useState(START_BALANCE);
@@ -446,7 +86,7 @@ export default function RealSimulatorPage() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem('bullrun_chart_range');
-      if (saved === '15m' || saved === '1h' || saved === 'day') setChartRange(saved);
+      if (['15m', '1h', 'day', '1w', '1m'].includes(saved)) setChartRange(saved);
     } catch (e) {}
   }, []);
 
@@ -870,14 +510,15 @@ export default function RealSimulatorPage() {
     }
     let cancelled = false;
     (async () => {
-      const since = new Date(Date.now() - 86400000).toISOString();
+      const since = new Date(Date.now() - 31 * 86400000).toISOString();
       const { data } = await supabase
         .from('trade_history')
         .select('side, qty, price, created_at')
         .eq('user_id', user.id)
         .eq('sym', selectedRealStock)
         .gte('created_at', since)
-        .order('created_at', { ascending: true });
+        .order('created_at', { ascending: false })
+        .limit(200);
       if (!cancelled) setChartTrades(data || []);
     })();
     return () => {
@@ -932,6 +573,15 @@ export default function RealSimulatorPage() {
   const [orderBusy, setOrderBusy] = useState(false);
   const [blockedAmount, setBlockedAmount] = useState(0);
   const [streak, setStreak] = useState(null);
+  const [orderStop, setOrderStop] = useState('');
+  const [orderTarget, setOrderTarget] = useState('');
+  const [bracketOn, setBracketOn] = useState(false);
+  const [ticketStop, setTicketStop] = useState('');
+  const [ticketTarget, setTicketTarget] = useState('');
+  // Prices belong to one asset, so they are cleared when another is picked.
+  useEffect(() => {
+    setOrderStop(''); setOrderTarget(''); setTicketStop(''); setTicketTarget('');
+  }, [selectedRealStock]);
   const [openRow, setOpenRow] = useState(null);
   const toggleRow = (key) => setOpenRow((current) => (current === key ? null : key));
 
@@ -998,8 +648,13 @@ export default function RealSimulatorPage() {
     setOrderBusy(true);
     setOrderNote('');
     try {
-      await callOrdersApi({ action: 'create', sym: selectedRealStock, kind: orderKind, qty: Number(orderQty), trigger: Number(orderTrigger) });
+      await callOrdersApi({
+        action: 'create', sym: selectedRealStock, kind: orderKind, qty: Number(orderQty), trigger: Number(orderTrigger),
+        ...(orderKind === 'LIMIT_BUY' ? { stop: orderStop, target: orderTarget } : {}),
+      });
       setOrderTrigger('');
+      setOrderStop('');
+      setOrderTarget('');
       setOrderNote('Order placed. It stays open for 24 hours.');
       await loadOrders();
     } catch (e) {
@@ -1130,6 +785,16 @@ export default function RealSimulatorPage() {
       return;
     }
 
+    let levels = {};
+    if (type === 'BUY' && bracketOn) {
+      const parsed = parseBracket({ stop: ticketStop, target: ticketTarget, entry: price });
+      if (parsed.error || !parsed.bracket) {
+        alert(parsed.error || 'Enter a stop-loss and a take-profit, or switch the bracket off.');
+        return;
+      }
+      levels = parsed.bracket;
+    }
+
     setQuoteLoading(true);
     try {
       const quote = await callTradeApi({
@@ -1137,6 +802,7 @@ export default function RealSimulatorPage() {
         sym,
         side: type,
         qty,
+        ...levels,
       });
 
       if (quote.error) {
@@ -1158,6 +824,7 @@ export default function RealSimulatorPage() {
         cashEffect: quote.cashEffect,
         intradayQty: quote.intradayQty,
         deliveryQty: quote.deliveryQty,
+        ...levels,
       });
 
       setExecutedReceipt(null);
@@ -1175,10 +842,10 @@ export default function RealSimulatorPage() {
     setOrderStage('PROCESSING');
     setProcessingStatusText('Sending your order to the simulated market...');
 
-    const { sym, type, qty } = pendingOrder;
+    const { sym, type, qty, stop, target } = pendingOrder;
 
     try {
-      const result = await callTradeApi({ action: 'execute', sym, side: type, qty });
+      const result = await callTradeApi({ action: 'execute', sym, side: type, qty, stop, target });
 
       setRealBalance(Number(result.balance));
       const latest = await loadPortfolio(user.id);
@@ -1197,6 +864,9 @@ export default function RealSimulatorPage() {
         newBalance: Number(result.balance),
         xpNote: result.xpNote || null,
         xpEarned: Number(result.xpEarned) || 0,
+        bracketStatus: result.bracketStatus || null,
+        stop,
+        target,
       });
 
       setOrderStage('SUCCESS');
@@ -1579,6 +1249,23 @@ export default function RealSimulatorPage() {
                             </div>
                           ))}
                         </dl>
+                        {activeAsset.tradable && (
+                          <div className="rounded-xl border border-bull-line bg-bull-raised p-2.5 space-y-2">
+                            <label className="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                              <input type="checkbox" checked={bracketOn} onChange={(e) => setBracketOn(e.target.checked)} />
+                              Add stop-loss and take-profit to a buy
+                            </label>
+                            {bracketOn && (
+                              <>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <input type="number" min="0" step="any" value={ticketStop} onChange={(e) => setTicketStop(e.target.value)} placeholder="Stop-loss price" aria-label="Stop-loss price" className="min-w-0 bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100" />
+                                  <input type="number" min="0" step="any" value={ticketTarget} onChange={(e) => setTicketTarget(e.target.value)} placeholder="Take-profit price" aria-label="Take-profit price" className="min-w-0 bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100" />
+                                </div>
+                                <p className="text-xs text-slate-400">When one fills, the other is cancelled. Both last 24 hours.</p>
+                              </>
+                            )}
+                          </div>
+                        )}
                         {!activeAsset.tradable && (
                           <p className="text-xs text-amber-300">View-only index. To invest in it, buy the fund that tracks it (see the ETFs tab).</p>
                         )}
@@ -1617,6 +1304,11 @@ export default function RealSimulatorPage() {
                           ))}
                         </div>
 
+                        {pendingOrder.stop && (
+                          <p className="text-xs text-slate-200">
+                            Bracket: stop-loss at {money(pendingOrder.stop)} and take-profit at {money(pendingOrder.target)}.
+                          </p>
+                        )}
                         {pendingOrder.marketPrice !== undefined && (
                           <p className="text-xs text-slate-400">
                             Screen price {money(pendingOrder.marketPrice)}. Your fill price is {money(pendingOrder.price)} because of slippage ({Number(pendingOrder.slippageBps || 0).toFixed(2)}%, about {money(pendingOrder.slippageAmount)} in total). Thin assets and big orders slip more.
@@ -1667,6 +1359,12 @@ export default function RealSimulatorPage() {
                           </p>
                         )}
                         {executedReceipt.xpNote && <p className="text-xs font-bold text-amber-200">{executedReceipt.xpNote}</p>}
+                        {executedReceipt.bracketStatus === 'placed' && (
+                          <p className="text-xs font-bold text-bull-teal">Stop-loss at {money(executedReceipt.stop)} and take-profit at {money(executedReceipt.target)} are now waiting in Pending orders.</p>
+                        )}
+                        {executedReceipt.bracketStatus === 'failed' && (
+                          <p className="text-xs font-bold text-amber-300">Your buy went through, but the stop-loss and take-profit could not be added. Place them from Pending orders.</p>
+                        )}
                         <dl className="text-sm divide-y divide-bull-line">
                           {[
                             ['Asset / side', `${executedReceipt.sym} / ${executedReceipt.type}`],
@@ -1706,16 +1404,12 @@ export default function RealSimulatorPage() {
                   <span className={delta(priceUp)}>{activeQuote.changePct}</span>
                 </div>
               </div>
-              <div className={segment + ' self-start shrink-0'}>
-                {[['15m', '15 min'], ['1h', '1 hour'], ['day', 'Day']].map(([key, label]) => (
-                  <button key={key} onClick={() => chooseRange(key)} className={tabBtn(chartRange === key)}>{label}</button>
-                ))}
-              </div>
             </div>
-            <PriceChart key={selectedRealStock} history={activeQuote.history} symbol={selectedRealStock} session={session} markers={chartMarkers} />
-            <div className="mt-3 text-xs text-slate-500">
-              {session?.range === '15m' ? 'Last 15 minutes of the simulated market.' : session?.range === '1h' ? 'Last hour of the simulated market.' : "Today's simulated day in India time, 00:00 to 24:00."} A green dot marks a buy and a red x marks a sale. Generated series, not exchange history.
-            </div>
+            <ChartWorkspace symbol={selectedRealStock} range={chartRange} onRange={chooseRange} trades={chartMarkers} />
+          </section>
+
+          <section className={card + ' p-4 sm:p-5 min-w-0'}>
+            <AssetProfile sym={selectedRealStock} name={activeAsset.name} price={activeQuote.price} />
           </section>
 
           {/* Row 3: recent orders */}
@@ -1897,6 +1591,15 @@ export default function RealSimulatorPage() {
                         className="bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100"
                       />
                     </div>
+                    {orderKind === 'LIMIT_BUY' && (
+                      <div className="space-y-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <input type="number" min="0" step="any" value={orderStop} onChange={(e) => setOrderStop(e.target.value)} placeholder="Stop-loss price (optional)" aria-label="Stop-loss price" className="bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100" />
+                          <input type="number" min="0" step="any" value={orderTarget} onChange={(e) => setOrderTarget(e.target.value)} placeholder="Take-profit price (optional)" aria-label="Take-profit price" className="bg-bull-bg border border-bull-line rounded-xl px-3 py-2 text-xs text-slate-100" />
+                        </div>
+                        <p className="text-xs text-slate-500">Fill both to attach a bracket. It starts when the buy fills, and when one side fills the other is cancelled.</p>
+                      </div>
+                    )}
                     {orderKind === 'LIMIT_BUY' && Number(orderQty) > 0 && Number(orderTrigger) > 0 && (
                       <p className="text-xs text-slate-300">
                         This order will block {money(reserveFor({ sym: selectedRealStock, qty: Number(orderQty), trigger: Number(orderTrigger) }))}. Available cash: {money(availableCash)}.
@@ -1922,6 +1625,8 @@ export default function RealSimulatorPage() {
                           {({ LIMIT_BUY: 'Limit buy', LIMIT_SELL: 'Limit sell', STOP_LOSS: 'Stop-loss', TAKE_PROFIT: 'Take-profit' })[o.kind] || o.kind}
                           {' '}{o.qty} units at {money(o.trigger_price)}
                         </span>
+                        {o.oco_group && <span className="ml-1.5 rounded-md border border-bull-lime/60 px-1.5 py-0.5 text-slate-200">Bracket (OCO)</span>}
+                        {o.stop_price && <div className="text-slate-300">Then stop-loss {money(o.stop_price)}, take-profit {money(o.target_price)}</div>}
                         <div className="text-xs text-slate-500">
                           Expires {new Date(new Date(o.created_at).getTime() + 86400000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false, day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} India time
                           {o.kind === 'LIMIT_BUY' && (

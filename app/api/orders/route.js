@@ -3,6 +3,8 @@ import { getServerPrices } from '@/lib/serverMarket';
 import { isTradable } from '@/lib/catalog';
 import { ORDER_KINDS, SELL_KINDS, processOrders } from '@/lib/orderEngine';
 import { reserveFor } from '@/lib/reservations';
+import { parseBracket } from '@/lib/bracketRules';
+import { cancelBracket } from '@/lib/bracket';
 import { availableCashFor, blockedCashFor, disciplineFor } from '@/lib/simAccount';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +39,14 @@ async function createOrder(user, body, prices) {
     return bad('A sell-at-higher-price must be above the current price (' + rs(price) + ').');
   }
 
+  // A limit buy can carry a stop-loss and take-profit, added when it fills.
+  let bracket = null;
+  if (kind === 'LIMIT_BUY') {
+    const parsed = parseBracket({ stop: body.stop, target: body.target, entry: trigger });
+    if (parsed.error) return bad(parsed.error);
+    bracket = parsed.bracket;
+  }
+
   const { count, error: countError } = await admin
     .from('pending_orders')
     .select('id', { count: 'exact', head: true })
@@ -64,7 +74,10 @@ async function createOrder(user, body, prices) {
   const blocked = kind === 'LIMIT_BUY' ? reserveFor({ sym, qty, trigger }) : 0;
   const { data, error } = await admin
     .from('pending_orders')
-    .insert({ user_id: user.id, sym, kind, qty, trigger_price: trigger, blocked })
+    .insert({
+      user_id: user.id, sym, kind, qty, trigger_price: trigger, blocked,
+      stop_price: bracket?.stop ?? null, target_price: bracket?.target ?? null,
+    })
     .select('id')
     .single();
   if (error && /available cash/i.test(error.message)) return bad(error.message);
@@ -80,16 +93,18 @@ async function cancelOrder(user, body) {
     .eq('id', body.id)
     .eq('user_id', user.id)
     .eq('status', 'OPEN')
-    .select('id');
+    .select('id, oco_group');
   if (error) throw error;
   if (!data || !data.length) return bad('That order is no longer open.');
+  // Cancelling one side of a bracket cancels the other too.
+  if (data[0].oco_group) await cancelBracket(user.id, data[0].oco_group, 'Cancelled by you');
   return Response.json({ ok: true });
 }
 
 async function listOrders(user) {
   const { data, error } = await admin
     .from('pending_orders')
-    .select('id, sym, kind, qty, trigger_price, status, fill_price, note, created_at, closed_at')
+    .select('id, sym, kind, qty, trigger_price, status, fill_price, note, created_at, closed_at, oco_group, stop_price, target_price')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .limit(40);

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ASSETS, ASSET_BY_SYM } from '@/lib/catalog';
+import { CHART_RANGES, buildChart, chartWindow, ticksNeeded } from '@/lib/candles';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -116,21 +117,23 @@ function eventsIn(key, prob, fromMs, toMs) {
 
 // ---------- the engine ----------
 
-function buildAll(now, range, scan) {
+// chart (optional) = { asset, range, syms, ticks }: candles for one asset over a longer period.
+function buildAll(now, range, scan, chart) {
+  const count = chart ? chart.ticks : NBASE;
   const endBase = Math.floor(now / BASE_MS);
-  const baseStart = endBase - NBASE + 1;
+  const baseStart = endBase - count + 1;
   const fromMs = baseStart * BASE_MS;
 
   const marketSeed = hashString(`${SEED}:market`);
-  const mkt = new Float64Array(NBASE);
-  for (let i = 0; i < NBASE; i += 1) mkt[i] = shock(marketSeed, baseStart + i);
+  const mkt = new Float64Array(count);
+  for (let i = 0; i < count; i += 1) mkt[i] = shock(marketSeed, baseStart + i);
 
   const secArrays = {};
   const sectorOf = (category) => {
     if (!secArrays[category]) {
       const seed = hashString(`${SEED}:cat:${category}`);
-      const arr = new Float64Array(NBASE);
-      for (let i = 0; i < NBASE; i += 1) arr[i] = shock(seed, baseStart + i);
+      const arr = new Float64Array(count);
+      for (let i = 0; i < count; i += 1) arr[i] = shock(seed, baseStart + i);
       secArrays[category] = arr;
     }
     return secArrays[category];
@@ -155,6 +158,7 @@ function buildAll(now, range, scan) {
 
   ASSETS.forEach((asset) => {
     if (asset.basket || asset.tracks) return;
+    if (chart && !chart.syms.has(asset.sym)) return;
     const k = Math.round((TICK_BY_LIQ[asset.liq] || BASE_MS) / BASE_MS);
     const tickMs = k * BASE_MS;
     const phi = PHI ** k;
@@ -261,6 +265,28 @@ function buildAll(now, range, scan) {
     return { scan: results };
   }
 
+  if (chart) {
+    const { asset } = chart;
+    const priceAt = (T) => toPrice(asset.base, relAt(asset, T));
+    const from = chartWindow(chart.range, now).start;
+    const own = !basketOf(asset);
+    const related = news.filter((n) => n.time * 1000 >= from && (
+      n.scope === 'market' ||
+      (own && n.scope === 'asset' && n.sym === asset.sym) ||
+      (own && n.scope === 'sector' && n.category === asset.category)
+    ));
+    const built = buildChart({
+      range: chart.range, now, priceAt, sym: asset.sym, liq: asset.liq, vol: asset.vol,
+      newsTimes: related.map((n) => n.time * 1000),
+    });
+    // The price at each headline and 6 minutes later, when the news has fully reached the price.
+    built.news = related.map((n) => {
+      const at = n.time * 1000;
+      return { ...n, before: priceAt(at), after: at + 360000 <= now ? priceAt(at + 360000) : null };
+    });
+    return { symbol: asset.sym, ...built };
+  }
+
   // Fixed day axis: 00:00 to 24:00 India time.
   const dayStart = Math.floor((now + IST_MS) / DAY_MS) * DAY_MS - IST_MS;
   const dayEnd = dayStart + DAY_MS;
@@ -299,13 +325,40 @@ function buildAll(now, range, scan) {
 
 // Everyone gets the same numbers within a 15 s tick, so compute once per tick.
 const cache = {};
+const chartCache = new Map();
+
+function chartData(sym, range, now) {
+  const asset = ASSET_BY_SYM[sym];
+  // Long charts change slowly, so they are rebuilt once a minute.
+  const every = range === '1w' || range === '1m' ? 60000 : BASE_MS;
+  const stamp = Math.floor(now / every);
+  const key = `${sym}:${range}`;
+  const saved = chartCache.get(key);
+  if (saved && saved.stamp === stamp) return saved.data;
+
+  const basket = asset.basket || (asset.tracks ? ASSET_BY_SYM[asset.tracks]?.basket : null);
+  const syms = new Set(basket ? basket.map(([s]) => s) : [sym]);
+  const at = Math.floor(now / BASE_MS) * BASE_MS;
+  const data = buildAll(at, 'day', null, { asset, range, syms, ticks: Math.max(NBASE, ticksNeeded(range, at)) });
+  if (chartCache.size >= 200) chartCache.delete(chartCache.keys().next().value);
+  chartCache.set(key, { stamp, data });
+  return data;
+}
 
 export async function GET(request) {
   try {
     const now = Date.now();
     const currentTick = Math.floor(now / BASE_MS);
 
-    const asked = new URL(request.url).searchParams.get('range');
+    const params = new URL(request.url).searchParams;
+    const asked = params.get('range');
+    const wanted = params.get('candles');
+    if (wanted !== null) {
+      if (!Object.hasOwn(ASSET_BY_SYM, wanted) || !Object.hasOwn(CHART_RANGES, asked || '')) {
+        return NextResponse.json({ error: 'Unknown chart.' }, { status: 400 });
+      }
+      return NextResponse.json(chartData(wanted, asked, now), { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    }
     const key = RANGES[asked] ? asked : 'day';
     if (!cache[key] || cache[key].tick !== currentTick) {
       cache[key] = { tick: currentTick, data: buildAll(currentTick * BASE_MS, key) };

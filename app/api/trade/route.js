@@ -12,6 +12,8 @@ import {
 } from '@/lib/costs';
 import { penalise, istDay } from '@/lib/penalties';
 import { blockedCashFor } from '@/lib/simAccount';
+import { parseBracket } from '@/lib/bracketRules';
+import { createBracket, cancelSellOrdersIfEmpty } from '@/lib/bracket';
 
 export const dynamic = 'force-dynamic';
 
@@ -138,6 +140,21 @@ export async function POST(req) {
     const built = await buildQuote(user.id, sym, side, qty, price);
     if (built.error) return bad(built.error);
 
+    // Optional stop-loss and take-profit on a buy. Checked before any money moves.
+    let bracket = null;
+    if (side === 'BUY') {
+      const parsed = parseBracket({ stop: body.stop, target: body.target, entry: price });
+      if (parsed.error) return bad(parsed.error);
+      bracket = parsed.bracket;
+      if (bracket) {
+        const { count, error: countError } = await admin
+          .from('pending_orders').select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id).eq('status', 'OPEN');
+        if (countError) throw countError;
+        if ((count || 0) > 18) return bad('A bracket needs two free order slots. Cancel an open order first.');
+      }
+    }
+
     if (action === 'quote') {
       if (side === 'BUY' && !built.quote.affordable) {
         return Response.json(
@@ -174,6 +191,19 @@ export async function POST(req) {
       p_kind: 'MARKET',
     });
     if (error) return bad(error.message);
+
+    // The trade is done. Order housekeeping must never turn it into an error.
+    let bracketStatus = null;
+    try {
+      if (side === 'SELL') await cancelSellOrdersIfEmpty(user.id, sym);
+      if (bracket) {
+        await createBracket({ userId: user.id, sym, qty, stop: bracket.stop, target: bracket.target });
+        bracketStatus = 'placed';
+      }
+    } catch (e) {
+      console.error('bracket step failed', e);
+      if (bracket) bracketStatus = 'failed';
+    }
 
     // A sale at a loss bigger than 5% costs a little XP (the trade itself never fails because of this)
     let xpNote = null;
@@ -223,6 +253,7 @@ export async function POST(req) {
       netWorth,
       xpNote,
       xpEarned,
+      bracketStatus,
     });
   } catch (e) {
     console.error('trade failed', e);
