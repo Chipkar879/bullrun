@@ -416,14 +416,14 @@ export default function ProfilePage() {
               )}
             </div>
             <div className="flex-1 min-w-0 text-center sm:text-left space-y-2">
-              <p className="text-xs font-black uppercase tracking-widest font-mono" style={{ color: c0 }}>{greeting}</p>
+              <p className="text-xs font-black uppercase tracking-widest font-mono text-slate-400">{greeting}</p>
               {rk && (
                 <div className="flex items-center gap-2.5 justify-center sm:justify-start">
                   <span className="pf-float"><RankBadge rank={rk.rank} size={44} /></span>
                   <span className="text-lg font-black" style={{ color: c1, textShadow: '0 0 18px ' + c1 + '88' }}>{rk.rank.name}</span>
                 </div>
               )}
-              <h1 className="pf-gradtext text-3xl sm:text-4xl font-black break-words" style={{ backgroundImage: 'linear-gradient(90deg, #ffffff, ' + c0 + ', ' + c2 + ', #ffffff)' }}>{me.name}</h1>
+              <h1 className="text-3xl sm:text-4xl font-black text-white break-words">{me.name}</h1>
               {lvl && (
                 <div className="max-w-sm mx-auto sm:mx-0">
                   <div className="h-3.5 rounded-full bg-bull-raised border border-bull-line overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={rk.pct} aria-label="XP progress">
