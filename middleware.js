@@ -18,6 +18,8 @@ export async function middleware(req) {
     pathname.startsWith('/opengraph-image') ||
     pathname.startsWith('/twitter-image') ||
     pathname === '/sitemap.xml' ||
+    pathname === '/terms' ||
+    pathname === '/privacy' ||
     pathname === '/robots.txt' ||
     pathname === '/manifest.webmanifest'
   ) {
