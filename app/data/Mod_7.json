@@ -22,10 +22,10 @@
         {
           "question": "Which is one of the core ideas of technical analysis?",
           "options": [
-            "Charts never change",
-            "News never affects price",
+            "Volume remains completely flat",
+            "Markets follow random paths",
             "Prices tend to move in trends",
-            "Prices only fall"
+            "Brokers control every value"
           ],
           "correctIndex": 2,
           "explanation": "Technical analysts assume prices often move in trends rather than randomly."
@@ -34,9 +34,9 @@
           "question": "Which is a fundamental analysis tool, not a technical one?",
           "options": [
             "Debt-to-equity ratio",
-            "Moving average",
-            "Support level",
-            "Trendline"
+            "Relative strength index",
+            "Exponential smoothing",
+            "Volume weighted metric"
           ],
           "correctIndex": 0,
           "explanation": "Debt-to-equity comes from the financial statements, so it is fundamental."
@@ -56,9 +56,9 @@
           "question": "How do many investors combine the two methods?",
           "options": [
             "Fundamentals to choose what to watch, charts to help with timing",
-            "Charts to read balance sheets",
-            "Fundamentals to draw trendlines",
-            "They never use both"
+            "Financial ratios to set targets, volume to check dividend dates",
+            "Company reports to draw patterns, ratios to track daily price",
+            "Balance sheets to find trends, indicators to buy bonds early"
           ],
           "correctIndex": 0,
           "explanation": "Many people research the business first and use charts to help judge timing."
@@ -96,9 +96,9 @@
         {
           "question": "What do the thin wicks of a candle show?",
           "options": [
-            "The company's profit",
-            "The number of shareholders",
-            "The dividend paid",
+            "The maximum and minimum orders",
+            "The opening and closing values",
+            "The total volume traded daily",
             "The highest and lowest prices of the period"
           ],
           "correctIndex": 3,
@@ -118,10 +118,10 @@
         {
           "question": "A candle has a long lower wick. What does it suggest?",
           "options": [
-            "The company paid a dividend",
-            "Trading was halted",
+            "Sellers dominated the session completely",
+            "Volume dropped below average levels",
             "Price fell far but buyers pushed it back up",
-            "The share is certain to fall"
+            "Buyers failed to enter the market"
           ],
           "correctIndex": 2,
           "explanation": "A long lower wick shows price dropped a lot but recovered, though it is only a hint."
@@ -137,9 +137,9 @@
         {
           "question": "What is a support level?",
           "options": [
-            "A government price floor",
-            "A price area where rising prices tend to stall",
-            "The company's yearly profit",
+            "A price area where rising prices tend to stall as sellers step in",
+            "A regulatory limit set by exchanges to prevent sudden market crashes",
+            "The lowest valuation recorded by the company in its entire history",
             "A price area where falling prices tend to pause as buyers step in"
           ],
           "correctIndex": 3,
@@ -296,10 +296,10 @@
         {
           "question": "Why wait for confirmation before acting on a pattern?",
           "options": [
-            "Exchanges forbid early action",
-            "Confirmation is a tax",
+            "Brokerage platforms block orders until the daily session closes",
+            "Every formation guarantees a profit once the market opens",
             "Many shapes fail to complete, so waiting for a clear break reduces false alarms",
-            "Patterns never fail"
+            "Traders must pay a penalty fee for entering trades too early"
           ],
           "correctIndex": 2,
           "explanation": "A confirmed break filters out many shapes that never finish."
@@ -326,10 +326,10 @@
         {
           "question": "What does volume measure?",
           "options": [
-            "The company's profit",
-            "The share price",
+            "The total market value of all assets combined",
+            "The percentage growth of net income over time",
             "The number of shares traded in a period",
-            "The number of employees"
+            "The overall market capitalization of the firm"
           ],
           "correctIndex": 2,
           "explanation": "Volume counts the shares traded in a period."
@@ -348,10 +348,10 @@
         {
           "question": "A breakout on very low volume is generally...",
           "options": [
-            "More reliable",
+            "Stronger and more likely to continue higher",
             "Less reliable and more likely to fail",
-            "Guaranteed to succeed",
-            "Illegal"
+            "Significantly more profitable for day traders",
+            "Completely protected against sudden reversals"
           ],
           "correctIndex": 1,
           "explanation": "Low-volume breakouts fail more often."
@@ -370,10 +370,10 @@
         {
           "question": "Why compare today's volume with the share's own average?",
           "options": [
-            "All shares trade equal volume",
+            "Every single stock maintains the exact same baseline level",
             "Normal volume differs from share to share, so only its own history is a fair guide",
-            "Average volume is fixed by law",
-            "It lowers taxes"
+            "Global regulatory bodies set the standard trading volume",
+            "Brokers adjust the figures automatically to eliminate fees"
           ],
           "correctIndex": 1,
           "explanation": "Each share has its own normal level of activity."
@@ -389,10 +389,10 @@
         {
           "question": "What does a 5-day SMA calculate?",
           "options": [
-            "The highest price in 5 days",
+            "The percentage change between the opening and closing",
             "The average of the last 5 closing prices",
-            "The total volume",
-            "The yearly profit"
+            "The total number of units bought and sold daily",
+            "The maximum daily fluctuation recorded this week"
           ],
           "correctIndex": 1,
           "explanation": "An SMA averages the closing prices over its period."
@@ -433,10 +433,10 @@
         {
           "question": "Why are moving averages called lagging indicators?",
           "options": [
-            "They predict exact future prices",
-            "They only work at night",
+            "They rely on future predictions rather than historical data",
+            "They calculate values faster than real-time exchange feeds",
             "They are built from past prices, so signals arrive after a move has begun",
-            "They ignore past prices"
+            "They measure trading volume instead of tracking price trends"
           ],
           "correctIndex": 2,
           "explanation": "They are calculated from history, so they follow price instead of leading it."
@@ -463,10 +463,10 @@
         {
           "question": "An RSI above 70 is usually called...",
           "options": [
-            "Oversold",
+            "Underpriced",
             "Overbought",
-            "Neutral",
-            "Bankrupt"
+            "Accumulate",
+            "Liquidation"
           ],
           "correctIndex": 1,
           "explanation": "Above 70 is the overbought zone."
@@ -486,9 +486,9 @@
           "question": "Why is 'overbought' not an automatic sell signal?",
           "options": [
             "In strong uptrends RSI can stay high for a long time",
-            "RSI is always wrong",
-            "Sell signals are banned",
-            "Overbought means price is zero"
+            "Momentum indicators cannot be used to time market exits",
+            "Asset prices always reverse immediately after crossing 70",
+            "Higher buying pressure completely prevents any price drops"
           ],
           "correctIndex": 0,
           "explanation": "Strong trends can keep RSI elevated for weeks."
@@ -496,10 +496,10 @@
         {
           "question": "What is bearish divergence?",
           "options": [
-            "Price and RSI both fall together",
+            "Price and RSI both rise together while volume drops sharply",
             "Price makes a new high but RSI does not, a warning that momentum may be fading",
-            "RSI equals exactly 50",
-            "Volume is zero"
+            "RSI drops below zero while the underlying stock reaches par",
+            "Price makes a lower low while RSI makes a higher high weekly"
           ],
           "correctIndex": 1,
           "explanation": "A new price high without a new RSI high shows weakening momentum."
@@ -515,9 +515,9 @@
         {
           "question": "How is the MACD line calculated?",
           "options": [
-            "200-day SMA minus price",
-            "Price divided by volume",
-            "Profit minus debt",
+            "50-day EMA minus 200-day EMA",
+            "26-day EMA minus 12-day EMA",
+            "9-day EMA minus 50-day EMA",
             "12-day EMA minus 26-day EMA"
           ],
           "correctIndex": 3,
@@ -526,10 +526,10 @@
         {
           "question": "What is the signal line?",
           "options": [
-            "The share price",
+            "A 12-day SMA of the price",
             "A 9-day EMA of the MACD line",
-            "The 200-day average",
-            "Daily volume"
+            "A 26-day EMA of the volume",
+            "A 50-day SMA of the index"
           ],
           "correctIndex": 1,
           "explanation": "The signal line smooths the MACD line with a 9-day EMA."
@@ -559,9 +559,9 @@
         {
           "question": "Why can MACD give false signals in sideways markets?",
           "options": [
-            "It only works on Mondays",
-            "It ignores prices",
-            "It always signals a crash",
+            "It relies entirely on trading volume rather than historical price data",
+            "It calculates absolute asset value instead of measuring relative momentum",
+            "It measures daily market sentiment rather than tracking closing prices",
             "It is built from moving averages, which flip back and forth when price has no clear trend"
           ],
           "correctIndex": 3,
@@ -601,9 +601,9 @@
           "question": "What does a squeeze (very narrow bands) suggest?",
           "options": [
             "A quiet period often followed by a bigger move, with direction unknown",
-            "A guaranteed rise",
-            "A guaranteed fall",
-            "The exchange is closed"
+            "A prolonged bear market usually followed by a steady recovery phase",
+            "A high volatility phase typically leading to a complete trend reversal",
+            "A sudden drop in liquidity usually resulting in trading suspension"
           ],
           "correctIndex": 0,
           "explanation": "Low volatility often gives way to larger swings, but the direction is unclear."
@@ -611,9 +611,9 @@
         {
           "question": "Price touches the upper band. What is a fair reading?",
           "options": [
-            "Sell everything now",
-            "The company is bankrupt",
-            "The bands are broken",
+            "Price is extremely low compared with past averages and must bounce",
+            "The market is entering a permanent state of high volatility today",
+            "Volume has exceeded historical limits and triggered a trading halt",
             "Price is high compared with recent prices, but it is not an automatic sell signal"
           ],
           "correctIndex": 3,
@@ -622,10 +622,10 @@
         {
           "question": "What does India VIX estimate?",
           "options": [
-            "The price of gold",
+            "Expected dividend payout of the Nifty 50 for the year",
             "Expected volatility of the Nifty 50 over the next 30 days",
-            "A company's profit",
-            "The rupee-dollar rate"
+            "Expected interest rate changes set by the Reserve Bank",
+            "Total market capitalization of the top ten companies"
           ],
           "correctIndex": 1,
           "explanation": "India VIX measures expected market volatility."
@@ -641,9 +641,9 @@
         {
           "question": "What does intraday trading mean?",
           "options": [
-            "Holding shares for years",
-            "Holding shares for months",
-            "Never selling",
+            "Purchasing shares during regular market opening hours",
+            "Settling all transactions within forty eight hours",
+            "Executing trades exclusively through a mobile app",
             "Buying and selling within the same trading day"
           ],
           "correctIndex": 3,
@@ -653,9 +653,9 @@
           "question": "Why check a higher timeframe first?",
           "options": [
             "To see the main trend and big levels",
-            "To avoid reading charts",
-            "To change the share price",
-            "Because SEBI requires it"
+            "To find the exact dividend payout date",
+            "To calculate the total quarterly revenue",
+            "To identify the current broker charges"
           ],
           "correctIndex": 0,
           "explanation": "The bigger picture gives context for shorter charts."
@@ -663,10 +663,10 @@
         {
           "question": "Which should be decided before entering a trade?",
           "options": [
-            "Only the chart colour",
+            "Volume, sector and daily change",
             "Entry, stop-loss and target",
-            "Nothing at all",
-            "The CEO's age"
+            "Broker fee, tax and net profit",
+            "Company size, debt and revenue"
           ],
           "correctIndex": 1,
           "explanation": "A plan sets the entry, exit and risk in advance."
@@ -704,10 +704,10 @@
         {
           "question": "What is a stop-loss?",
           "options": [
-            "A broker fee",
-            "A tax on profits",
+            "A mandatory commission paid to your broker for every order",
+            "A guaranteed minimum profit locked in when you buy shares",
             "A pre-decided exit price if the trade goes wrong",
-            "A type of dividend"
+            "A government penalty applied on high frequency transactions"
           ],
           "correctIndex": 2,
           "explanation": "A stop-loss is the price at which you exit to limit a loss."
@@ -737,10 +737,10 @@
         {
           "question": "Which is a common chart mistake?",
           "options": [
-            "Writing a plan first",
-            "Risking a small share of capital",
+            "Waiting for confirmation before opening any position",
+            "Entering a position without setting a target level",
             "Moving the stop-loss further away after entering",
-            "Checking a higher timeframe"
+            "Closing a losing trade quickly to protect capital"
           ],
           "correctIndex": 2,
           "explanation": "Moving the stop away turns a small planned loss into a bigger one."

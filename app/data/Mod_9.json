@@ -45,9 +45,9 @@
           "question": "What is the usual link between risk and return?",
           "options": [
             "Higher possible return usually comes with higher risk",
-            "High returns come with no risk",
-            "Risk and return are unrelated",
-            "Lower risk always means higher return"
+            "Safe investments always generate maximum wealth",
+            "Market returns are entirely random and unpredictable",
+            "Smaller potential returns usually involve high risk"
           ],
           "correctIndex": 0,
           "explanation": "Investments that offer more possible reward usually carry more risk."
@@ -55,10 +55,10 @@
         {
           "question": "What is inflation risk?",
           "options": [
-            "The exchange is closed",
-            "A share splits",
+            "Government bonds lose their value completely",
+            "Interest rates drop to zero across banks",
             "Prices rise so your money buys less over time",
-            "Volume falls to zero"
+            "Stock markets close permanently on weekends"
           ],
           "correctIndex": 2,
           "explanation": "Inflation reduces what a rupee can buy."
@@ -75,9 +75,9 @@
           "question": "What does diversification mean?",
           "options": [
             "Spreading money across different investments",
-            "Buying one share only",
-            "Selling everything",
-            "Trading daily"
+            "Holding all your cash in a single savings bank",
+            "Investing solely in one dominant global company",
+            "Concentrating capital into a single industry sector"
           ],
           "correctIndex": 0,
           "explanation": "Diversification spreads risk across several holdings."
@@ -118,10 +118,10 @@
         {
           "question": "Why can owning too many holdings be a problem?",
           "options": [
-            "It is illegal",
-            "It guarantees losses",
+            "It creates excessive administrative paperwork",
+            "Portfolios become too expensive to maintain",
             "It is hard to follow and dilutes your best ideas",
-            "Brokers ban it"
+            "Total market exposure drops to zero instantly"
           ],
           "correctIndex": 2,
           "explanation": "Over-diversification adds effort and little extra safety."
@@ -137,10 +137,10 @@
         {
           "question": "What is asset allocation?",
           "options": [
-            "Choosing a broker",
-            "Predicting tomorrow's price",
+            "Selecting the best trading platform for fees",
+            "Calculating quarterly profits from dividends",
             "How money is divided between asset classes",
-            "Paying tax"
+            "Determining annual brokerage tax payments"
           ],
           "correctIndex": 2,
           "explanation": "It is the split between shares, debt, gold, cash and so on."
@@ -171,9 +171,9 @@
           "question": "Why can a longer time horizon allow more equity?",
           "options": [
             "There is more time to recover from falls",
-            "Equity never falls",
-            "Debt is illegal",
-            "Taxes disappear"
+            "Market crashes never happen over long periods",
+            "Compound interest stops working for short terms",
+            "Economic downturns affect stocks permanently"
           ],
           "correctIndex": 0,
           "explanation": "A longer horizon gives time for temporary falls to heal."
@@ -181,9 +181,9 @@
         {
           "question": "Is '100 minus your age in shares' a fixed rule?",
           "options": [
-            "Yes, always",
-            "Yes, by law",
-            "Yes, for everyone",
+            "Yes, it is strictly required by banks",
+            "Yes, it applies to every investor equally",
+            "Yes, it guarantees maximum yearly profit",
             "No, it is only a rough starting idea"
           ],
           "correctIndex": 3,
@@ -211,10 +211,10 @@
         {
           "question": "A correlation of -1 means the two holdings...",
           "options": [
-            "Move together",
+            "Vary in random cycles",
             "Move in opposite directions",
-            "Are unrelated",
-            "Always rise"
+            "Stay completely static",
+            "Grow at equal rates"
           ],
           "correctIndex": 1,
           "explanation": "-1 is perfect movement in opposite directions."
@@ -263,10 +263,10 @@
         {
           "question": "What is position sizing?",
           "options": [
-            "Choosing a stock colour",
+            "Determining your target profit",
             "Deciding how much to put into one idea",
-            "Picking a broker",
-            "Timing the exchange hours"
+            "Selecting a trading platform",
+            "Calculating total portfolio tax"
           ],
           "correctIndex": 1,
           "explanation": "It decides how big each position is."
@@ -296,10 +296,10 @@
         {
           "question": "Risking 10% per trade, about how much capital is left after 10 straight losses?",
           "options": [
-            "90%",
+            "Around 50%",
             "About 35%",
-            "About 65%",
-            "Exactly 0%"
+            "Only 20%",
+            "Almost 80%"
           ],
           "correctIndex": 1,
           "explanation": "0.9 multiplied ten times is about 0.349, so about 35% is left."
@@ -307,9 +307,9 @@
         {
           "question": "Why risk only a small percentage per trade?",
           "options": [
-            "It guarantees profit",
-            "It removes all risk",
-            "Brokers require it",
+            "It maximizes daily returns",
+            "It secures instant wealth",
+            "It prevents trading fees",
             "It helps you survive losing streaks"
           ],
           "correctIndex": 3,
@@ -370,10 +370,10 @@
         {
           "question": "Is a fund with a lower NAV cheaper?",
           "options": [
-            "Yes, always",
+            "Yes, it reflects discount value",
             "No, NAV level says nothing about value",
-            "Yes, by law",
-            "Only for debt funds"
+            "Yes, for equity portfolios",
+            "Only during market downturns"
           ],
           "correctIndex": 1,
           "explanation": "What matters are holdings, returns and costs, not the NAV number."
@@ -422,9 +422,9 @@
         {
           "question": "What do you need to buy an ETF on the exchange?",
           "options": [
-            "A passport",
-            "A savings account only",
-            "A loan",
+            "A certified broker license",
+            "A government tax clearance",
+            "A verified bank overdraft",
             "A demat and trading account"
           ],
           "correctIndex": 3,
@@ -433,10 +433,10 @@
         {
           "question": "Does an index fund remove market risk?",
           "options": [
-            "Yes, completely",
+            "Yes, because broad funds spread out",
             "No, it follows the market including its falls",
-            "Yes, for equity indices",
-            "Only in January"
+            "Yes, since diversification blocks dips",
+            "Yes, by tracking stable leaders"
           ],
           "correctIndex": 1,
           "explanation": "It copies the index, so it shares the index's risk."
@@ -452,10 +452,10 @@
         {
           "question": "What is a SIP?",
           "options": [
-            "A one-time bet",
-            "A tax form",
+            "A variable return paid yearly by banks",
+            "A locked deposit scheme held for years",
             "A fixed amount invested at regular intervals",
-            "A type of share"
+            "A pooled fund managed by government"
           ],
           "correctIndex": 2,
           "explanation": "A SIP invests the same amount on a regular schedule."
@@ -485,9 +485,9 @@
         {
           "question": "Does a SIP guarantee profit?",
           "options": [
-            "Yes, if monthly",
-            "Yes, for equity funds",
-            "Yes, over 3 years",
+            "Yes, since dollar-cost averaging pays",
+            "Yes, through guaranteed returns",
+            "Yes, because timing is controlled",
             "No, it does not remove market risk"
           ],
           "correctIndex": 3,
@@ -497,9 +497,9 @@
           "question": "Which is a common SIP mistake?",
           "options": [
             "Stopping in panic after a fall with no goal-based reason",
-            "Keeping a steady amount",
-            "Matching the amount to the budget",
-            "Reviewing yearly"
+            "Increasing the monthly installment amount during high market peaks",
+            "Withdrawing funds only after achieving your predefined target",
+            "Automatic payment deduction scheduled on the first of every month"
           ],
           "correctIndex": 0,
           "explanation": "Panic stops break the discipline that makes a SIP work."
@@ -515,10 +515,10 @@
         {
           "question": "What is an expense ratio?",
           "options": [
-            "A one-time joining fee",
+            "The upfront cost paid when opening an investment folio",
             "The yearly fee of a fund as a % of its assets",
-            "A tax on profits",
-            "A bank loan rate"
+            "The total percentage return generated over a full decade",
+            "The penalty charge levied for withdrawing cash early"
           ],
           "correctIndex": 1,
           "explanation": "It is the yearly running cost charged by the fund."
@@ -548,9 +548,9 @@
         {
           "question": "What is an exit load?",
           "options": [
-            "A fee for buying",
-            "A bonus",
-            "A dividend",
+            "A reward given for holding investments for long terms",
+            "A standard tax deducted from capital gains upon exit",
+            "A service fee paid for transferring units to family",
             "A charge for selling units within a set period"
           ],
           "correctIndex": 3,
@@ -560,9 +560,9 @@
           "question": "Why is a direct plan usually cheaper than a regular plan?",
           "options": [
             "It pays no distributor commission",
-            "It holds different shares",
-            "It has no manager",
-            "It is not regulated"
+            "It includes fewer total stocks",
+            "It applies higher tax rates",
+            "It requires a larger deposit"
           ],
           "correctIndex": 0,
           "explanation": "Direct plans skip the distributor commission."
@@ -611,10 +611,10 @@
         {
           "question": "Which are two common rebalancing methods?",
           "options": [
-            "Guessing and hoping",
+            "Performance-based and index-tracking",
             "Calendar-based and threshold-based",
-            "Only daily selling",
-            "Random picking"
+            "Market-timing and value-hunting",
+            "Volatility-driven and momentum-led"
           ],
           "correctIndex": 1,
           "explanation": "You can rebalance on a schedule or when weights drift past a limit."
@@ -642,9 +642,9 @@
           "question": "What does CAGR show?",
           "options": [
             "The steady yearly growth rate that gives the same result",
-            "The highest daily price",
-            "The company profit",
-            "The tax paid"
+            "The absolute peak value reached by shares",
+            "The total dividend paid out to investors",
+            "The annual inflation adjusted earnings"
           ],
           "correctIndex": 0,
           "explanation": "CAGR smooths growth into a single yearly rate."
@@ -726,10 +726,10 @@
         {
           "question": "Why write your plan down in advance?",
           "options": [
-            "To impress friends",
+            "To satisfy legal requirements set by brokers",
             "To decide calmly now, not in a panic later",
-            "To guarantee profit",
-            "To avoid costs"
+            "To lock in a fixed interest rate permanently",
+            "To bypass mandatory transaction fees entirely"
           ],
           "correctIndex": 1,
           "explanation": "A written plan guides you when emotions run high."
@@ -737,9 +737,9 @@
         {
           "question": "Which belongs in a portfolio plan?",
           "options": [
-            "A guaranteed return",
-            "A prediction of tomorrow's price",
-            "A rumour list",
+            "A forecast of upcoming market trends",
+            "An official registration certificate",
+            "A list of recommended stock picks",
             "Goal, horizon, allocation, limits and review dates"
           ],
           "correctIndex": 3,

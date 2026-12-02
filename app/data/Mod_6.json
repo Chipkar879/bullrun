@@ -34,7 +34,7 @@
         },
         {
           "question": "Why should you read all three statements together?",
-          "options": ["One statement is enough", "Each shows a different side, and profit is not the same as cash", "They always show identical numbers", "It is a legal rule for investors"],
+          "options": ["One document covers everything since all metrics are identical", "Each shows a different side, and profit is not the same as cash", "They must be combined legally before filing any tax returns", "Single reports lack credibility without matching all three views"],
           "correctIndex": 1,
           "explanation": "Each statement answers a different question, so together they give a fuller picture."
         }
@@ -48,13 +48,13 @@
       "quiz": [
         {
           "question": "Which section gives management's view of the industry, risks and outlook?",
-          "options": ["Auditor's report", "Management Discussion and Analysis", "Share certificate", "Balance sheet"],
+          "options": ["Corporate governance summary", "Management Discussion and Analysis", "Operating expense breakdown", "Independent valuation memo"],
           "correctIndex": 1,
           "explanation": "The MD&A is where management discusses the business environment and outlook."
         },
         {
           "question": "Who writes the auditor's report?",
-          "options": ["The company's marketing team", "The company's promoters", "A friend of the CEO", "An independent professional auditor"],
+          "options": ["The primary shareholders committee", "A government regulatory officer", "The chief financial controller", "An independent professional auditor"],
           "correctIndex": 3,
           "explanation": "An independent auditor gives an opinion on whether the accounts present a fair picture."
         },
@@ -66,13 +66,13 @@
         },
         {
           "question": "What does a qualified opinion in an auditor's report suggest?",
-          "options": ["Everything is perfect", "The auditor found something worth reading carefully", "The company will always rise", "The report is not needed"],
+          "options": ["The financial statements are completely accurate", "The auditor found something worth reading carefully", "The company will experience rapid growth phases", "The regulatory filing should be ignored entirely"],
           "correctIndex": 1,
           "explanation": "A qualified opinion flags an issue and is a prompt to investigate, not a verdict by itself."
         },
         {
           "question": "Where can you usually find a listed company's annual report for free?",
-          "options": ["Only in a bank vault", "Only from a broker for a fee", "On the company website and exchange websites", "It is never public"],
+          "options": ["Through paid subscription databases only", "Inside restricted government archives", "On the company website and exchange websites", "Available via physical mail request only"],
           "correctIndex": 2,
           "explanation": "Listed companies publish annual reports publicly, including on NSE and BSE."
         }
@@ -86,7 +86,7 @@
       "quiz": [
         {
           "question": "Why do analysts use ratios instead of raw numbers?",
-          "options": ["Ratios guarantee profits", "Ratios allow fair comparison between firms of different sizes", "Raw numbers are illegal", "Ratios are only for banks"],
+          "options": ["Ratios eliminate all potential market risk", "Ratios allow fair comparison between firms of different sizes", "Absolute financial metrics are banned by law", "Ratios apply exclusively to lending banks"],
           "correctIndex": 1,
           "explanation": "Dividing one number by another makes companies of different sizes comparable."
         },
@@ -104,13 +104,13 @@
         },
         {
           "question": "What is a sensible way to judge a ratio?",
-          "options": ["Compare firms from any industry", "Look at one ratio only", "Compare with past years and with similar firms", "Ignore the trend"],
+          "options": ["Evaluate unrelated businesses across sectors", "Focus on single metrics without context", "Compare with past years and with similar firms", "Disregard historical performance shifts"],
           "correctIndex": 2,
           "explanation": "Trends and peer comparisons give a ratio meaning."
         },
         {
           "question": "Why avoid comparing firms from very different industries?",
-          "options": ["It is a crime", "Normal ratio levels differ across industries", "Ratios do not exist for them", "Only one industry has ratios"],
+          "options": ["Cross-sector comparisons violate trading laws", "Normal ratio levels differ across industries", "Financial metrics do not exist across sectors", "Only manufacturing businesses track ratios"],
           "correctIndex": 1,
           "explanation": "A normal margin or debt level in one industry may look odd in another."
         }
@@ -124,7 +124,7 @@
       "quiz": [
         {
           "question": "What does net profit margin measure?",
-          "options": ["Net profit as a share of revenue", "The share price", "The number of employees", "Total debt"],
+          "options": ["Net profit as a share of revenue", "Total revenue divided by total employees", "Operating costs as a share of capital", "Dividends paid out as a share of cash"],
           "correctIndex": 0,
           "explanation": "Net margin = net profit \u00f7 revenue x 100."
         },
@@ -142,13 +142,13 @@
         },
         {
           "question": "What does ROCE look at?",
-          "options": ["Only the share price", "Only the owners' money", "Only sales growth", "Profit earned on all capital used, including debt"],
+          "options": ["Dividends paid to shareholders each year", "Cash generated from daily operations only", "Total market value of all company shares", "Profit earned on all capital used, including debt"],
           "correctIndex": 3,
           "explanation": "ROCE compares operating profit with the total capital employed in the business."
         },
         {
           "question": "Why be careful with a very high ROE?",
-          "options": ["It can be built on heavy debt, which adds risk", "It always means a bargain", "It means no tax is paid", "It never changes"],
+          "options": ["It can be built on heavy debt, which adds risk", "It guarantees above average market returns", "It shows that the business has no liabilities", "It means sales are growing faster than costs"],
           "correctIndex": 0,
           "explanation": "Debt can inflate ROE, so check the leverage behind it."
         }
@@ -180,7 +180,7 @@
         },
         {
           "question": "What does a low P/E always mean?",
-          "options": ["The share will certainly rise", "The company has no debt", "The share is always a bargain", "Nothing certain; it may reflect expected weak profits"],
+          "options": ["The company is guaranteed to double in value", "Management has decided to eliminate all debt", "Future earnings are projected to rise steadily", "Nothing certain; it may reflect expected weak profits"],
           "correctIndex": 3,
           "explanation": "A low P/E can be a bargain or a warning, so it needs investigation."
         },
@@ -224,7 +224,7 @@
         },
         {
           "question": "What does very low interest coverage suggest?",
-          "options": ["A small fall in profit could make interest hard to pay", "The company has no debt", "The company is certain to grow", "Interest is free"],
+          "options": ["A small fall in profit could make interest hard to pay", "The business has paid off all its borrowings", "Operating profits are rising faster than sales", "Borrowing costs are fixed for the long term"],
           "correctIndex": 0,
           "explanation": "Low coverage means little cushion between profit and the interest bill."
         }
@@ -238,7 +238,7 @@
       "quiz": [
         {
           "question": "What does asset turnover measure?",
-          "options": ["Sales created per rupee of assets", "The share price", "Total debt", "Dividend paid"],
+          "options": ["Sales created per rupee of assets", "Profit generated per rupee of borrowings", "Dividends paid per rupee of investment", "Operating costs per rupee of revenue"],
           "correctIndex": 0,
           "explanation": "Asset turnover = revenue \u00f7 total assets."
         },
@@ -250,7 +250,7 @@
         },
         {
           "question": "What do receivable days show?",
-          "options": ["How long stock sits unsold", "How many shares exist", "How long customers take to pay", "How long a loan lasts"],
+          "options": ["How long goods wait in storage", "How many days dividends wait", "How long customers take to pay", "How fast suppliers get paid"],
           "correctIndex": 2,
           "explanation": "Receivable days measure the average time to collect money from customers."
         },
@@ -262,7 +262,7 @@
         },
         {
           "question": "What can rising inventory days suggest?",
-          "options": ["Slow sales or too much stock", "Guaranteed higher profit", "Customers pay faster", "No competition"],
+          "options": ["Slow sales or too much stock", "Higher taxes and extra fees", "Lower revenue and bad debt", "Faster debts and quick cash"],
           "correctIndex": 0,
           "explanation": "Stock staying longer before sale can mean weak demand or over-stocking."
         }
@@ -276,31 +276,31 @@
       "quiz": [
         {
           "question": "What is an economic moat?",
-          "options": ["A lasting advantage that protects a business from rivals", "A type of loan", "A government tax", "A stock exchange rule"],
+          "options": ["A lasting advantage that protects a business from rivals", "A heavy penalty imposed by market regulators for poor earnings", "A legal barrier preventing smaller firms from issuing new debt", "A formal contract ensuring stable profits during a market slump"],
           "correctIndex": 0,
           "explanation": "A moat is a durable competitive advantage."
         },
         {
           "question": "Who are promoters?",
-          "options": ["Advertising agents", "The founders or controlling owners of a company", "Stock exchange staff", "Government auditors"],
+          "options": ["The primary executives hired to manage daily operations", "The founders or controlling owners of a company", "The external accountants responsible for financial audits", "The institutional investors holding major debt securities"],
           "correctIndex": 1,
           "explanation": "Promoters are the people or groups who founded or control the company."
         },
         {
           "question": "Which of these could be a source of a moat?",
-          "options": ["A bright office", "A long list of awards only", "A trusted brand customers reuse", "A famous address"],
+          "options": ["A very high daily production rate", "A costly headquarters renovation", "A trusted brand customers reuse", "A massive workforce of managers"],
           "correctIndex": 2,
           "explanation": "A trusted brand that drives repeat buying is a common moat."
         },
         {
           "question": "Is a moat permanent?",
-          "options": ["Yes, always", "Yes, if the company is old", "Yes, if the P/E is low", "No, new technology or rules can weaken it"],
+          "options": ["No, market trends have no effect", "Yes, once a brand is well known", "Yes, if annual sales keep rising", "No, new technology or rules can weaken it"],
           "correctIndex": 3,
           "explanation": "Advantages can erode over time, so they need to be rechecked."
         },
         {
           "question": "Why are qualitative judgments risky to rely on alone?",
-          "options": ["They are opinions and can be wrong", "They are always exact", "They replace all numbers", "They are banned by SEBI"],
+          "options": ["They are opinions and can be wrong", "They are completely free from bias", "They rely entirely on math formulas", "They are required by the exchange"],
           "correctIndex": 0,
           "explanation": "They involve judgment, so they work best alongside numbers and evidence."
         }
@@ -326,7 +326,7 @@
         },
         {
           "question": "What are pledged shares?",
-          "options": ["Shares given away free", "Shares removed from the exchange", "Shares offered to a lender as security for a loan", "Shares owned by the government"],
+          "options": ["Shares reserved for future employee bonuses", "Shares sold directly to international buyers", "Shares offered to a lender as security for a loan", "Shares locked during a public stock offering"],
           "correctIndex": 2,
           "explanation": "Pledging means using shares as security to borrow money."
         },
@@ -338,7 +338,7 @@
         },
         {
           "question": "Why can a high pledged share be a risk?",
-          "options": ["The lender may sell shares if the price falls a lot, adding pressure", "It guarantees a price rise", "It removes all debt", "It means the company is government-owned"],
+          "options": ["The lender may sell shares if the price falls a lot, adding pressure", "The total debt is erased automatically by the broker", "The management team receives a mandatory bonus payment", "The business becomes entirely immune to market drops"],
           "correctIndex": 0,
           "explanation": "Forced selling by lenders can push the price down further."
         }
@@ -352,31 +352,31 @@
       "quiz": [
         {
           "question": "What is a red flag in company analysis?",
-          "options": ["A guaranteed fraud", "A warning sign that deserves a closer look", "A government order", "A type of share"],
+          "options": ["A legal order forcing the firm to shut down", "A warning sign that deserves a closer look", "A special dividend paid out to major holders", "A financial indicator showing rapid expansion"],
           "correctIndex": 1,
           "explanation": "A red flag is a prompt to investigate, not proof of wrongdoing."
         },
         {
           "question": "Which combination is a stronger warning sign?",
-          "options": ["Profit and cash flow both rising", "Debt falling and margins steady", "A new product launch", "Profit rising for years while operating cash flow keeps falling"],
+          "options": ["Revenue staying flat while production costs increase", "Assets expanding quickly while total liabilities drop", "Dividends growing steadily alongside steady sales", "Profit rising for years while operating cash flow keeps falling"],
           "correctIndex": 3,
           "explanation": "A growing gap between profit and cash is worth investigating."
         },
         {
           "question": "Why can frequent auditor changes be a concern?",
-          "options": ["They always mean fraud", "They can signal disagreements or problems worth checking", "They raise the share price", "They are required every month"],
+          "options": ["They are legally mandated during a market downturn", "They can signal disagreements or problems worth checking", "They usually indicate massive quarterly tax rebates", "They automatically improve the overall credit score"],
           "correctIndex": 1,
           "explanation": "Repeated changes can hint at issues, so they deserve a closer look."
         },
         {
           "question": "What are related-party transactions?",
-          "options": ["Sales to the public", "Payments to the tax office", "Deals between the company and firms linked to its promoters or directors", "Trades on the exchange"],
+          "options": ["Routine purchases made by everyday retail consumers", "Standard dividend payments distributed to shareholders", "Deals between the company and firms linked to its promoters or directors", "Open market trades executed by independent buyers"],
           "correctIndex": 2,
           "explanation": "They are dealings with linked parties, which need fair terms and clear disclosure."
         },
         {
           "question": "What is a sensible response to a red flag?",
-          "options": ["Ignore it", "Check the explanation, see if it repeats and compare with peers", "Panic and decide instantly", "Assume the company is guilty"],
+          "options": ["Sell all holdings immediately to avoid potential losses", "Check the explanation, see if it repeats and compare with peers", "Report the firm directly to the market regulators", "Increase your investment stake to capture low prices"],
           "correctIndex": 1,
           "explanation": "Treat a flag as a question to research before reaching any conclusion."
         }
@@ -390,13 +390,13 @@
       "quiz": [
         {
           "question": "What does operating cash flow show?",
-          "options": ["Cash from the company's core business", "The share price", "Only loans taken", "The total number of shareholders"],
+          "options": ["Cash from the company's core business", "The net profit earned after paying all taxes", "Total funds raised through issuing new shares", "The amount of capital held in reserve funds"],
           "correctIndex": 0,
           "explanation": "Operating cash flow shows cash generated by the main business activities."
         },
         {
           "question": "How is free cash flow calculated?",
-          "options": ["Profit + tax", "Operating cash flow - capital expenditure", "Sales - profit", "Debt + equity"],
+          "options": ["Total revenue minus operating expenses", "Operating cash flow - capital expenditure", "Net income plus total shareholder equity", "Current assets divided by current debt"],
           "correctIndex": 1,
           "explanation": "FCF is the cash left after spending on assets needed to run and grow the business."
         },
@@ -408,13 +408,13 @@
         },
         {
           "question": "Profit keeps rising but operating cash flow keeps falling. What should you do?",
-          "options": ["Ignore it", "Assume everything is perfect", "Buy immediately", "Investigate why the two differ"],
+          "options": ["Calculate the tax rebate due", "Increase the dividend payout", "Transfer funds to reserves", "Investigate why the two differ"],
           "correctIndex": 3,
           "explanation": "A growing gap may come from unpaid customer bills or piling stock, so it is worth checking."
         },
         {
           "question": "Why look at several years of cash flow instead of one?",
-          "options": ["One year can be unusual and prove little", "Cash flow never changes", "Only the first year counts", "Regulators require it"],
+          "options": ["One year can be unusual and prove little", "Data from past years is deleted", "Companies only report once ever", "Historical values hold no value"],
           "correctIndex": 0,
           "explanation": "A single year can be distorted by one-off events, so a longer view is more reliable."
         }
@@ -428,31 +428,31 @@
       "quiz": [
         {
           "question": "What is the main goal of the company checklist?",
-          "options": ["To predict exact share prices", "To ask better questions about a company", "To guarantee profits", "To avoid all risk"],
+          "options": ["To finalize the annual budget", "To ask better questions about a company", "To automate stock transactions", "To calculate employee bonuses"],
           "correctIndex": 1,
           "explanation": "The checklist builds a fuller picture and highlights open questions."
         },
         {
           "question": "Which item belongs on the checklist?",
-          "options": ["A rumour from a stranger", "The colour of the logo", "Whether profit is backed by operating cash flow", "A friend's mood"],
+          "options": ["Whether senior managers own shares", "Whether customer service is rated", "Whether profit is backed by operating cash flow", "Whether offices use renewable power"],
           "correctIndex": 2,
           "explanation": "Checking that profit is backed by cash is a core part of company analysis."
         },
         {
           "question": "Which is a common trap?",
-          "options": ["Using many clues", "Writing down open questions", "Reading the annual report", "Judging a company by one ratio alone"],
+          "options": ["Trusting the balance sheet alone", "Reviewing too many data points", "Following management guidance", "Judging a company by one ratio alone"],
           "correctIndex": 3,
           "explanation": "One ratio rarely tells the full story."
         },
         {
           "question": "Why is comparing firms from very different industries risky?",
-          "options": ["Their ratios often mean different things", "It is illegal", "All firms are identical", "Ratios do not exist"],
+          "options": ["Their ratios often mean different things", "Their revenue sources overlap", "Their customer bases are equal", "Their management styles clash"],
           "correctIndex": 0,
           "explanation": "Normal margins and debt levels differ a lot between industries."
         },
         {
           "question": "Does any checklist guarantee returns?",
-          "options": ["Yes, if completed perfectly", "No, investing always carries risk", "Yes, for large companies", "Yes, if used daily"],
+          "options": ["No, past performance matters", "No, investing always carries risk", "No, markets are unpredictable", "No, company size blocks losses"],
           "correctIndex": 1,
           "explanation": "No method guarantees returns, so involve a parent or guardian in real money decisions."
         }

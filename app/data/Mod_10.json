@@ -11,10 +11,10 @@
         {
           "question": "What is a derivative?",
           "options": [
-            "A bank account",
+            "A fund whose income is paid by the government",
             "A contract whose value comes from an underlying",
-            "A type of tax",
-            "A company's profit"
+            "A bond that matures after a fixed duration",
+            "A share representing ownership in a business"
           ],
           "correctIndex": 1,
           "explanation": "A derivative's value is derived from something else, the underlying."
@@ -23,9 +23,9 @@
           "question": "Which of these can be an underlying?",
           "options": [
             "A share, an index, a currency or a commodity",
-            "Only a share",
-            "Only gold",
-            "Only a bond"
+            "A physical asset or a government security",
+            "A fixed deposit or a mutual fund holding",
+            "A corporate bond or a treasury bill only"
           ],
           "correctIndex": 0,
           "explanation": "Underlyings include shares, indices, currencies and commodities."
@@ -44,10 +44,10 @@
         {
           "question": "What is hedging?",
           "options": [
-            "Betting on a price move",
+            "Borrowing money from a bank for a purchase",
             "Using a derivative to reduce an existing risk",
-            "Selling everything",
-            "Avoiding all contracts"
+            "Investing funds into a diversified basket",
+            "Purchasing property to generate income"
           ],
           "correctIndex": 1,
           "explanation": "Hedging aims to lower a risk you already have."
@@ -55,10 +55,10 @@
         {
           "question": "How is a futures contract different from a forward?",
           "options": [
-            "It has no price",
-            "It is always free",
+            "It is settled instantly on a private market",
+            "It is legally bound by government decree",
             "It is standardised and traded on an exchange",
-            "It is only for gold"
+            "It is tailored completely to two parties"
           ],
           "correctIndex": 2,
           "explanation": "Futures are standardised exchange contracts, while forwards are private deals."
@@ -97,9 +97,9 @@
           "question": "What is a lot size?",
           "options": [
             "The fixed bundle in which a contract trades",
-            "A type of tax",
-            "The price of a share",
-            "The exchange's name"
+            "The total value of a company on exchange",
+            "The minimum brokerage fee for a trade",
+            "The highest price recorded in a session"
           ],
           "correctIndex": 0,
           "explanation": "Futures trade in fixed lots, such as 100 shares."
@@ -107,10 +107,10 @@
         {
           "question": "What does mark-to-market mean?",
           "options": [
-            "Choosing a market",
+            "Selling shares at the highest daily peak",
             "Profit and loss are settled every day",
-            "Buying at the open",
-            "A discount for new traders"
+            "Calculating total portfolio value yearly",
+            "Adjusting asset prices to global rates"
           ],
           "correctIndex": 1,
           "explanation": "Gains and losses are added or deducted daily."
@@ -138,9 +138,9 @@
           "question": "What is margin?",
           "options": [
             "A deposit that is a part of the contract value",
-            "The full price of the contract",
-            "A tax refund",
-            "A broker's bonus"
+            "A penalty fee charged for late payments",
+            "An insurance policy against bankruptcy",
+            "A guarantee fund managed by brokers"
           ],
           "correctIndex": 0,
           "explanation": "Margin is a smaller deposit, not the full value."
@@ -170,9 +170,9 @@
         {
           "question": "What is a margin call?",
           "options": [
-            "A free bonus",
-            "A phone survey",
-            "A tax notice",
+            "A penalty fee for closing your account too early",
+            "A mandatory alert when your stock gains value",
+            "A formal warning issued by the stock exchange",
             "A demand to add money when losses reduce your margin"
           ],
           "correctIndex": 3,
@@ -201,9 +201,9 @@
           "question": "What is the basis?",
           "options": [
             "Futures price minus spot price",
-            "The lot size",
-            "The tax paid",
-            "Volume times price"
+            "Spot price minus futures price",
+            "Total volume multiplied by cost",
+            "Average price across all sessions"
           ],
           "correctIndex": 0,
           "explanation": "Basis = futures price - spot price."
@@ -222,10 +222,10 @@
         {
           "question": "What happens to the basis as expiry gets close?",
           "options": [
-            "It doubles",
-            "It becomes negative always",
+            "It expands toward infinity",
+            "It fluctuates wildly daily",
             "It shrinks toward zero",
-            "It stays fixed"
+            "It locks at a fixed rate"
           ],
           "correctIndex": 2,
           "explanation": "Futures and spot converge at expiry."
@@ -233,9 +233,9 @@
         {
           "question": "Does a futures price above spot mean the market expects a rise?",
           "options": [
-            "Yes, always",
-            "Yes, by law",
-            "Only on Mondays",
+            "Yes, it measures future demand",
+            "Yes, it proves strong growth",
+            "Yes, it guarantees high returns",
             "No, it mostly reflects the cost of carry"
           ],
           "correctIndex": 3,
@@ -263,10 +263,10 @@
         {
           "question": "What does a call option give the buyer?",
           "options": [
-            "The duty to sell",
-            "A dividend",
+            "The duty to buy at market rate",
+            "The right to sell your shares",
             "The right to buy at the strike price",
-            "A guaranteed profit"
+            "The option to claim a bonus"
           ],
           "correctIndex": 2,
           "explanation": "A call gives the right, not the duty, to buy."
@@ -275,9 +275,9 @@
           "question": "What does a put option give the buyer?",
           "options": [
             "The right to sell at the strike price",
-            "The right to buy for free",
-            "A loan",
-            "A discount"
+            "The duty to buy at the strike",
+            "The right to hold for free",
+            "The option to claim a refund"
           ],
           "correctIndex": 0,
           "explanation": "A put gives the right to sell at the strike."
@@ -296,10 +296,10 @@
         {
           "question": "What is the most an option buyer can lose?",
           "options": [
-            "Unlimited",
+            "The strike price",
             "The premium paid",
-            "Ten times the premium",
-            "Nothing"
+            "Double the premium",
+            "The market value"
           ],
           "correctIndex": 1,
           "explanation": "The buyer's loss is capped at the premium."
@@ -526,10 +526,10 @@
         {
           "question": "An at-the-money option usually has a delta of about...",
           "options": [
-            "0",
+            "1.0",
             "0.5",
-            "5",
-            "100"
+            "0.1",
+            "2.0"
           ],
           "correctIndex": 1,
           "explanation": "ATM options have a delta near 0.5."
@@ -549,9 +549,9 @@
           "question": "What does theta measure?",
           "options": [
             "The value lost per day as time passes",
-            "The strike price",
-            "The share's dividend",
-            "The market's size"
+            "The profit gained per day as price rises",
+            "The interest paid per day on borrowed cash",
+            "The volume lost per day in quiet markets"
           ],
           "correctIndex": 0,
           "explanation": "Theta is the daily time decay."
@@ -578,10 +578,10 @@
         {
           "question": "What is a protective put?",
           "options": [
-            "Selling a share",
+            "Selling a call on a share you short",
             "Buying a put on a share you own",
-            "A loan from a broker",
-            "Buying two futures"
+            "Buying a bond for a fund you manage",
+            "Lending a share to a firm you trust"
           ],
           "correctIndex": 1,
           "explanation": "It is insurance for a share you hold."
@@ -622,10 +622,10 @@
         {
           "question": "Does hedging remove all risk?",
           "options": [
-            "Yes, completely",
-            "Yes, with puts only",
+            "No, it removes risk without a cost",
+            "No, it shifts risk to another asset",
             "No, it reduces risk at a cost",
-            "Yes, if done daily"
+            "No, it adds risk for higher gains"
           ],
           "correctIndex": 2,
           "explanation": "A hedge costs money and still leaves some risk."
@@ -641,10 +641,10 @@
         {
           "question": "What have SEBI studies found about individual futures and options traders?",
           "options": [
-            "Most make steady profits",
-            "Everyone profits",
+            "Roughly seven in ten earn income",
+            "Nearly eight in ten build wealth",
             "Around nine in ten lose money",
-            "Nobody trades"
+            "Almost five in ten beat funds"
           ],
           "correctIndex": 2,
           "explanation": "The SEBI studies found that a large majority lose money."
@@ -652,10 +652,10 @@
         {
           "question": "Which of these is a common reason beginners lose?",
           "options": [
-            "Too little leverage",
+            "Fees and slow trading",
             "Costs and overtrading",
-            "Too much patience",
-            "Reading too much"
+            "Taxes and slow markets",
+            "Spreads and deep holding"
           ],
           "correctIndex": 1,
           "explanation": "Costs, leverage and overtrading hurt most beginners."
@@ -685,10 +685,10 @@
         {
           "question": "Who may trade derivatives, and where should kids practise?",
           "options": [
-            "Anyone, on real money",
+            "Brokers only, and kids should practise with real cash",
             "Adults only, and kids should practise on a simulator",
-            "Only children",
-            "Nobody can practise"
+            "Traders only, and kids should practise through live accounts",
+            "Sellers only, and kids should practise using margin brokers"
           ],
           "correctIndex": 1,
           "explanation": "Derivatives are for adults, and a simulator is the safe way to learn."
@@ -704,10 +704,10 @@
         {
           "question": "What is the purpose of the derivatives checklist?",
           "options": [
-            "To guarantee profit",
+            "To force the core trades and a gain target into one system",
             "To bring the main checks and a risk limit into one routine",
-            "To replace a stop-loss",
-            "To predict prices"
+            "To merge the safe plans and a cash bound into one formula",
+            "To track the base rules and a loss buffer into one method"
           ],
           "correctIndex": 1,
           "explanation": "The checklist keeps your analysis and risk consistent."
@@ -726,9 +726,9 @@
         {
           "question": "Out of 15 trades, 6 are wins. What is the win rate?",
           "options": [
-            "6%",
-            "60%",
-            "9%",
+            "25%",
+            "50%",
+            "75%",
             "40%"
           ],
           "correctIndex": 3,
@@ -738,9 +738,9 @@
           "question": "Why keep a trading journal?",
           "options": [
             "It shows your repeated habits and helps fix mistakes",
-            "It replaces risk limits",
-            "It guarantees wins",
-            "It is required by law"
+            "It automatically prevents financial loss every single trading day",
+            "It removes the need to understand market trends and stock charts",
+            "It generates daily tax reports for your personal brokerage account"
           ],
           "correctIndex": 0,
           "explanation": "A journal turns vague regret into specific fixes."
@@ -748,10 +748,10 @@
         {
           "question": "Does any checklist guarantee profit in derivatives?",
           "options": [
-            "Yes, if used daily",
-            "Yes, for futures",
+            "Yes, provided you execute every single trade during morning market hours",
+            "Yes, as long as you follow the golden rules outlined by online experts",
             "No, risk always remains, so practise on a simulator and involve a parent or guardian",
-            "Yes, for hedged trades"
+            "Yes, because mathematical formulas completely eliminate any market uncertainty"
           ],
           "correctIndex": 2,
           "explanation": "No method removes risk."

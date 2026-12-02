@@ -12,9 +12,9 @@
           "question": "What is net return?",
           "options": [
             "Gross return minus costs and taxes",
-            "Gross return plus costs",
-            "The price of a share",
-            "The same as gross return"
+            "Gross return plus management fees",
+            "Total profit before any deduction",
+            "The overall growth without taxes"
           ],
           "correctIndex": 0,
           "explanation": "Net return is what is left after costs and taxes."
@@ -44,10 +44,10 @@
         {
           "question": "Why keep records of every trade?",
           "options": [
-            "For fun",
-            "Brokers delete them",
+            "To calculate your daily profit",
+            "You must submit them weekly",
             "You will need them at tax time",
-            "Prices change daily"
+            "To receive government grants"
           ],
           "correctIndex": 2,
           "explanation": "Records support tax calculations and filing."
@@ -55,9 +55,9 @@
         {
           "question": "Are tax rules fixed forever?",
           "options": [
-            "Yes, always",
-            "Only in March",
-            "Only for shares",
+            "Yes, they remain the same yearly",
+            "No, governments never alter laws",
+            "Yes, they are locked by the bank",
             "No, they change, so check the latest rules"
           ],
           "correctIndex": 3,
@@ -74,10 +74,10 @@
         {
           "question": "For listed shares, when is a gain long-term?",
           "options": [
-            "After 1 month",
+            "After 24 months",
             "After 12 months",
-            "After 1 week",
-            "Never"
+            "After 6 months",
+            "After 36 months"
           ],
           "correctIndex": 1,
           "explanation": "Held for more than 12 months counts as long-term."
@@ -137,10 +137,10 @@
         {
           "question": "How are dividends and bank interest generally taxed?",
           "options": [
-            "Not taxed",
+            "At a flat rate",
             "At your slab rate",
-            "At exactly 5%",
-            "Only at expiry"
+            "At zero percent",
+            "At the peak rate"
           ],
           "correctIndex": 1,
           "explanation": "They are added to your income and taxed at your slab rate."
@@ -181,10 +181,10 @@
         {
           "question": "Why compare returns after tax?",
           "options": [
-            "Taxes are optional",
-            "Taxes do not change results",
+            "Government policies affect every asset class identically throughout the year",
+            "Every single financial product applies the exact same statutory tax rate",
             "Different investments are taxed differently, which changes what you keep",
-            "Banks demand it"
+            "Standard deductions remove any variation in your final take-home yield"
           ],
           "correctIndex": 2,
           "explanation": "Tax treatment changes the amount you actually keep."
@@ -200,10 +200,10 @@
         {
           "question": "A short-term capital loss can be set off against...",
           "options": [
-            "Only short-term gains",
+            "Only against long-term gains",
             "Both short-term and long-term gains",
-            "Only salary",
-            "Nothing"
+            "Only against your business income",
+            "Only against dividend payouts"
           ],
           "correctIndex": 1,
           "explanation": "Short-term losses can reduce either kind of gain."
@@ -211,10 +211,10 @@
         {
           "question": "A long-term capital loss can be set off against...",
           "options": [
-            "Short-term gains",
-            "Salary",
+            "Only short-term gains",
+            "Only business income",
             "Only long-term gains",
-            "Dividends"
+            "Only rental revenue"
           ],
           "correctIndex": 2,
           "explanation": "Long-term losses can only reduce long-term gains."
@@ -233,10 +233,10 @@
         {
           "question": "What must you do to be able to carry a loss forward?",
           "options": [
-            "Nothing",
+            "Wait for three years",
             "File the return on time",
-            "Sell more shares",
-            "Open a new account"
+            "Notify the exchange",
+            "Sign the audit form"
           ],
           "correctIndex": 1,
           "explanation": "A timely return is required to carry losses forward."
@@ -244,9 +244,9 @@
         {
           "question": "Why should you not sell a good investment only to book a loss?",
           "options": [
-            "Selling is banned",
-            "Losses are taxed double",
-            "Brokers refuse",
+            "The tax authorities reverse your capital gains automatically",
+            "Capital gains taxes double immediately after a sale",
+            "Brokers penalize your account for early withdrawals",
             "A small tax saving can cost you a bigger lost opportunity"
           ],
           "correctIndex": 3,
@@ -263,10 +263,10 @@
         {
           "question": "What is STT?",
           "options": [
-            "A broker's bonus",
+            "A fee for saving statements",
             "A tax on securities transactions",
-            "A type of share",
-            "A bank loan"
+            "A charge on mutual funds",
+            "A penalty for cash trades"
           ],
           "correctIndex": 1,
           "explanation": "Securities Transaction Tax is charged on many trades."
@@ -326,10 +326,10 @@
         {
           "question": "How is futures and options income generally treated for tax?",
           "options": [
-            "As a gift",
+            "As dividend yield",
             "As business income",
-            "As tax-free income",
-            "As a loan"
+            "As hobby revenue",
+            "As bonus payout"
           ],
           "correctIndex": 1,
           "explanation": "F&O income is generally treated as business income."
@@ -338,9 +338,9 @@
           "question": "How are delivery-based share investments usually taxed?",
           "options": [
             "As capital gains",
-            "As salary",
-            "As rent",
-            "Not taxed"
+            "As commission",
+            "As dividends",
+            "As interest"
           ],
           "correctIndex": 0,
           "explanation": "Delivery investments produce capital gains."
@@ -348,10 +348,10 @@
         {
           "question": "What may let a trader reduce a future year's tax after a loss?",
           "options": [
-            "Nothing",
-            "Quitting the account",
+            "Closing the portfolio and switching brokers immediately",
+            "Reinvesting all dividends into government bonds",
             "Carrying the loss forward, if returns were filed on time",
-            "Selling shares"
+            "Transferring funds to an overseas bank account"
           ],
           "correctIndex": 2,
           "explanation": "Business losses may be carried forward under the rules."
@@ -371,9 +371,9 @@
           "question": "What is the best place for a learner to practise derivatives?",
           "options": [
             "A simulator, with a parent or guardian involved",
-            "A friend's account",
-            "A group chat",
-            "A borrowed account"
+            "An offshore broker offering high leverage options",
+            "A personal portfolio funded with student savings",
+            "An unregulated online trading room with mentors"
           ],
           "correctIndex": 0,
           "explanation": "Derivatives are for adults, and a simulator is the safe way to learn."
@@ -389,10 +389,10 @@
         {
           "question": "Who operates a minor's demat account?",
           "options": [
-            "The child alone",
-            "A friend",
+            "The child with broker approval",
+            "An adult family member named",
             "A parent or legal guardian",
-            "The exchange"
+            "The designated financial firm"
           ],
           "correctIndex": 2,
           "explanation": "A parent or guardian handles everything until the child turns 18."
@@ -401,9 +401,9 @@
           "question": "How is a minor's investment income generally taxed?",
           "options": [
             "It is added to the higher-earning parent's income",
-            "It is tax-free always",
-            "It is taxed at 100%",
-            "It is ignored"
+            "It is assessed under the child's own PAN",
+            "It is exempt from tax until adulthood",
+            "It is divided equally among relatives"
           ],
           "correctIndex": 0,
           "explanation": "This is the clubbing of income rule."
@@ -422,9 +422,9 @@
         {
           "question": "Which trading is generally not allowed in a minor's account?",
           "options": [
-            "Buying a share",
-            "Receiving a dividend",
-            "Holding a fund",
+            "Short-term equity swing trades",
+            "Leveraged derivative products",
+            "Marginal intraday operations",
             "Intraday trading and F&O"
           ],
           "correctIndex": 3,
@@ -433,10 +433,10 @@
         {
           "question": "What happens to the account at 18?",
           "options": [
-            "It is deleted",
+            "It requires a complete closure and new registration",
             "It becomes a normal account after the required formalities",
-            "It is frozen forever",
-            "It doubles in value"
+            "It converts automatically without any paper documents",
+            "It transfers ownership to the government authorities"
           ],
           "correctIndex": 1,
           "explanation": "The account is converted when the child becomes an adult."
@@ -474,10 +474,10 @@
         {
           "question": "What do NSDL and CDSL do?",
           "options": [
-            "Run the exchange",
-            "Regulate insurance",
+            "Process international currency transfers",
+            "Issue corporate dividends to investors",
             "Hold shares in electronic form",
-            "Set tax rates"
+            "Manage public stock market auctions"
           ],
           "correctIndex": 2,
           "explanation": "They are depositories."
@@ -496,10 +496,10 @@
         {
           "question": "What is a good first check for someone offering paid investment advice?",
           "options": [
-            "Their number of followers",
+            "Whether they are officially certified",
             "Whether they are SEBI-registered",
-            "Their profile picture",
-            "Their promised returns"
+            "Whether they hold a valid banking license",
+            "Whether they possess official clearance"
           ],
           "correctIndex": 1,
           "explanation": "Registered advisers appear on SEBI's list."
@@ -515,10 +515,10 @@
         {
           "question": "What is the first step when you have a problem with a broker?",
           "options": [
-            "Delete your records",
+            "File an immediate lawsuit in court",
             "Write to the broker and keep a copy",
-            "Post online",
-            "Pay extra"
+            "Contact the national stock exchange",
+            "Submit a dispute to the regulator"
           ],
           "correctIndex": 1,
           "explanation": "A written complaint creates a record."
@@ -526,10 +526,10 @@
         {
           "question": "What is SCORES?",
           "options": [
-            "A game",
-            "A type of share",
+            "SEBI's official tracking portal",
+            "SEBI's verified listing platform",
             "SEBI's online complaint system",
-            "A bank loan"
+            "SEBI's digital register utility"
           ],
           "correctIndex": 2,
           "explanation": "SCORES is SEBI's complaint platform."
@@ -548,9 +548,9 @@
         {
           "question": "A message asks for your OTP to 'unblock' your account. What should you do?",
           "options": [
-            "Send it quickly",
-            "Reply with your password",
-            "Forward it to friends",
+            "Verify the sender and reply with details",
+            "Enter it into the official portal app",
+            "Check your bank balance online first",
             "Never share it and tell a parent or guardian"
           ],
           "correctIndex": 3,
@@ -559,10 +559,10 @@
         {
           "question": "Why keep contract notes and statements?",
           "options": [
-            "They are decorations",
+            "They are required for annual tax filing",
             "They are evidence if there is a dispute",
-            "They cost money",
-            "They expire daily"
+            "They provide proof of company ownership",
+            "They track your broker account fees"
           ],
           "correctIndex": 1,
           "explanation": "Records support any complaint."
@@ -578,10 +578,10 @@
         {
           "question": "What is insider trading?",
           "options": [
-            "Trading in the evening",
+            "Trading stocks during after-hours sessions",
             "Trading on important non-public information",
-            "Trading in a group",
-            "A type of fund"
+            "Trading shares within your own portfolio",
+            "Trading assets using a company account"
           ],
           "correctIndex": 1,
           "explanation": "It uses secret information that can move a price."
@@ -590,9 +590,9 @@
           "question": "What does T+1 settlement mean?",
           "options": [
             "A trade settles one working day later",
-            "A trade settles in a year",
-            "A trade never settles",
-            "A trade costs 1 rupee"
+            "A trade settles at the end of every week",
+            "A trade settles within one trading hour",
+            "A trade settles on the market due date"
           ],
           "correctIndex": 0,
           "explanation": "Cash market trades usually settle on the next working day."
@@ -623,9 +623,9 @@
           "question": "What should you do if you receive secret information about a company?",
           "options": [
             "Do not trade on it or pass it on",
-            "Buy at once",
-            "Tell everyone",
-            "Borrow money to buy"
+            "Report it to your broker right away",
+            "Verify the source before investing",
+            "Use it only for long-term shares"
           ],
           "correctIndex": 0,
           "explanation": "Trading on secrets is illegal."
@@ -641,10 +641,10 @@
         {
           "question": "Where should money needed within 1 year usually be kept?",
           "options": [
-            "All in shares",
-            "In derivatives",
+            "In a high-growth mutual fund",
+            "In a diversified index fund",
             "In a safe, low-risk place",
-            "In a tip group"
+            "In a balanced equity portfolio"
           ],
           "correctIndex": 2,
           "explanation": "Short goals cannot wait out market falls."
@@ -685,10 +685,10 @@
         {
           "question": "What is true about inflation?",
           "options": [
-            "It lowers prices every year",
-            "It never matters",
+            "It decreases the purchasing power",
+            "It determines your investment gains",
             "It raises the cost of future goals",
-            "It only affects shares"
+            "It reflects overall market growth"
           ],
           "correctIndex": 2,
           "explanation": "Inflation makes future goals cost more."
@@ -704,10 +704,10 @@
         {
           "question": "What is the purpose of the one-page plan?",
           "options": [
-            "To guarantee profit",
+            "To establish a guaranteed rate of return for all your future investments",
             "To tie goals, risk, costs, tax and behaviour rules into one routine",
-            "To replace research",
-            "To predict prices"
+            "To eliminate the need for ongoing portfolio monitoring and adjustment",
+            "To accurately predict future market movements and asset price trends"
           ],
           "correctIndex": 1,
           "explanation": "A plan keeps your choices consistent."
@@ -726,10 +726,10 @@
         {
           "question": "Which style usually costs less in charges and tax?",
           "options": [
-            "Frequent short-term trading",
+            "Paying high fees to expert managers yearly",
             "Holding low-cost funds for the long term",
-            "Trading every day",
-            "Chasing tips"
+            "Switching sectors monthly for peak gains",
+            "Active daily portfolio rebalancing acts"
           ],
           "correctIndex": 1,
           "explanation": "Long holding and low costs keep more of your return."
@@ -748,9 +748,9 @@
         {
           "question": "Does any plan guarantee profit?",
           "options": [
-            "Yes, if followed daily",
-            "Yes, with index funds",
-            "Yes, if written down",
+            "Yes, guaranteed returns exist when trading blue-chip stocks",
+            "Yes, expert brokers ensure profit if you follow their tips",
+            "Yes, automated trading bots eliminate all market risk daily",
             "No, risk remains, so practise on a simulator and involve a parent or guardian"
           ],
           "correctIndex": 3,

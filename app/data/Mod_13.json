@@ -44,9 +44,9 @@
         {
           "question": "What can a simulator not fully teach?",
           "options": [
-            "How to read a price",
-            "How gains change net worth",
-            "How to write down a reason for a trade",
+            "The daily closing market times",
+            "The way quarterly reports look",
+            "The simple math of percentage gain",
             "The real stress of losing your own money"
           ],
           "correctIndex": 3,
@@ -55,10 +55,10 @@
         {
           "question": "How should you treat practice money?",
           "options": [
-            "As free money to gamble with",
-            "As something to ignore",
+            "As a way to test random picks out",
+            "As a score to beat your friends by",
             "As if it were real, to build good habits",
-            "As a prize to spend"
+            "As a game to unlock high bonuses"
           ],
           "correctIndex": 2,
           "explanation": "Habits form the same way whether the money is real or not."
@@ -170,10 +170,10 @@
         {
           "question": "How do you work out net worth?",
           "options": [
-            "Only your cash",
-            "Only your shares",
+            "Cash minus the value of all shares",
+            "Your weekly earnings divided by two",
             "Cash plus the value of all your shares",
-            "Your best trade"
+            "Total shares minus your initial loan"
           ],
           "correctIndex": 2,
           "explanation": "Net worth counts both cash and holdings."
@@ -181,10 +181,10 @@
         {
           "question": "A small chart looks dramatic. What should you check?",
           "options": [
-            "Nothing, trust the shape",
+            "The overall company employee count",
             "The actual price and percent change",
-            "The colour of the card",
-            "What the rivals are doing"
+            "The history of past weekly updates",
+            "The standard market closing hours"
           ],
           "correctIndex": 1,
           "explanation": "Small charts can exaggerate small moves, so check the numbers."
@@ -222,10 +222,10 @@
         {
           "question": "What does the MAX buy size do?",
           "options": [
-            "Buys one share",
-            "Sells everything",
+            "Spreads your cash across options",
+            "Sells off all your shares today",
             "Uses all your cash on that buy",
-            "Doubles your money"
+            "Saves half your cash for trades"
           ],
           "correctIndex": 2,
           "explanation": "MAX puts all available cash into one purchase."
@@ -275,9 +275,9 @@
           "question": "Does good news guarantee a price rise?",
           "options": [
             "No, the reaction can be smaller or even the opposite",
-            "Yes, always",
-            "Yes, but only on Mondays",
-            "Yes, for banks only"
+            "Yes, because public demand goes up",
+            "Yes, since markets always reward it",
+            "Yes, because company value doubles"
           ],
           "correctIndex": 0,
           "explanation": "Prices may already expect the news."
@@ -337,10 +337,10 @@
         {
           "question": "Whom does sector news mainly affect?",
           "options": [
-            "Only one company",
+            "The banks in that nation",
             "The companies in that sector",
-            "Every company equally",
-            "Nobody"
+            "The traders in that market",
+            "The leaders in that bureau"
           ],
           "correctIndex": 1,
           "explanation": "Sector news moves the companies in that sector together."
@@ -370,9 +370,9 @@
         {
           "question": "What does spreading across sectors do?",
           "options": [
-            "Removes all risk",
-            "Guarantees profit",
-            "Raises every price",
+            "Shields the portfolio from any losses",
+            "Minimizes the burden on a single firm",
+            "Balances the returns for every holder",
             "Reduces the damage from a single event"
           ],
           "correctIndex": 3,
@@ -433,10 +433,10 @@
         {
           "question": "Why can a many-trade strategy look better in a simulator than in real life?",
           "options": [
-            "Real prices are always lower",
+            "The platform ignores fees and taxes",
             "The simulator skips real charges and tax",
-            "Real markets are closed",
-            "Simulators are always right"
+            "The system drops fees and charges",
+            "The software hides costs and taxes"
           ],
           "correctIndex": 1,
           "explanation": "Real costs eat into frequent traders\u2019 results."
@@ -496,10 +496,10 @@
         {
           "question": "Why should you not break your risk rules for a mission?",
           "options": [
-            "Missions are not real",
+            "The focus is strong skill, not score",
             "The goal is better habits, not just points",
-            "Rules are for rivals only",
-            "Missions cost money"
+            "The target is solid habit, not rank",
+            "The prize is clean form, not points"
           ],
           "correctIndex": 1,
           "explanation": "A mission is practice, not a reason to take wild risks."
@@ -549,9 +549,9 @@
           "question": "Why be careful judging a strategy after one match?",
           "options": [
             "One match is a small sample",
-            "Rivals cheat",
-            "Matches are random each second",
-            "Scores are secret"
+            "One trial is a brief sample",
+            "One test is a minor sample",
+            "One game is a small sample"
           ],
           "correctIndex": 0,
           "explanation": "Luck matters a lot in a single match."
@@ -560,9 +560,9 @@
           "question": "What does Sector Sid do?",
           "options": [
             "Puts money into one sector",
-            "Buys every company",
-            "Never trades",
-            "Only sells"
+            "Keeps funds in one industry",
+            "Saves money for one sector",
+            "Places wealth in one market"
           ],
           "correctIndex": 0,
           "explanation": "Sector Sid concentrates on a single sector."
@@ -726,9 +726,9 @@
         {
           "question": "Which habit carries over from the simulator to real life?",
           "options": [
-            "Ignoring costs",
-            "Using MAX every time",
-            "Trading on tips",
+            "Checking portfolio values once",
+            "Chasing losses after trading",
+            "Memorizing stock symbols fast",
             "Keeping a journal and reviewing it"
           ],
           "correctIndex": 3,

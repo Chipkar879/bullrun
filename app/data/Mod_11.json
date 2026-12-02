@@ -12,9 +12,9 @@
           "question": "What does behavioural finance study?",
           "options": [
             "How feelings and mental shortcuts affect money choices",
-            "Only company accounts",
-            "Only tax rules",
-            "Only interest rates"
+            "How historical trends predict upcoming stock market crashes",
+            "How bank regulations govern everyday retail banking services",
+            "How corporate executives maximize quarterly business profits"
           ],
           "correctIndex": 0,
           "explanation": "It looks at the human side of money decisions."
@@ -34,9 +34,9 @@
           "question": "Which kind of thinking is best for big money decisions?",
           "options": [
             "Slow, careful thinking",
-            "Fast, automatic thinking",
-            "Copying others",
-            "Guessing"
+            "Quick, intuitive action",
+            "Bold, impulsive moves",
+            "Rapid, instinctive picks"
           ],
           "correctIndex": 0,
           "explanation": "Slow thinking checks facts and avoids snap reactions."
@@ -118,9 +118,9 @@
         {
           "question": "How does loss aversion often hurt investors?",
           "options": [
-            "They buy too little",
-            "They love paying fees",
-            "They check too rarely",
+            "They sell rising shares instantly to lock in very small profits",
+            "They buy volatile stocks without checking past performance first",
+            "They panic during minor market dips and sell their entire portfolio",
             "They hold losing shares too long to avoid making the loss real"
           ],
           "correctIndex": 3,
@@ -137,10 +137,10 @@
         {
           "question": "What is overconfidence?",
           "options": [
-            "Doubting every idea",
+            "Assuming your investment choices will always perform worse than average",
             "Believing you know more or can predict better than you really can",
-            "Avoiding all risk",
-            "Reading too much"
+            "Expecting every single stock you purchase to drop significantly in value",
+            "Believing you lack the basic skills required to analyze simple charts"
           ],
           "correctIndex": 1,
           "explanation": "It means overrating your own knowledge or skill."
@@ -181,10 +181,10 @@
         {
           "question": "What is a good habit after a win?",
           "options": [
-            "Double the next bet",
+            "Increase the stakes to maximize your recent momentum",
             "Note whether luck helped and record the reason",
-            "Quit your plan",
-            "Skip the journal"
+            "Liquidate your entire portfolio and secure profits",
+            "Disregard your strategy because confidence is high"
           ],
           "correctIndex": 1,
           "explanation": "Honest records separate skill from luck."
@@ -200,10 +200,10 @@
         {
           "question": "What is herd behaviour?",
           "options": [
-            "Buying only shares of farms",
+            "Purchasing agricultural commodities in bulk quantities",
             "Following the crowd without checking facts",
-            "Ignoring everyone",
-            "A trading licence"
+            "Operating completely independently of market trends",
+            "Registering for an official financial advisor license"
           ],
           "correctIndex": 1,
           "explanation": "It means copying others without your own analysis."
@@ -233,10 +233,10 @@
         {
           "question": "Which is a FOMO warning sign?",
           "options": [
-            "You studied the business",
-            "You waited a day",
+            "You completed thorough research on the underlying business",
+            "You exercised patience by waiting twenty four hours",
             "You want to buy mainly because the price is already up a lot",
-            "You wrote a plan"
+            "You established a clear written strategy beforehand"
           ],
           "correctIndex": 2,
           "explanation": "Chasing a price rise is a classic FOMO sign."
@@ -245,9 +245,9 @@
           "question": "What is a good response to a hot tip from a group chat?",
           "options": [
             "Pause and check the facts before acting",
-            "Buy at once",
-            "Borrow money",
-            "Tell everyone to buy"
+            "Commit capital immediately to secure the low entry",
+            "Secure a short term loan to maximize your profits",
+            "Broadcast the recommendation to all your contacts"
           ],
           "correctIndex": 0,
           "explanation": "A pause and fact check protects you from herd moves."
@@ -274,10 +274,10 @@
         {
           "question": "What is confirmation bias?",
           "options": [
-            "Checking facts twice",
-            "A broker's confirmation slip",
+            "Verifying every single piece of financial data twice",
+            "Reviewing the official broker transaction receipt",
             "Noticing facts that agree with you and ignoring the rest",
-            "Doubting everything"
+            "Questioning every piece of information you receive"
           ],
           "correctIndex": 2,
           "explanation": "It means favouring information that supports your view."
@@ -296,9 +296,9 @@
         {
           "question": "Which question helps break the anchoring trap?",
           "options": [
-            "What did I pay?",
-            "What did my friend pay?",
-            "What was the high last year?",
+            "How much money did I originally invest initially?",
+            "How much profit did my closest friends generate?",
+            "What was the highest valuation reached last year?",
             "Would I buy this today at today's price?"
           ],
           "correctIndex": 3,
@@ -307,10 +307,10 @@
         {
           "question": "What is a good response to confirmation bias?",
           "options": [
-            "Read only positive news",
+            "Subscribe exclusively to optimistic commentary feeds",
             "Seek the best arguments against your idea",
-            "Mute critics",
-            "Skip research"
+            "Block anyone who questions your investment thesis",
+            "Avoid conducting any fundamental analysis entirely"
           ],
           "correctIndex": 1,
           "explanation": "Strong ideas survive opposing arguments."
@@ -327,9 +327,9 @@
           "question": "What is the disposition effect?",
           "options": [
             "Selling winners early and holding losers too long",
-            "Buying only losers",
-            "Buying every dip",
-            "Holding cash only"
+            "Holding onto winners and selling losers early",
+            "Buying stocks only when prices drop heavily",
+            "Keeping all portfolio value entirely in cash"
           ],
           "correctIndex": 0,
           "explanation": "It is the pattern of locking in gains and avoiding losses."
@@ -337,10 +337,10 @@
         {
           "question": "What is a sunk cost?",
           "options": [
-            "A cost you can still avoid",
-            "A bank charge",
+            "An expense that you can still easily avoid",
+            "A hidden fee charged by your local bank",
             "Money already spent that cannot be recovered",
-            "A tax refund"
+            "A government tax refund paid once a year"
           ],
           "correctIndex": 2,
           "explanation": "A sunk cost is gone and should not drive future choices."
@@ -359,10 +359,10 @@
         {
           "question": "Which question helps beat the sunk cost trap?",
           "options": [
-            "How much did I lose?",
-            "What did I pay for it?",
+            "How much money have I lost on this trade?",
+            "What price did I originally pay for this?",
             "Would I start this position again today?",
-            "What will my friends say?"
+            "What will my investing friends think now?"
           ],
           "correctIndex": 2,
           "explanation": "It focuses on the future, not on past spending."
@@ -389,10 +389,10 @@
         {
           "question": "What is mental accounting?",
           "options": [
-            "A school subject",
+            "An advanced high school accounting class",
             "Treating money differently depending on its source or label",
-            "A type of tax",
-            "A broker report"
+            "A specialized type of income tax payment",
+            "A monthly portfolio report from a broker"
           ],
           "correctIndex": 1,
           "explanation": "Mental accounting treats equal money unequally."
@@ -400,10 +400,10 @@
         {
           "question": "What does 'house money' mean in this lesson?",
           "options": [
-            "Money from selling a house",
-            "Rent",
+            "Capital earned exclusively by selling a house",
+            "Monthly rent collected from your tenants",
             "Profits that feel free and so are risked more easily",
-            "A bank loan"
+            "A large business loan taken from a bank"
           ],
           "correctIndex": 2,
           "explanation": "People risk winnings more freely than their own money."
@@ -434,9 +434,9 @@
           "question": "What is a sensible approach to prize or bonus money?",
           "options": [
             "Treat it by the same rules as other money",
-            "Risk all of it",
-            "Hide it",
-            "Ignore your plan"
+            "Invest all of it into high risk ventures",
+            "Hide it safely away in physical cash",
+            "Completely ignore your long-term plan"
           ],
           "correctIndex": 0,
           "explanation": "A rupee is a rupee, so the same rules apply."
@@ -452,10 +452,10 @@
         {
           "question": "What is recency bias?",
           "options": [
-            "Ignoring all news",
+            "Ignoring all financial news and updates",
             "Giving too much weight to recent events",
-            "Preferring old shares",
-            "Using long averages"
+            "Preferring to buy historical old shares",
+            "Using very long-term market averages"
           ],
           "correctIndex": 1,
           "explanation": "It overweights what just happened."
@@ -464,9 +464,9 @@
           "question": "What is hindsight bias?",
           "options": [
             "Past events feeling obvious after they happen",
-            "Planning ahead well",
-            "Using stop-losses",
-            "Reading charts"
+            "Planning your future trades very carefully",
+            "Using stop-loss orders to limit damage",
+            "Studying technical stock market charts"
           ],
           "correctIndex": 0,
           "explanation": "Afterwards, events seem to have been predictable."
@@ -485,9 +485,9 @@
         {
           "question": "What is the chance of 3 heads in a row from a fair coin?",
           "options": [
-            "50%",
-            "25%",
-            "33%",
+            "16.7%",
+            "14.3%",
+            "11.1%",
             "12.5%"
           ],
           "correctIndex": 3,
@@ -496,10 +496,10 @@
         {
           "question": "What helps defeat hindsight bias?",
           "options": [
-            "Forgetting the past",
+            "Emotional detachment from historical trends",
             "Written predictions made before the outcome",
-            "Checking prices daily",
-            "Copying friends"
+            "Thorough reviews of past financial records",
+            "Continuous monitoring of market volatility"
           ],
           "correctIndex": 1,
           "explanation": "A written record shows what you really thought."
@@ -515,10 +515,10 @@
         {
           "question": "What is a bubble?",
           "options": [
-            "A soap product",
+            "Company revenues dropping below expected totals",
             "Prices rising far above what value supports",
-            "A low-risk fund",
-            "A stock split"
+            "Dividends staying constant during high inflation",
+            "Assets trading strictly at their book value"
           ],
           "correctIndex": 1,
           "explanation": "Bubbles are prices detached from underlying value."
@@ -526,10 +526,10 @@
         {
           "question": "Which emotion often marks the top of a market cycle?",
           "options": [
-            "Despair",
+            "Optimism",
             "Euphoria",
-            "Boredom",
-            "Doubt"
+            "Certainty",
+            "Confidence"
           ],
           "correctIndex": 1,
           "explanation": "Euphoria is common near peaks."
@@ -579,9 +579,9 @@
           "question": "Which of these is a clear red flag?",
           "options": [
             "A guaranteed high return with no risk",
-            "A clear explanation of risk",
-            "A registered adviser",
-            "A written plan"
+            "A fluctuating asset price backed by real data",
+            "A diversified portfolio spanning global sectors",
+            "A steady dividend payout from mature companies"
           ],
           "correctIndex": 0,
           "explanation": "No real investment can guarantee high returns."
@@ -589,10 +589,10 @@
         {
           "question": "What is a pump and dump?",
           "options": [
-            "A water system",
-            "A type of mutual fund",
+            "Rebalancing a portfolio to reduce overall portfolio risk",
+            "Withdrawing cash rapidly during a sudden market crash",
             "Hyping a tiny share so promoters can sell at the top",
-            "A tax rule"
+            "Transferring funds between different brokerage accounts"
           ],
           "correctIndex": 2,
           "explanation": "Promoters pump the price, sell, and later buyers lose."
@@ -611,10 +611,10 @@
         {
           "question": "Who should you ask for registration proof when someone gives paid investment advice?",
           "options": [
-            "A random group member",
+            "Financial news publishers and banking portals",
             "SEBI's official list and the adviser",
-            "Your classmates only",
-            "Nobody"
+            "Local government offices and tax authorities",
+            "Company executives and registered directors"
           ],
           "correctIndex": 1,
           "explanation": "SEBI keeps an official list of registered advisers."
@@ -622,10 +622,10 @@
         {
           "question": "What should you never share with a stranger?",
           "options": [
-            "Your favourite colour",
-            "Your school name",
+            "Your home address and phone number",
+            "Your social media account handles",
             "OTPs, passwords and card details",
-            "A share's name"
+            "Your recent monthly allowance total"
           ],
           "correctIndex": 2,
           "explanation": "These can be used to steal your money."
@@ -738,9 +738,9 @@
           "question": "Which source of a trading idea deserves extra caution?",
           "options": [
             "Someone who gains if you act",
-            "Your own written research",
-            "An annual report",
-            "Your journal"
+            "A certified financial planner",
+            "A registered index fund manager",
+            "A licensed banking professional"
           ],
           "correctIndex": 0,
           "explanation": "People who benefit from your action may be biased."

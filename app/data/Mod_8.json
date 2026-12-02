@@ -22,10 +22,10 @@
         {
           "question": "What does a hammer look like?",
           "options": [
-            "A big body with no wicks",
-            "A long upper wick and no body",
+            "A thick body in the center with two equal wicks",
+            "A wide base near the bottom and a long top wick",
             "A small body near the top and a long lower wick, usually after a fall",
-            "A gap at the open"
+            "A flat top with a tiny wick during a strong rally"
           ],
           "correctIndex": 2,
           "explanation": "A hammer has a small body and a long lower wick after a decline."
@@ -44,9 +44,9 @@
         {
           "question": "What does a marubozu show?",
           "options": [
-            "Perfect indecision",
-            "A dividend",
-            "Zero volume",
+            "Buyers and sellers fought evenly for control",
+            "Price opened and closed at the exact same level",
+            "Trading volume spiked by over five hundred percent",
             "One side controlled the session, with almost no wicks"
           ],
           "correctIndex": 3,
@@ -55,10 +55,10 @@
         {
           "question": "What helps most before acting on a single candle?",
           "options": [
-            "Ignoring where it appeared",
-            "Buying instantly",
+            "Analysis of the prior year earnings report and debt",
+            "Evaluation of the total market capital and assets",
             "Confirmation from the next candle, a nearby level and volume",
-            "Guessing from its colour"
+            "Review of the recent dividend payout and history"
           ],
           "correctIndex": 2,
           "explanation": "Confirmation and context make a single candle more reliable."
@@ -74,9 +74,9 @@
         {
           "question": "What is a bullish engulfing pattern?",
           "options": [
-            "Two dojis in a row",
-            "A gap down at the open",
-            "A red candle after a rise that covers a green body",
+            "A red candle whose body fully covers a green body",
+            "A single doji candle that opens above the average",
+            "A tiny green candle trapped inside a large volume",
             "A green candle whose body fully covers the previous red body, after a fall"
           ],
           "correctIndex": 3,
@@ -85,10 +85,10 @@
         {
           "question": "In a harami, the second candle is...",
           "options": [
-            "Much larger than the first",
+            "Completely outside the range of the previous one",
             "Small and inside the body of the previous large candle",
-            "Always a gap",
-            "Always red"
+            "Equal in size and shape to the previous candle",
+            "Formed entirely of wicks with no visible body"
           ],
           "correctIndex": 1,
           "explanation": "A harami is a small candle sitting inside a large candle's body."
@@ -97,9 +97,9 @@
           "question": "Which three-candle pattern may mark a bottom?",
           "options": [
             "Morning star",
-            "Hanging man",
-            "Doji",
-            "Marubozu"
+            "Evening star",
+            "Three soldiers",
+            "Bearish harami"
           ],
           "correctIndex": 0,
           "explanation": "A morning star is a three-candle bottom pattern."
@@ -107,10 +107,10 @@
         {
           "question": "What are three black crows?",
           "options": [
-            "Three long green candles",
-            "Three dojis",
+            "Three small green candles, each opening higher",
+            "Three large green candles with higher closes",
             "Three long red candles, each closing lower",
-            "Three gaps up"
+            "Three volatile dojis moving in a tight range"
           ],
           "correctIndex": 2,
           "explanation": "Three black crows are three long red candles with lower closes."
@@ -433,10 +433,10 @@
         {
           "question": "Why should intraday tools be practised on a simulator first?",
           "options": [
-            "It is guaranteed profit",
+            "Trading platforms require verification and complete background checks before live trading",
             "Intraday trading is risky, and studies show most individual short-term traders lose money",
-            "Banks demand it",
-            "It has no risk"
+            "Beginners need experience with technical indicators before risking real capital",
+            "Simulated accounts generate higher returns due to lower trading fee structures"
           ],
           "correctIndex": 1,
           "explanation": "Short-term trading carries high risk, so practice comes first."
@@ -485,9 +485,9 @@
         {
           "question": "The index rises but most shares fall. What does this suggest?",
           "options": [
-            "A strong broad rally",
-            "A market holiday",
-            "Zero volume",
+            "Wide expansion, an indicator for growth",
+            "Broad strength, a sign of steady gains",
+            "Deep liquidity, a moment for action",
             "Narrow breadth, a reason for caution"
           ],
           "correctIndex": 3,
@@ -526,9 +526,9 @@
         {
           "question": "A share falls 2% while the Nifty falls 5%. What happened?",
           "options": [
-            "It underperformed by 3 points",
-            "It matched the market",
-            "It rose",
+            "It underperformed by 7 points",
+            "It stayed flat during the crash",
+            "It dropped exactly 5 percent",
             "It outperformed by 3 points"
           ],
           "correctIndex": 3,
@@ -559,10 +559,10 @@
         {
           "question": "What is sector rotation?",
           "options": [
-            "A company changing its name",
-            "A tax on sectors",
+            "Investors shifting capital from weak industries to strong ones",
+            "Institutional traders diversifying portfolios across global markets",
             "Market leadership moving from one sector to another over time",
-            "A type of stock split"
+            "Companies merging operations to increase their overall market share"
           ],
           "correctIndex": 2,
           "explanation": "Different sectors take turns leading the market."
@@ -578,9 +578,9 @@
         {
           "question": "What does ADX measure?",
           "options": [
-            "Trend direction only",
-            "Total volume",
-            "Company profit",
+            "Trend direction and momentum",
+            "Price volatility and support",
+            "Volume strength and momentum",
             "Trend strength, not its direction"
           ],
           "correctIndex": 3,

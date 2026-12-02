@@ -92,13 +92,13 @@
         },
         {
           "question": "What can a rise in oil prices do?",
-          "options": ["Raise fuel and transport costs", "Make every share rise", "Always lower inflation", "Close the stock exchange"],
+          "options": ["Raise fuel and transport costs", "Force every stock market index down", "Directly reduce global trade levels", "Halt all international shipping"],
           "correctIndex": 0,
           "explanation": "Costlier oil can raise fuel and transport costs and push up prices."
         },
         {
           "question": "What is the US Federal Reserve?",
-          "options": ["India's stock exchange", "A private US bank", "The central bank of the United States", "A department of SEBI"],
+          "options": ["The national treasury of the nation", "A private commercial lending firm", "The central bank of the United States", "The primary federal tax authority"],
           "correctIndex": 2,
           "explanation": "The Federal Reserve is the US central bank. Its interest rate decisions affect money flows worldwide."
         },
@@ -136,19 +136,19 @@
         },
         {
           "question": "What does a large number of small sellers usually lead to?",
-          "options": ["Higher prices for everyone", "Heavier competition and thinner profits", "No competition at all", "Guaranteed profits"],
+          "options": ["Greater stability and wider margins", "Heavier competition and thinner profits", "Controlled pricing and fixed rates", "Shared markets and joint earnings"],
           "correctIndex": 1,
           "explanation": "Many sellers compete on price, which usually squeezes profits."
         },
         {
           "question": "Why can government policy affect an industry?",
-          "options": ["It never matters", "Only the weather matters", "Rules, taxes or support schemes can raise or lower costs and demand", "Policy only affects banks"],
+          "options": ["Subsidy programs and trade tariffs determine total market supply", "Official mandates and fiscal targets alter corporate earnings", "Rules, taxes or support schemes can raise or lower costs and demand", "Legal frameworks and public spending shift overall consumption"],
           "correctIndex": 2,
           "explanation": "Policy can change what an industry can do and what it costs."
         },
         {
           "question": "What is typical in the maturity stage?",
-          "options": ["Growth slows and a few large firms dominate", "Every product is brand new", "Demand disappears completely", "No competition exists"],
+          "options": ["Growth slows and a few large firms dominate", "Sales drop rapidly and most firms exit the market", "Profits peak briefly before total industry collapse", "Prices stabilize completely across all retail sectors"],
           "correctIndex": 0,
           "explanation": "In maturity, growth slows and the industry is led by a few big players."
         }
@@ -174,7 +174,7 @@
         },
         {
           "question": "What is a weakness of the top-down approach?",
-          "options": ["It can miss a strong company inside an unpopular industry", "It ignores the economy completely", "It always needs a loan", "It only works on weekends"],
+          "options": ["It can miss a strong company inside an unpopular industry", "It can overlook a solid business within a declining sector", "It might discard an exceptional firm inside a weak industry", "It frequently ignores a profitable stock in a fading market"],
           "correctIndex": 0,
           "explanation": "Focusing on the big picture can hide good companies in out-of-favour industries."
         },
@@ -186,7 +186,7 @@
         },
         {
           "question": "Does either approach guarantee profits?",
-          "options": ["Yes, top-down always does", "No, neither can guarantee returns", "Yes, bottom-up always does", "Yes, if used together"],
+          "options": ["Yes, financial markets always profit", "No, neither can guarantee returns", "Yes, structured analysis ensures gains", "Yes, professional traders never lose"],
           "correctIndex": 1,
           "explanation": "Both methods only help you ask better questions. Investing always carries risk."
         }
@@ -200,13 +200,13 @@
       "quiz": [
         {
           "question": "Which institution runs monetary policy in India?",
-          "options": ["SEBI", "The Reserve Bank of India", "The stock exchange", "A private bank"],
+          "options": ["The Ministry of Finance", "The Reserve Bank of India", "The National Stock Exchange", "The Commercial Bank Union"],
           "correctIndex": 1,
           "explanation": "RBI is India's central bank and runs monetary policy."
         },
         {
           "question": "What is the repo rate?",
-          "options": ["The tax on shares", "The rate banks charge for home loans only", "The rate at which RBI lends short-term money to banks", "The rate of inflation"],
+          "options": ["The rate at which banks pay interest on fixed deposits", "The rate at which the government borrows from citizens", "The rate at which RBI lends short-term money to banks", "The rate at which foreign banks trade with local firms"],
           "correctIndex": 2,
           "explanation": "The repo rate is the rate at which RBI lends to banks for the short term."
         },
@@ -238,7 +238,7 @@
       "quiz": [
         {
           "question": "What is fiscal policy?",
-          "options": ["How RBI sets the repo rate", "How a government uses taxes and spending to influence the economy", "How a company prices its shares", "How the rupee is printed"],
+          "options": ["How a central bank manages currency supply and interest rates", "How a government uses taxes and spending to influence the economy", "How a private corporation tracks its quarterly profits and loss", "How the financial markets regulate stock trading and exchange"],
           "correctIndex": 1,
           "explanation": "Fiscal policy is about government taxes and spending."
         },
@@ -262,7 +262,7 @@
         },
         {
           "question": "Why can a very large government deficit matter to markets?",
-          "options": ["It can push up interest rates because of heavy borrowing", "It makes every share rise", "It closes banks", "It has no effect at all"],
+          "options": ["It can push up interest rates because of heavy borrowing", "It can trigger a sudden collapse of foreign exchange reserves", "It can reduce consumer prices by increasing market supply", "It can cause immediate bankruptcy for commercial lenders"],
           "correctIndex": 0,
           "explanation": "Heavy government borrowing can raise borrowing costs for others."
         }
@@ -276,19 +276,19 @@
       "quiz": [
         {
           "question": "What does an exchange rate tell you?",
-          "options": ["How much of one currency buys another", "The interest on a loan", "A company's profit", "The price of petrol only"],
+          "options": ["How much of one currency buys another", "How much interest a bank pays on foreign deposits", "How much profit a corporation generates per share", "How much capital a business needs for expansion"],
           "correctIndex": 0,
           "explanation": "It is the price of one currency in terms of another."
         },
         {
           "question": "Who usually benefits from a weaker rupee?",
-          "options": ["Every importer", "Exporters who earn in dollars", "Nobody at all", "Only banks"],
+          "options": ["Domestic citizens buying foreign goods", "Exporters who earn in dollars", "Travelers going on international trips", "Importers paying for overseas supplies"],
           "correctIndex": 1,
           "explanation": "Exporters earn dollars, which convert into more rupees when the rupee weakens."
         },
         {
           "question": "What are forex reserves?",
-          "options": ["A company's cash box", "Rupee notes in circulation", "Foreign currencies and assets held by RBI", "Shares held by SEBI"],
+          "options": ["Domestic gold coins stored by commercial banks", "Foreign currency deposits held by citizens", "Foreign currencies and assets held by RBI", "Government tax collections kept in state vaults"],
           "correctIndex": 2,
           "explanation": "Forex reserves are foreign assets held by the central bank as a cushion."
         },
@@ -332,13 +332,13 @@
         },
         {
           "question": "Why is it risky to rely on one leading indicator alone?",
-          "options": ["It never changes", "It is secret", "It can give false alarms and be wrong", "It is always perfect"],
+          "options": ["It requires too much data", "It predicts the exact future", "It can give false alarms and be wrong", "It tracks inflation directly"],
           "correctIndex": 2,
           "explanation": "Leading signals are hints, not proof, so they can mislead."
         },
         {
           "question": "What is the best way to use these indicators?",
-          "options": ["Pick the one you like", "Use them together and stay cautious", "Ignore them", "Only read lagging ones"],
+          "options": ["Trust only the latest data", "Use them together and stay cautious", "Follow the biggest numbers", "Base choices on past trends"],
           "correctIndex": 1,
           "explanation": "Using a mix gives a fuller, safer picture than any single number."
         }
@@ -358,13 +358,13 @@
         },
         {
           "question": "Which is NOT one of the five forces?",
-          "options": ["Threat of new entrants", "Threat of substitutes", "Bargaining power of buyers", "The colour of the company logo"],
+          "options": ["Competitive rivalry level", "Internal company culture", "Global market trade tariffs", "The colour of the company logo"],
           "correctIndex": 3,
           "explanation": "Logo colour is not part of the framework."
         },
         {
           "question": "What does a strong threat of substitutes usually mean?",
-          "options": ["Firms can easily raise prices", "Firms cannot raise prices easily", "There are no customers", "Costs fall to zero"],
+          "options": ["Firms can easily raise prices", "Firms cannot raise prices easily", "Profits will always grow fast", "Costs fall to zero every year"],
           "correctIndex": 1,
           "explanation": "If customers can switch to another product, firms have less pricing room."
         },
@@ -376,7 +376,7 @@
         },
         {
           "question": "Many strong forces in an industry usually suggest:",
-          "options": ["Guaranteed profits", "Easy profits for all firms", "No competition", "A tougher environment for profits"],
+          "options": ["A better market for startups", "Higher returns for investors", "A safer space for new firms", "A tougher environment for profits"],
           "correctIndex": 3,
           "explanation": "Strong forces squeeze profit room, though the tool is only a guide."
         }
@@ -390,7 +390,7 @@
       "quiz": [
         {
           "question": "Which sector earns mainly from interest on loans?",
-          "options": ["FMCG", "Banking and finance", "Pharmaceuticals", "Energy and power"],
+          "options": ["Retail and clothing", "Banking and finance", "Media and streaming", "Mining and metals"],
           "correctIndex": 1,
           "explanation": "Banks and lenders earn mostly from interest on the loans they give."
         },

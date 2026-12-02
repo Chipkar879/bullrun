@@ -56,9 +56,9 @@
           "question": "Which statement is true?",
           "options": [
             "No single option is best for every goal",
-            "Gold pays a dividend every year",
-            "Bonds can never lose any value",
-            "Stocks are always the safest choice"
+            "Stocks guarantee a profit for every single investor",
+            "Bonds always generate higher returns than stocks",
+            "Property is the only asset worth holding long term"
           ],
           "correctIndex": 0,
           "explanation": "Each option has strengths and weaknesses, so the goal decides."
@@ -119,9 +119,9 @@
           "question": "How is a bond holder different from a shareholder?",
           "options": [
             "A bond holder is a lender with a promised payment",
-            "A bond holder owns a part of the company",
-            "A bond holder never gets repaid",
-            "A bond holder votes on company decisions"
+            "A bond holder receives a fixed share of daily profits",
+            "A bond holder manages the company operations directly",
+            "A bond holder assumes all risks of company failure"
           ],
           "correctIndex": 0,
           "explanation": "Bonds are loans. Shares are ownership."
@@ -171,9 +171,9 @@
           "question": "What happens if you hold a bond to maturity?",
           "options": [
             "You get the face value back, if the issuer pays",
-            "You always earn more than the coupon",
-            "You lose the interest already received",
-            "The price swings are added to your return"
+            "You receive double the initial investment amount back",
+            "You automatically convert the bond into company stock",
+            "You forfeit all previously paid interest automatically"
           ],
           "correctIndex": 0,
           "explanation": "Price swings fade if you hold to maturity and the issuer repays."
@@ -201,9 +201,9 @@
           "question": "What is a T-bill?",
           "options": [
             "A short government security with a life of up to a year",
-            "A share issued by a state government",
-            "A loan from a bank to a company",
-            "A bond that never reaches maturity"
+            "A corporate debt instrument issued by private banks",
+            "A high yield stock offered by national institutions",
+            "A guaranteed pension fund managed by corporations"
           ],
           "correctIndex": 0,
           "explanation": "T-bills last 91, 182 or 364 days."
@@ -211,9 +211,9 @@
         {
           "question": "How does a T-bill pay you?",
           "options": [
-            "It pays a monthly coupon forever",
-            "It pays you a fee for each trade",
-            "It pays a dividend out of profits",
+            "It distributes regular dividends based on market sales",
+            "It offers fixed monthly interest payments to holders",
+            "It guarantees an annual bonus depending on profits",
             "You buy below face value and receive face value later"
           ],
           "correctIndex": 3,
@@ -233,10 +233,10 @@
         {
           "question": "Why are G-secs considered very safe?",
           "options": [
-            "Their prices never change at all",
-            "They can be bought only by banks",
+            "The central bank guarantees daily price increases",
+            "They are backed by physical gold reserves stored",
             "The government is very unlikely to miss a payment",
-            "They always beat inflation every year"
+            "They are completely exempt from market volatility"
           ],
           "correctIndex": 2,
           "explanation": "Credit risk is very low, but price risk still exists."
@@ -263,9 +263,9 @@
         {
           "question": "What is credit risk?",
           "options": [
-            "The chance that interest rates change",
-            "The chance that inflation falls",
-            "The chance that your broker is closed",
+            "The chance that market prices drop",
+            "The chance that currency values shift",
+            "The chance that dividends are cut",
             "The chance that the borrower fails to repay"
           ],
           "correctIndex": 3,
@@ -307,10 +307,10 @@
         {
           "question": "A very high coupon on an unknown company's bond should make you:",
           "options": [
-            "Buy as much as you can right away",
+            "Invest your savings immediately today",
             "Check the rating and the risk before anything else",
-            "Trust whoever sent you the offer",
-            "Ignore the rating because it is old"
+            "Accept the generous offer with delight",
+            "Contact your friends to join the fund"
           ],
           "correctIndex": 1,
           "explanation": "High coupons are a reason for more checking, not less."
@@ -359,9 +359,9 @@
         {
           "question": "What usually happens if you break an FD early?",
           "options": [
-            "Nothing changes at all",
-            "The rate is raised in your favour",
-            "The bank adds a bonus to your interest",
+            "The bank extends your maturity date",
+            "The bank refunds your full deposit",
+            "The bank converts it to equities",
             "The bank lowers the interest or charges a penalty"
           ],
           "correctIndex": 3,
@@ -411,10 +411,10 @@
         {
           "question": "How often does the government review small savings rates?",
           "options": [
-            "Never",
+            "Every year",
             "Every quarter",
-            "Every month",
-            "Every five years"
+            "Every decade",
+            "Every week"
           ],
           "correctIndex": 1,
           "explanation": "Rates are announced for each quarter."
@@ -452,10 +452,10 @@
         {
           "question": "What does real return mean?",
           "options": [
-            "The return promised by a broker",
-            "The return shown on the bank poster",
+            "The return calculated by your local tax office",
+            "The return achieved before expenses are deducted",
             "The return left after inflation is taken out",
-            "The return before any charges"
+            "The return guaranteed by the central bank"
           ],
           "correctIndex": 2,
           "explanation": "Real return measures growth in buying power."
@@ -485,10 +485,10 @@
         {
           "question": "A deposit earns 5% after tax and inflation is 6%. What happens to buying power?",
           "options": [
-            "It doubles over time",
-            "It stays exactly the same",
+            "It grows faster than the cost of living",
+            "It matches the official interest rate exactly",
             "It falls, even though the balance grows",
-            "It rises by 1% each year"
+            "It gains value through compounding interest"
           ],
           "correctIndex": 2,
           "explanation": "5 - 6 = -1%, so buying power shrinks."
@@ -496,10 +496,10 @@
         {
           "question": "Why can't long-term money all sit in low-rate options?",
           "options": [
-            "Banks refuse large deposits",
-            "Interest is never paid on time",
+            "Taxes consume all earnings within a year",
+            "Principal amounts expire after a decade",
             "Growth may not beat inflation over many years",
-            "Governments ban long deposits"
+            "Inflation outpaces returns over long spans"
           ],
           "correctIndex": 2,
           "explanation": "Low real returns can leave long-term goals short."
@@ -515,9 +515,9 @@
         {
           "question": "What does a debt mutual fund mainly invest in?",
           "options": [
-            "Only gold and silver",
-            "Only real estate",
-            "Only shares of large companies",
+            "Corporate shares and startup equity",
+            "Government securities and equity shares",
+            "Real estate and commercial property",
             "Bonds and money-market instruments"
           ],
           "correctIndex": 3,
@@ -537,10 +537,10 @@
         {
           "question": "Why can a debt fund's NAV fall?",
           "options": [
-            "The government sets a new face value",
+            "Market volatility reduces total unit count",
             "Interest rates rise and its bonds lose value",
-            "Units are repriced every month",
-            "The fund house closes on weekends"
+            "Higher interest rates attract new investors",
+            "Fund managers adjust the portfolio weights"
           ],
           "correctIndex": 1,
           "explanation": "Rising rates push bond prices down."
@@ -579,9 +579,9 @@
           "question": "What does gold pay while you hold it?",
           "options": [
             "Nothing, you gain only if the price rises",
-            "A fixed coupon every year",
-            "Interest from the bank every month",
-            "A dividend out of profits"
+            "Quarterly dividends paid in physical bars",
+            "Regular interest credited to your wallet",
+            "Annual coupons distributed by dealers"
           ],
           "correctIndex": 0,
           "explanation": "Gold has no income, only price changes."
@@ -622,10 +622,10 @@
         {
           "question": "Which statement about gold is true?",
           "options": [
-            "New SGBs are issued every month",
-            "It pays a guaranteed return",
+            "It always outperforms equities during recessions",
+            "It generates steady dividends for investors",
             "It can go sideways or fall for long periods",
-            "It always beats inflation every single year"
+            "It offers tax-free growth across all markets"
           ],
           "correctIndex": 2,
           "explanation": "Gold has no guarantee and can stall for years."
