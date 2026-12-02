@@ -50,7 +50,7 @@ export async function POST(req) {
     passed,
     correctCount: graded.correctCount,
     needed: graded.needed,
-    results: graded.results,
+    results: passed ? graded.results : [],
     done: nowDone,
   });
 }
