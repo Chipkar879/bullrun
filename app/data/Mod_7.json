@@ -96,9 +96,9 @@
         {
           "question": "What do the thin wicks of a candle show?",
           "options": [
-            "The maximum and minimum orders",
-            "The opening and closing values",
-            "The total volume traded daily",
+            "The opening and closing prices of the period",
+            "The largest and smallest orders of the period",
+            "The buying and selling volume of the period",
             "The highest and lowest prices of the period"
           ],
           "correctIndex": 3,
@@ -170,10 +170,10 @@
         {
           "question": "What is role reversal?",
           "options": [
-            "Support and resistance vanish",
+            "A share that rises above its moving average switches from the bull side to the bear side",
             "Broken resistance can turn into support, or broken support into resistance",
-            "The company changes its CEO",
-            "Buyers and sellers swap accounts"
+            "A reversal candle that appears after a trend and changes the colour of later candles",
+            "A level that is tested twice and is then removed from the chart by traders"
           ],
           "correctIndex": 1,
           "explanation": "A level that breaks often switches its role."
@@ -181,10 +181,10 @@
         {
           "question": "Why do many analysts wait for a close beyond a level before trusting a breakout?",
           "options": [
-            "Because levels never matter",
-            "Because it guarantees profit",
+            "Because the exchange requires a close beyond a level before a breakout counts",
+            "Because price can only break a level after the market has closed for the week",
             "Because quick moves beyond a level often fall back, which is a false breakout",
-            "Because exchanges require it"
+            "Because a close beyond the level proves the share will keep rising for a month"
           ],
           "correctIndex": 2,
           "explanation": "False breakouts are common, so a confirmed close reduces false alarms."
@@ -244,10 +244,10 @@
         {
           "question": "A price closes below its uptrend line. What does that suggest?",
           "options": [
-            "The trend is reversing, which guarantees profits",
+            "The trend has certainly reversed, so selling is the only choice",
             "The trend may be weakening, which needs more confirmation",
-            "The company is facing certain bankruptcy soon",
-            "Sellers are taking over without any doubt"
+            "The trend is getting stronger, since price tested the line",
+            "The company's results will be poor, so the fall will continue"
           ],
           "correctIndex": 1,
           "explanation": "A break is an early warning, not proof."
@@ -275,9 +275,9 @@
           "question": "What does a double top suggest?",
           "options": [
             "Price failed twice at a high, so a turn down may follow",
-            "The price will certainly double",
-            "Volume is zero",
-            "A dividend is coming"
+            "Price doubled from its low, so the uptrend is likely to continue",
+            "Price touched a low twice, so a bounce upward may follow",
+            "Volume doubled at the top, so a dividend announcement may follow"
           ],
           "correctIndex": 0,
           "explanation": "Two failures at the same high can signal a reversal."
@@ -296,10 +296,10 @@
         {
           "question": "Why wait for confirmation before acting on a pattern?",
           "options": [
-            "Brokerage platforms block orders until the daily session closes",
-            "Every formation guarantees a profit once the market opens",
+            "Exchanges allow orders on a pattern only after its confirmation is published",
+            "Patterns work only after the market closes, so orders are placed the next day",
             "Many shapes fail to complete, so waiting for a clear break reduces false alarms",
-            "Traders must pay a penalty fee for entering trades too early"
+            "A confirmed pattern guarantees the result, so waiting removes all the risk"
           ],
           "correctIndex": 2,
           "explanation": "A confirmed break filters out many shapes that never finish."
@@ -370,10 +370,10 @@
         {
           "question": "Why compare today's volume with the share's own average?",
           "options": [
-            "Every single stock maintains the exact same baseline level",
+            "Exchanges publish a standard daily volume for every share, so it is used as the baseline",
             "Normal volume differs from share to share, so only its own history is a fair guide",
-            "Global regulatory bodies set the standard trading volume",
-            "Brokers adjust the figures automatically to eliminate fees"
+            "A share's own average removes the effect of price, which is what really drives volume",
+            "Volume is always highest on Mondays, so today must be compared with past Mondays only"
           ],
           "correctIndex": 1,
           "explanation": "Each share has its own normal level of activity."
@@ -433,10 +433,10 @@
         {
           "question": "Why are moving averages called lagging indicators?",
           "options": [
-            "They rely on future predictions rather than historical data",
-            "They calculate values faster than real-time exchange feeds",
+            "They are built from future estimates, so signals arrive before a move has begun",
+            "They are updated only once a day, so signals arrive after the day ends",
             "They are built from past prices, so signals arrive after a move has begun",
-            "They measure trading volume instead of tracking price trends"
+            "They are built from volume, so signals arrive after the buyers have entered"
           ],
           "correctIndex": 2,
           "explanation": "They are calculated from history, so they follow price instead of leading it."
@@ -496,10 +496,10 @@
         {
           "question": "What is bearish divergence?",
           "options": [
-            "Price and RSI both rise together while volume drops sharply",
+            "Price makes a new low and RSI also makes a new low, a sign that selling is strengthening",
             "Price makes a new high but RSI does not, a warning that momentum may be fading",
-            "RSI drops below zero while the underlying stock reaches par",
-            "Price makes a lower low while RSI makes a higher high weekly"
+            "Price makes a lower low but RSI makes a higher low, a warning that selling may be fading",
+            "RSI makes a new high but price does not, a warning that momentum may be fading"
           ],
           "correctIndex": 1,
           "explanation": "A new price high without a new RSI high shows weakening momentum."
@@ -559,9 +559,9 @@
         {
           "question": "Why can MACD give false signals in sideways markets?",
           "options": [
-            "It relies entirely on trading volume rather than historical price data",
-            "It calculates absolute asset value instead of measuring relative momentum",
-            "It measures daily market sentiment rather than tracking closing prices",
+            "It is built from volume data, which stays flat when the price has no clear trend",
+            "It is built from past highs and lows, which stop updating when price moves sideways",
+            "It is built from the closing price alone, which does not change when the market is quiet",
             "It is built from moving averages, which flip back and forth when price has no clear trend"
           ],
           "correctIndex": 3,
@@ -611,9 +611,9 @@
         {
           "question": "Price touches the upper band. What is a fair reading?",
           "options": [
-            "Price is extremely low compared with past averages and must bounce",
-            "The market is entering a permanent state of high volatility today",
-            "Volume has exceeded historical limits and triggered a trading halt",
+            "Price is high compared with recent prices, so a fall is certain to come soon",
+            "Price is low compared with recent prices, so it is a safe point to buy straight away",
+            "The band shows the share's highest ever price, so no further rise is possible",
             "Price is high compared with recent prices, but it is not an automatic sell signal"
           ],
           "correctIndex": 3,

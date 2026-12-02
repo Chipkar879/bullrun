@@ -159,10 +159,10 @@
         {
           "question": "What does liquidity mean?",
           "options": [
-            "How quickly a company generates its annual profit",
+            "How much profit a company keeps after paying all of its costs",
             "How easily you can buy or sell without moving the price much",
-            "The total percentage of ownership held by founders",
-            "How fast an investor can register for an account"
+            "How quickly a share's price rises after good news is announced",
+            "How much of a company's money is borrowed rather than owned"
           ],
           "correctIndex": 1,
           "explanation": "A liquid asset can be bought or sold easily."
@@ -200,10 +200,10 @@
         {
           "question": "What is a stock exchange?",
           "options": [
-            "A regulated financial institution holding deposits",
+            "A government office where companies register their shares",
             "An organised marketplace where listed securities are traded",
-            "An international banking system for currency",
-            "A government agency regulating commercial banks"
+            "A bank branch where investors keep their shares safely",
+            "A company that lends money to investors for trading"
           ],
           "correctIndex": 1,
           "explanation": "An exchange is an organised platform where shares and other securities trade."
@@ -263,10 +263,10 @@
         {
           "question": "What is a stock market index?",
           "options": [
-            "A fixed fee paid directly to a broker for each order placed",
+            "A list of all brokers approved by the exchange to place orders for clients",
             "A basket of selected shares that shows how part of the market is doing",
-            "The current market price of one single share in a company",
-            "A specialized type of commercial bank loan for trading"
+            "The highest price reached by a single share during one trading day",
+            "A fee charged by the exchange on every trade placed by an investor"
           ],
           "correctIndex": 1,
           "explanation": "An index tracks a group of shares to show overall market performance."
@@ -308,9 +308,9 @@
           "question": "How is an index like a class average?",
           "options": [
             "It shows overall performance, not each individual's result",
-            "It displays every single individual security",
-            "It provides a fixed guarantee on your capital",
-            "It maintains a constant value throughout time"
+            "It shows only the top performer, not the rest of the group",
+            "It stays fixed once announced, whatever the later results",
+            "It guarantees every member will score at least that average"
           ],
           "correctIndex": 0,
           "explanation": "Like a class average, an index summarises a group without showing every member."
@@ -359,9 +359,9 @@
         {
           "question": "Why can large institutions affect prices?",
           "options": [
-            "They own the stock exchange",
-            "They set prices by law",
-            "They never trade",
+            "They place orders before everyone else",
+            "They decide a company's yearly profit",
+            "They are exempt from the daily price limits",
             "They trade very large amounts at once"
           ],
           "correctIndex": 3,
@@ -589,10 +589,10 @@
         {
           "question": "What is a pump and dump?",
           "options": [
-            "A government subsidy designed to help small businesses grow",
+            "A rule that stops a share's price from rising or falling beyond a daily limit",
             "Hype to push a price up, then selling to people who bought because of it",
-            "A safe long-term strategy used by certified wealth advisors",
-            "An automated feature provided by banks for regular savings"
+            "A method where a company buys back its own shares and then cancels them",
+            "A trade where an investor buys a share and sells it within minutes for tiny profits"
           ],
           "correctIndex": 1,
           "explanation": "In a pump and dump, hype inflates a price and the organisers sell to the people drawn in."
@@ -748,10 +748,10 @@
         {
           "question": "Which best sums up SEBI's role?",
           "options": [
-            "It manages all corporate finances and covers investor losses",
+            "It sets the price of every share and protects investors from losing money",
             "It keeps the market fair and protects investors, but cannot remove risk",
-            "It controls every stock price and eliminates market downturns",
-            "It determines company dividends and provides secure refunds"
+            "It runs the stock exchange and repays investors who lose money",
+            "It manages the money of investors and guarantees a minimum return"
           ],
           "correctIndex": 1,
           "explanation": "SEBI regulates and protects investors from unfair practices, but investment risk remains."

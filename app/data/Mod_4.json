@@ -11,10 +11,10 @@
         {
           "question": "What is a mutual fund?",
           "options": [
-            "A collection of cash issued directly by the central banking authority",
+            "A loan pool created by banks and sold to investors who receive a fixed monthly interest",
             "A pool of many investors' money managed by a professional and spread over many holdings",
-            "A secure portfolio of fixed assets owned entirely by a single corporation",
-            "A private ledger maintained by individual traders to record daily debts"
+            "A single large share owned jointly by many investors who vote on every decision together",
+            "A government savings scheme that invests only in bonds and promises the return in advance"
           ],
           "correctIndex": 1,
           "explanation": "A mutual fund collects money from many people and a fund manager invests it across many holdings."
@@ -118,10 +118,10 @@
         {
           "question": "Why is a demat account better than paper share certificates?",
           "options": [
-            "Paper certificates grant higher voting rights",
-            "It provides daily interest on holdings",
+            "It pays a higher dividend than paper certificates do",
+            "It is exempt from all taxes, unlike paper certificates",
             "It is safer and faster, with no paper to lose or forge",
-            "Paper shares offer better tax returns"
+            "It lets you own more shares than paper ever allowed"
           ],
           "correctIndex": 2,
           "explanation": "Electronic records cannot be torn, burnt or easily forged, and transfers are quick."
@@ -515,9 +515,9 @@
         {
           "question": "What is a capital gain?",
           "options": [
-            "The total income earned from a regular job",
-            "The bonus paid by a company to founders",
-            "The money saved after paying all taxes",
+            "The interest a bank pays you on a savings deposit",
+            "The yearly dividend a company pays on each share",
+            "The money a company raises when it sells new shares",
             "The profit from selling an asset for more than you paid"
           ],
           "correctIndex": 3,
@@ -559,10 +559,10 @@
         {
           "question": "What is the smartest step if a family is unsure how tax applies to them?",
           "options": [
-            "Pay the maximum estimated fee just to be safe",
+            "Follow what a friend did last year for a similar income",
             "Ask a parent or a tax professional and check current rules",
-            "Wait until the government sends a penalty notice",
-            "File the return using a random tax bracket code"
+            "Wait to report the income until the rules become clearer",
+            "Pay a round amount that seems safe and skip the paperwork"
           ],
           "correctIndex": 1,
           "explanation": "Rules change and depend on each person's case, so check the latest and ask a qualified person."

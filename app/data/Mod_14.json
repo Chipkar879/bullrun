@@ -307,10 +307,10 @@
         {
           "question": "A very high coupon on an unknown company's bond should make you:",
           "options": [
-            "Invest your savings immediately today",
+            "Buy quickly, since a high coupon means a safe return",
             "Check the rating and the risk before anything else",
-            "Accept the generous offer with delight",
-            "Contact your friends to join the fund"
+            "Ignore the rating, since bonds never lose money",
+            "Pick it, since the company will surely repay with interest"
           ],
           "correctIndex": 1,
           "explanation": "High coupons are a reason for more checking, not less."
@@ -359,9 +359,9 @@
         {
           "question": "What usually happens if you break an FD early?",
           "options": [
-            "The bank extends your maturity date",
-            "The bank refunds your full deposit",
-            "The bank converts it to equities",
+            "The bank pays a higher rate for the days you stayed",
+            "The bank keeps the deposit until the maturity date arrives",
+            "The bank pays the full interest as promised at the start",
             "The bank lowers the interest or charges a penalty"
           ],
           "correctIndex": 3,
@@ -370,10 +370,10 @@
         {
           "question": "How is FD interest taxed?",
           "options": [
-            "It is taxed at a flat rate of twenty percent",
+            "It is taxed at a flat rate of ten percent for every saver",
             "It is added to your income and taxed at your slab rate",
-            "It is exempt from tax under old tax rules",
-            "It is taxed before being credited to you"
+            "It is fully exempt from tax if the deposit is more than a year",
+            "It is taxed only at the time of maturity at a fixed rate"
           ],
           "correctIndex": 1,
           "explanation": "Interest is part of your income, as you saw in Module 12."
@@ -642,9 +642,9 @@
           "question": "What does a REIT own?",
           "options": [
             "Income-earning real estate such as offices",
-            "Only residential houses for rent",
-            "Only government housing projects",
-            "Only commercial land plots only"
+            "Homes that are being built for sale to families",
+            "Land plots kept unused until prices rise",
+            "Loans given to builders of new housing projects"
           ],
           "correctIndex": 0,
           "explanation": "REITs own rent-earning property."
@@ -652,9 +652,9 @@
         {
           "question": "How can you buy REIT units?",
           "options": [
-            "Only through a bank FD",
-            "Only directly from the RBI",
-            "By buying a whole building",
+            "Only through a bank branch visit",
+            "Only by applying to SEBI directly",
+            "Only from the property owner by contract",
             "On the stock exchange, like a share"
           ],
           "correctIndex": 3,
@@ -685,10 +685,10 @@
         {
           "question": "What can lower REIT unit prices?",
           "options": [
-            "Higher rents with long contracts",
+            "Rising occupancy or falling interest rates",
             "Falling occupancy or rising interest rates",
-            "More tenants paying rent on time",
-            "A guaranteed payout each month"
+            "Longer leases with higher rent every year",
+            "New tenants paying more for the same space"
           ],
           "correctIndex": 1,
           "explanation": "Weaker rent income or higher rates can pull prices down."
@@ -704,10 +704,10 @@
         {
           "question": "What is the main job of safety assets in a mix?",
           "options": [
-            "To avoid paying any tax at all",
+            "To earn the highest return when markets are rising",
             "To steady the ride and protect near-term goals",
-            "To replace all growth assets",
-            "To guarantee the highest return"
+            "To remove the need to review the mix each year",
+            "To let you avoid paying tax on growth assets"
           ],
           "correctIndex": 1,
           "explanation": "Safety assets add steadiness, while growth assets add long-term growth."

@@ -275,9 +275,9 @@
           "question": "Does good news guarantee a price rise?",
           "options": [
             "No, the reaction can be smaller or even the opposite",
-            "Yes, because public demand goes up",
-            "Yes, since markets always reward it",
-            "Yes, because company value doubles"
+            "Yes, because buyers always rush in when news is positive",
+            "Yes, but only when the news is announced during market hours",
+            "Yes, as the exchange raises the price after good news"
           ],
           "correctIndex": 0,
           "explanation": "Prices may already expect the news."
@@ -641,10 +641,10 @@
         {
           "question": "What is the main purpose of a trade journal?",
           "options": [
-            "To calculate daily profits",
-            "To display daily portfolio",
+            "To predict which share will rise next",
+            "To keep a record of tips from other traders",
             "To spot repeated mistakes and strengths",
-            "To confirm monthly budgets"
+            "To show your trading profits to a tax officer"
           ],
           "correctIndex": 2,
           "explanation": "Patterns show up when you write things down."

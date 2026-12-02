@@ -148,9 +148,9 @@
         {
           "question": "What is the illusion of control?",
           "options": [
-            "Knowing every detail of a company's data",
-            "Predicting exact market trends in advance",
-            "Managing your portfolio with zero fees",
+            "Believing a company's management controls its share price",
+            "Believing a stop-loss gives you control over the market",
+            "Believing the exchange decides which share rises next",
             "Feeling you control an outcome that is largely random"
           ],
           "correctIndex": 3,
@@ -389,10 +389,10 @@
         {
           "question": "What is mental accounting?",
           "options": [
-            "An advanced high school accounting class",
+            "Keeping a written record of every rupee earned and spent",
             "Treating money differently depending on its source or label",
-            "A specialized type of income tax payment",
-            "A monthly portfolio report from a broker"
+            "Calculating returns in your head instead of using a calculator",
+            "Dividing a portfolio into equal parts across many assets"
           ],
           "correctIndex": 1,
           "explanation": "Mental accounting treats equal money unequally."
@@ -642,9 +642,9 @@
           "question": "What is precommitment?",
           "options": [
             "Deciding in advance, while calm, what you will do later",
-            "Changing your strategy during a panic",
-            "Waiting for the market trend to reverse",
-            "Selling your holdings at a steep loss"
+            "Promising your broker that you will invest every month",
+            "Buying a share before the market opens to avoid a rush",
+            "Reviewing your choices after the market closes each day"
           ],
           "correctIndex": 0,
           "explanation": "Precommitment sets the rule before emotions arrive."
@@ -663,10 +663,10 @@
         {
           "question": "Why can checking your portfolio less often help?",
           "options": [
-            "Prices stop moving",
+            "It makes prices move more slowly, so there are fewer losses to worry about",
             "It shows fewer red days and less pain, so fewer panic decisions",
-            "It removes risk",
-            "Brokers require it"
+            "It lowers the risk of your holdings, so fewer stop-losses are triggered",
+            "It lets brokers execute orders at better prices, so returns improve automatically"
           ],
           "correctIndex": 1,
           "explanation": "Frequent checks expose you to more noise and fear."
@@ -704,10 +704,10 @@
         {
           "question": "What is the purpose of the mind checklist?",
           "options": [
-            "To automate your portfolio and eliminate all trading fees",
+            "To predict how the market will move by reading your own mood each morning",
             "To slow you down and check your feelings, sources and plan before acting",
-            "To maximize your leverage and increase daily investment returns",
-            "To bypass market analysis and secure immediate financial gains"
+            "To make your decisions faster by removing doubts about the share you choose",
+            "To record the profits you made so you can compare them with friends"
           ],
           "correctIndex": 1,
           "explanation": "The checklist adds a pause and a structure to decisions."
@@ -748,9 +748,9 @@
         {
           "question": "Does any checklist guarantee profits?",
           "options": [
-            "Yes, provided you diversify across ten different global markets",
-            "Yes, because structured systems eliminate unexpected market losses",
-            "Yes, as long as you maintain positions for at least five years",
+            "Yes, a checklist with ten or more items removes the risk of a loss, so no help is needed",
+            "Yes, for students who follow it strictly, so a guardian's help is not required",
+            "No, but a checklist cuts risk to zero in rising markets, so a simulator is optional",
             "No, risk always remains, so practise on a simulator and involve a parent or guardian"
           ],
           "correctIndex": 3,

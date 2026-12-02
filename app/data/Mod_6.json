@@ -86,7 +86,7 @@
       "quiz": [
         {
           "question": "Why do analysts use ratios instead of raw numbers?",
-          "options": ["Ratios eliminate all potential market risk", "Ratios allow fair comparison between firms of different sizes", "Absolute financial metrics are banned by law", "Ratios apply exclusively to lending banks"],
+          "options": ["Ratios show the exact future price of the share each year", "Ratios allow fair comparison between firms of different sizes", "Raw numbers are hidden by companies, so only ratios are published", "Ratios remove the risk of a loss when firms are compared"],
           "correctIndex": 1,
           "explanation": "Dividing one number by another makes companies of different sizes comparable."
         },
@@ -294,7 +294,7 @@
         },
         {
           "question": "Is a moat permanent?",
-          "options": ["No, market trends have no effect", "Yes, once a brand is well known", "Yes, if annual sales keep rising", "No, new technology or rules can weaken it"],
+          "options": ["Yes, once a firm becomes the market leader", "Yes, since customers never switch from big brands", "No, but only a change of CEO can weaken it", "No, new technology or rules can weaken it"],
           "correctIndex": 3,
           "explanation": "Advantages can erode over time, so they need to be rechecked."
         },
@@ -338,7 +338,7 @@
         },
         {
           "question": "Why can a high pledged share be a risk?",
-          "options": ["The lender may sell shares if the price falls a lot, adding pressure", "The total debt is erased automatically by the broker", "The management team receives a mandatory bonus payment", "The business becomes entirely immune to market drops"],
+          "options": ["The lender may sell shares if the price falls a lot, adding pressure", "The company must repay all its debt at once if the shares are pledged", "The promoters lose their voting rights as soon as the shares are pledged", "The exchange stops trading in the share until the pledge is cancelled"],
           "correctIndex": 0,
           "explanation": "Forced selling by lenders can push the price down further."
         }
@@ -358,7 +358,7 @@
         },
         {
           "question": "Which combination is a stronger warning sign?",
-          "options": ["Revenue staying flat while production costs increase", "Assets expanding quickly while total liabilities drop", "Dividends growing steadily alongside steady sales", "Profit rising for years while operating cash flow keeps falling"],
+          "options": ["Profit falling for years while operating cash flow keeps rising", "Revenue and profit both growing while debt stays unchanged", "Sales growing slowly while profit and cash flow grow together", "Profit rising for years while operating cash flow keeps falling"],
           "correctIndex": 3,
           "explanation": "A growing gap between profit and cash is worth investigating."
         },
@@ -370,7 +370,7 @@
         },
         {
           "question": "What are related-party transactions?",
-          "options": ["Routine purchases made by everyday retail consumers", "Standard dividend payments distributed to shareholders", "Deals between the company and firms linked to its promoters or directors", "Open market trades executed by independent buyers"],
+          "options": ["Deals between a company and the government departments that regulate its industry", "Trades of the company's shares between two investors who are also friends", "Deals between the company and firms linked to its promoters or directors", "Deals between a company and customers who buy its products in large quantities"],
           "correctIndex": 2,
           "explanation": "They are dealings with linked parties, which need fair terms and clear disclosure."
         },
@@ -414,7 +414,7 @@
         },
         {
           "question": "Why look at several years of cash flow instead of one?",
-          "options": ["One year can be unusual and prove little", "Data from past years is deleted", "Companies only report once ever", "Historical values hold no value"],
+          "options": ["One year can be unusual and prove little", "Cash flow is reported only every few years", "Single-year figures are not allowed by regulators", "Cash flow always grows over many years"],
           "correctIndex": 0,
           "explanation": "A single year can be distorted by one-off events, so a longer view is more reliable."
         }
@@ -428,13 +428,13 @@
       "quiz": [
         {
           "question": "What is the main goal of the company checklist?",
-          "options": ["To finalize the annual budget", "To ask better questions about a company", "To automate stock transactions", "To calculate employee bonuses"],
+          "options": ["To find the exact price the share will reach", "To ask better questions about a company", "To prove that a company is safe to buy", "To pick the share with the highest dividend"],
           "correctIndex": 1,
           "explanation": "The checklist builds a fuller picture and highlights open questions."
         },
         {
           "question": "Which item belongs on the checklist?",
-          "options": ["Whether senior managers own shares", "Whether customer service is rated", "Whether profit is backed by operating cash flow", "Whether offices use renewable power"],
+          "options": ["Whether the share price rose in the last five days", "Whether the company has the most followers on social media", "Whether profit is backed by operating cash flow", "Whether the headquarters are in a large, famous city"],
           "correctIndex": 2,
           "explanation": "Checking that profit is backed by cash is a core part of company analysis."
         },
@@ -446,7 +446,7 @@
         },
         {
           "question": "Why is comparing firms from very different industries risky?",
-          "options": ["Their ratios often mean different things", "Their revenue sources overlap", "Their customer bases are equal", "Their management styles clash"],
+          "options": ["Their ratios often mean different things", "Their accounts are filed in different years", "Their shares trade on different exchanges", "Their ratios are published in different formats"],
           "correctIndex": 0,
           "explanation": "Normal margins and debt levels differ a lot between industries."
         },

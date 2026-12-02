@@ -55,9 +55,9 @@
         {
           "question": "Are tax rules fixed forever?",
           "options": [
-            "Yes, they remain the same yearly",
-            "No, governments never alter laws",
-            "Yes, they are locked by the bank",
+            "Yes, they are fixed by law once announced",
+            "No, but they change only once every ten years",
+            "Yes, so old rules always apply to new gains",
             "No, they change, so check the latest rules"
           ],
           "correctIndex": 3,
@@ -401,9 +401,9 @@
           "question": "How is a minor's investment income generally taxed?",
           "options": [
             "It is added to the higher-earning parent's income",
-            "It is assessed under the child's own PAN",
-            "It is exempt from tax until adulthood",
-            "It is divided equally among relatives"
+            "It is added to the lower-earning parent's income",
+            "It is taxed at a special flat rate for children only",
+            "It is not taxed until the child turns eighteen"
           ],
           "correctIndex": 0,
           "explanation": "This is the clubbing of income rule."
@@ -748,9 +748,9 @@
         {
           "question": "Does any plan guarantee profit?",
           "options": [
-            "Yes, guaranteed returns exist when trading blue-chip stocks",
-            "Yes, expert brokers ensure profit if you follow their tips",
-            "Yes, automated trading bots eliminate all market risk daily",
+            "Yes, a plan with strict stop-losses prevents losses, so a guardian is not needed",
+            "Yes, a plan reviewed by a broker is guaranteed, so a simulator is a waste of time",
+            "No, but only for beginners, so experienced traders can skip the simulator",
             "No, risk remains, so practise on a simulator and involve a parent or guardian"
           ],
           "correctIndex": 3,

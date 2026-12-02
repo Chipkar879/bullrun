@@ -233,9 +233,9 @@
         {
           "question": "Does a futures price above spot mean the market expects a rise?",
           "options": [
-            "Yes, it measures future demand",
-            "Yes, it proves strong growth",
-            "Yes, it guarantees high returns",
+            "Yes, it shows traders expect a sharp rise",
+            "Yes, it is a forecast made by the exchange",
+            "Yes, it proves the spot price will catch up",
             "No, it mostly reflects the cost of carry"
           ],
           "correctIndex": 3,
@@ -275,9 +275,9 @@
           "question": "What does a put option give the buyer?",
           "options": [
             "The right to sell at the strike price",
-            "The duty to buy at the strike",
-            "The right to hold for free",
-            "The option to claim a refund"
+            "The right to buy at the strike price",
+            "The duty to sell at the strike price",
+            "The right to sell at any price you like"
           ],
           "correctIndex": 0,
           "explanation": "A put gives the right to sell at the strike."

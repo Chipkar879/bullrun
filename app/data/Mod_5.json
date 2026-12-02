@@ -10,7 +10,7 @@
       "quiz": [
         {
           "question": "What does GDP measure?",
-          "options": ["The total value of physical currency in circulation nationwide", "The total value of goods and services produced in a country in a period", "The aggregate profit of all listed corporations over a year", "The total tax revenue collected by the government annually"],
+          "options": ["The total value of all goods and services a country exports to the world", "The total value of goods and services produced in a country in a period", "The total money earned by every company listed on the country's exchanges", "The total value of money, savings and deposits held by the country's people"],
           "correctIndex": 1,
           "explanation": "GDP adds up the value of everything a country produces in a period."
         },
@@ -34,7 +34,7 @@
         },
         {
           "question": "What is a fiscal deficit?",
-          "options": ["When a corporation earns less profit than it projected", "When the government spends more than it earns, not counting borrowing", "When the central bank lowers interest rates on loans", "When total consumer spending drops for three months"],
+          "options": ["When the government earns more from taxes than it spends in a year", "When the government spends more than it earns, not counting borrowing", "When exports from a country are lower than the imports it buys", "When the central bank prints more notes than the economy requires"],
           "correctIndex": 1,
           "explanation": "The fiscal deficit is the gap between government spending and its income, filled by borrowing."
         }
@@ -130,7 +130,7 @@
         },
         {
           "question": "What are entry barriers?",
-          "options": ["Things that make it hard for new firms to enter an industry", "Rules that force companies to shut down operations", "Taxes applied whenever a business changes owners", "Costs required to register a brand legally abroad"],
+          "options": ["Things that make it hard for new firms to enter an industry", "Rules that stop existing firms from selling products abroad", "Fees that investors pay when they first buy a company's share", "Limits that stop customers from buying from more than one firm"],
           "correctIndex": 0,
           "explanation": "Entry barriers, like huge costs or licences, make it hard for new competitors to join."
         },
@@ -332,7 +332,7 @@
         },
         {
           "question": "Why is it risky to rely on one leading indicator alone?",
-          "options": ["It requires too much data", "It predicts the exact future", "It can give false alarms and be wrong", "It tracks inflation directly"],
+          "options": ["It is updated only once every few years", "It is set by the central bank each month", "It can give false alarms and be wrong", "It always moves in the opposite direction"],
           "correctIndex": 2,
           "explanation": "Leading signals are hints, not proof, so they can mislead."
         },

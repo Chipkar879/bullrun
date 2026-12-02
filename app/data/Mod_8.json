@@ -22,10 +22,10 @@
         {
           "question": "What does a hammer look like?",
           "options": [
-            "A thick body in the center with two equal wicks",
-            "A wide base near the bottom and a long top wick",
+            "A small body near the bottom and a long upper wick, usually after a rise",
+            "A large body with no wicks at all, usually after a sideways phase",
             "A small body near the top and a long lower wick, usually after a fall",
-            "A flat top with a tiny wick during a strong rally"
+            "A tiny body in the middle with equal wicks above and below, after a fall"
           ],
           "correctIndex": 2,
           "explanation": "A hammer has a small body and a long lower wick after a decline."
@@ -34,9 +34,9 @@
           "question": "Why do a hammer and a hanging man look the same but mean different things?",
           "options": [
             "The trend before them differs: hammer after a fall, hanging man after a rise",
-            "Only the colour differs",
-            "The company name differs",
-            "They mean the same thing"
+            "The colour of the body differs: a hammer is always green, a hanging man always red",
+            "The lower wick differs: the hammer's wick is longer than the hanging man's wick",
+            "The volume differs: a hammer needs high volume, while a hanging man needs none"
           ],
           "correctIndex": 0,
           "explanation": "Context, meaning the prior trend, decides which one it is."
@@ -55,10 +55,10 @@
         {
           "question": "What helps most before acting on a single candle?",
           "options": [
-            "Analysis of the prior year earnings report and debt",
-            "Evaluation of the total market capital and assets",
+            "The colour of the candle, the time of day and its body size",
+            "The opinion of other traders and the latest news headlines",
             "Confirmation from the next candle, a nearby level and volume",
-            "Review of the recent dividend payout and history"
+            "The company's last results, debt level and dividend history"
           ],
           "correctIndex": 2,
           "explanation": "Confirmation and context make a single candle more reliable."
@@ -74,9 +74,9 @@
         {
           "question": "What is a bullish engulfing pattern?",
           "options": [
-            "A red candle whose body fully covers a green body",
-            "A single doji candle that opens above the average",
-            "A tiny green candle trapped inside a large volume",
+            "A red candle whose body fully covers the previous green body, after a rise",
+            "A green candle that opens and closes inside the previous red body, after a fall",
+            "A tall green candle that closes above the previous high, after a long sideways phase",
             "A green candle whose body fully covers the previous red body, after a fall"
           ],
           "correctIndex": 3,
@@ -118,10 +118,10 @@
         {
           "question": "What makes an engulfing pattern more convincing?",
           "options": [
-            "It appears at random",
+            "It appears in the middle of a range with average volume",
             "It appears near a support level and on higher volume",
-            "It has very low volume",
-            "It appears with no prior trend"
+            "It appears after a gap and on lower volume than usual",
+            "It appears on a very small candle near the day's close"
           ],
           "correctIndex": 1,
           "explanation": "Location and volume add weight to the signal."
@@ -181,10 +181,10 @@
         {
           "question": "Why use Fibonacci levels together with other tools?",
           "options": [
-            "Fibonacci is illegal alone",
-            "They replace stop-losses",
+            "Fibonacci levels are accurate only on weekly charts, so daily charts need other tools",
+            "Fibonacci levels were designed for bonds, so on shares they need help from other tools",
             "With many levels on a chart, price often touches one by chance, so confirmation matters",
-            "They always fail"
+            "Price reverses at every Fibonacci level, so other tools are needed to choose which one to trade"
           ],
           "correctIndex": 2,
           "explanation": "Confirmation from candles, volume and other levels improves the reading."
@@ -200,10 +200,10 @@
         {
           "question": "What is a gap up?",
           "options": [
-            "Price opens below the previous low",
+            "Price opens below the previous day's low, leaving empty space",
             "Price opens above the previous day's high, leaving empty space",
-            "A dividend is paid",
-            "The exchange is closed"
+            "Price closes at its high of the day with very large volume",
+            "Price opens at the previous close but rises sharply by evening"
           ],
           "correctIndex": 1,
           "explanation": "A gap up is an opening above the prior high."
@@ -244,10 +244,10 @@
         {
           "question": "Why be careful about buying in the first minutes after a gap?",
           "options": [
-            "Orders are banned",
+            "Orders placed in the opening minutes are executed at the previous day's close price",
             "Opening minutes are often volatile and the move can reverse quickly",
-            "Trading costs nothing then",
-            "Volume is always zero"
+            "Brokers charge double fees for trades placed in the first few minutes of the day",
+            "Prices cannot move more than 1% in the opening minutes, so profits are limited"
           ],
           "correctIndex": 1,
           "explanation": "Early moves can be sharp and can reverse."
@@ -285,10 +285,10 @@
         {
           "question": "What is a retest?",
           "options": [
-            "Price bounces off an unknown moving average indicator line",
+            "Price repeats the same candle pattern twice to check whether a trend is still intact",
             "Price returns to the broken level to see whether old resistance now acts as support",
-            "Volume spikes heavily before a major quarterly earnings report",
-            "Traders sell off shares rapidly following a sudden market crash"
+            "Volume returns to its earlier level to show whether the breakout was supported by buyers",
+            "A trader re-enters a position after a stop-loss to check whether the old trend resumes"
           ],
           "correctIndex": 1,
           "explanation": "A retest checks the broken level from the other side."
@@ -704,10 +704,10 @@
         {
           "question": "What is the purpose of the technical checklist?",
           "options": [
-            "Predict exact prices",
+            "Predict the exact closing price of a share using one indicator and a fixed formula",
             "Combine trend, levels, patterns, volume, market context and a risk plan into one decision",
-            "Guarantee profit",
-            "Replace stop-losses"
+            "Guarantee that every trade is a profit once all the boxes on the list are ticked",
+            "Remove the need for stop-losses by showing in advance when a trade will fail"
           ],
           "correctIndex": 1,
           "explanation": "The checklist brings all the clues and the risk plan together."
@@ -748,10 +748,10 @@
         {
           "question": "Does any checklist guarantee profits?",
           "options": [
-            "Yes, if followed daily",
+            "Yes, a complete checklist removes risk, so a parent or guardian is no longer needed",
             "No, risk always remains, so practise on a simulator and involve a parent or guardian",
-            "Yes, for large companies",
-            "Yes, with enough indicators"
+            "Yes, when every step is followed carefully, so a simulator is only for beginners",
+            "No, but only small companies carry risk, so a simulator is needed just for those shares"
           ],
           "correctIndex": 1,
           "explanation": "No method removes risk."

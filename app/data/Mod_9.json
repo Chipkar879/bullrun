@@ -244,10 +244,10 @@
         {
           "question": "What often happens to correlations in a sharp market crash?",
           "options": [
-            "They fall to zero",
-            "They always turn negative",
+            "They tend to drop as each asset moves on its own",
+            "They tend to stay the same as in calm markets",
             "They tend to rise as many things fall together",
-            "They vanish"
+            "They tend to switch sign, as gains and losses cancel out"
           ],
           "correctIndex": 2,
           "explanation": "In a crash, many assets fall at once."
@@ -307,9 +307,9 @@
         {
           "question": "Why risk only a small percentage per trade?",
           "options": [
-            "It maximizes daily returns",
-            "It secures instant wealth",
-            "It prevents trading fees",
+            "It makes sure most trades will win",
+            "It cuts the brokerage on each trade",
+            "It removes the need for a stop-loss",
             "It helps you survive losing streaks"
           ],
           "correctIndex": 3,
@@ -326,10 +326,10 @@
         {
           "question": "What is a mutual fund?",
           "options": [
-            "A single share",
+            "A loan from a bank used to buy several shares at once",
             "A pool of many investors' money invested together",
-            "A bank loan",
-            "A tax"
+            "A single share that is split among many small investors",
+            "A tax-saving account run by the government for savers"
           ],
           "correctIndex": 1,
           "explanation": "Many investors pool money, and a manager invests it."
@@ -400,10 +400,10 @@
         {
           "question": "How is an ETF different from an index fund?",
           "options": [
-            "It holds no shares",
+            "It is bought only from the fund house",
             "It trades on the exchange like a share",
-            "It is free of cost",
-            "It has no index"
+            "It is priced once a day after the market closes",
+            "It guarantees the return of the index"
           ],
           "correctIndex": 1,
           "explanation": "An ETF is bought and sold on the exchange during market hours."
@@ -578,10 +578,10 @@
         {
           "question": "What is rebalancing?",
           "options": [
-            "Buying only winners",
-            "Selling everything",
+            "Moving all savings into the best-performing share",
+            "Selling every holding to start again with cash",
             "Bringing portfolio weights back to the target",
-            "Changing your broker"
+            "Switching to a different broker to lower the fees"
           ],
           "correctIndex": 2,
           "explanation": "It resets the mix to the plan."
@@ -622,10 +622,10 @@
         {
           "question": "Why watch costs when rebalancing?",
           "options": [
-            "Selling is always free",
-            "Costs vanish after a year",
+            "Buying costs a fee but selling is free, so rebalancing is done only by selling",
+            "SEBI fixes the costs of every rebalance, so there is no way to reduce them",
             "Selling can trigger charges and taxes, so new money is often used first",
-            "Rebalancing is banned"
+            "Rebalancing fees are refunded after one year, so costs matter only at the start"
           ],
           "correctIndex": 2,
           "explanation": "Charges and taxes can reduce the benefit."
@@ -642,9 +642,9 @@
           "question": "What does CAGR show?",
           "options": [
             "The steady yearly growth rate that gives the same result",
-            "The absolute peak value reached by shares",
-            "The total dividend paid out to investors",
-            "The annual inflation adjusted earnings"
+            "The highest yearly return an investment has ever given",
+            "The simple average of the yearly returns, without compounding",
+            "The total gain made by an investment over its whole life"
           ],
           "correctIndex": 0,
           "explanation": "CAGR smooths growth into a single yearly rate."
@@ -737,9 +737,9 @@
         {
           "question": "Which belongs in a portfolio plan?",
           "options": [
-            "A forecast of upcoming market trends",
-            "An official registration certificate",
-            "A list of recommended stock picks",
+            "Exact price forecasts, hot share tips and a sure profit date",
+            "Share tips, daily price targets and the names of brokers",
+            "Past returns, friends' opinions and a list of popular shares",
             "Goal, horizon, allocation, limits and review dates"
           ],
           "correctIndex": 3,
@@ -748,10 +748,10 @@
         {
           "question": "Does any plan guarantee profits?",
           "options": [
-            "Yes, if you follow it for a year",
+            "Yes, a written plan with limits removes risk, so a guardian's help is not needed",
             "No, risk always remains, so practise on a simulator and involve a parent or guardian",
-            "Yes, if you diversify",
-            "Yes, if costs are low"
+            "Yes, if the plan is reviewed every month, so practice on a simulator can be skipped",
+            "No, but risk exists only for beginners, so experienced investors need no simulator"
           ],
           "correctIndex": 1,
           "explanation": "No method removes risk."

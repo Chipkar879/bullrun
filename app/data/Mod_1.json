@@ -234,9 +234,9 @@
           "question": "Opportunity cost is:",
           "options": [
             "What you give up when you choose one option over another",
-            "The financial cost of purchasing a single asset",
-            "Total profit generated from a business venture",
-            "The hidden tax paid on everyday retail purchases"
+            "The fee you pay to open an account to buy an asset",
+            "The profit you earn when you choose the best option",
+            "The total price you pay for an asset including all taxes"
           ],
           "correctIndex": 0,
           "explanation": "Choosing one thing means not choosing another. The lost alternative is the opportunity cost."
@@ -263,10 +263,10 @@
         {
           "question": "What is compounding?",
           "options": [
-            "Paying off your debt using a fixed monthly rate",
-            "Transferring funds between different accounts daily",
+            "Adding a fixed amount to your savings every month without fail",
+            "Earning the same interest on only your original money each year",
             "Earning returns on your original money and on your earlier returns",
-            "Borrowing extra cash from a commercial lender"
+            "Spreading your money over many assets to lower the overall risk"
           ],
           "correctIndex": 2,
           "explanation": "Compounding means returns themselves start earning returns."
@@ -296,10 +296,10 @@
         {
           "question": "Why is compounding compared to a snowball?",
           "options": [
-            "Wealth accumulates at a completely constant rate",
-            "Investments lose value faster during cold months",
+            "Growth is fastest at the start and slows as the sum grows",
+            "Growth stays the same each year however big the amount becomes",
             "Growth starts slow and speeds up as the amount gets bigger",
-            "Money freezes when market conditions turn negative"
+            "Growth depends on the season in which you started investing"
           ],
           "correctIndex": 2,
           "explanation": "As the amount grows, each period's growth is bigger than the one before."
@@ -389,10 +389,10 @@
         {
           "question": "What is an asset class?",
           "options": [
-            "A legal contract signed by two business partners",
+            "A group of investors who hold the same number of shares",
             "A group of investments that share similar characteristics",
-            "The total value of all personal wealth combined",
-            "An official license required to trade securities"
+            "A level of risk assigned to you based on your age",
+            "A list of assets arranged by price from low to high"
           ],
           "correctIndex": 1,
           "explanation": "Asset classes group similar investments together, like equity or debt."
@@ -452,9 +452,9 @@
         {
           "question": "What is return?",
           "options": [
-            "The total amount deposited into an account daily",
-            "A mandatory government tax applied to investments",
-            "The current market price of a single commodity",
+            "The money you get back when you sell an asset, ignoring what you paid",
+            "The extra interest a bank adds to your account every single month",
+            "The fee a broker charges you for each completed buy or sell trade",
             "Money gained or lost over a period, usually shown as a percentage"
           ],
           "correctIndex": 3,
@@ -474,10 +474,10 @@
         {
           "question": "Which statement is correct?",
           "options": [
-            "Higher risk always gives higher returns",
+            "Higher risk always gives higher returns, so risky shares are the best choice for goals",
             "Higher potential returns generally come with higher risk, but there is no guarantee",
-            "Low risk always gives high returns",
-            "Risk and return are unrelated"
+            "Low-risk investments give high returns over a long time if you wait long enough",
+            "Risk and return are unrelated, so the safest choice is whatever shows the best past gain"
           ],
           "correctIndex": 1,
           "explanation": "Risk and return usually go together, but taking more risk never guarantees more return."
@@ -559,10 +559,10 @@
         {
           "question": "Aarav needs money soon, while Ishaan has a longer goal. Which statement is correct?",
           "options": [
-            "Aarav is always correct because quick cash matters most",
-            "Ishaan is always correct because time cures every risk",
+            "Aarav should take the most risk, because he needs the money back quickly",
+            "Ishaan should avoid all risk, because a longer goal needs the safest option",
             "Neither is automatically right; it depends on goals, time and comfort",
-            "Everyone should share identical approaches to investment"
+            "Both should choose the same investments, because their goals are both important"
           ],
           "correctIndex": 2,
           "explanation": "Risk appetite is personal and depends on goals, time horizon and ability to bear risk."
@@ -622,9 +622,9 @@
         {
           "question": "What does prioritising goals mean?",
           "options": [
-            "Treating every financial target with identical priority",
-            "Postponing major decisions until your income increases",
-            "Focusing strictly on fun activities before obligations",
+            "Setting as many goals as you can and working on all of them at once",
+            "Choosing the goals that cost the least and dropping all the others",
+            "Writing your goals down once and not changing them for many years",
             "Deciding which goals are more important or urgent and doing them first"
           ],
           "correctIndex": 3,
@@ -715,10 +715,10 @@
         {
           "question": "A post promises 'guaranteed to double your money in 6 months'. What should you do?",
           "options": [
-            "Invest your weekly allowance right away to catch it",
+            "Join quickly, since good offers like this are usually available for a limited time",
             "Be careful, since very high guaranteed returns are a warning sign",
-            "Ignore the offer completely as investments never grow",
-            "Borrow money from family to fund the deal quickly"
+            "Trust it if many people have liked the post, since they would not all be wrong",
+            "Share it with friends, since a high return is good news for everyone"
           ],
           "correctIndex": 1,
           "explanation": "Real investments carry risk. Guaranteed very high returns are a classic warning sign."
@@ -737,9 +737,9 @@
         {
           "question": "Which best sums up this module?",
           "options": [
-            "Focus exclusively on short-term spending and daily fun",
-            "Keep all savings in cash to avoid any market changes",
-            "Select popular trending assets recommended on videos",
+            "Pick the highest return you can find and ignore time and risk",
+            "Copy the most popular investment of the year and hold it forever",
+            "Wait until you have a large sum before you think about goals",
             "Set clear goals and match them with time, risk and your comfort"
           ],
           "correctIndex": 3,
@@ -749,9 +749,9 @@
           "question": "Which lesson explains why starting late can be costly?",
           "options": [
             "Compounding gives early starters more time for growth",
-            "Dividends increase faster for older investors",
-            "Markets peak predictably after short periods",
-            "Taxes decrease when you invest later in life"
+            "Tax rules give early starters a lower rate than late ones",
+            "Brokers give early starters lower charges than late starters",
+            "Inflation affects only people who start investing late"
           ],
           "correctIndex": 0,
           "explanation": "Because compounding builds on itself, more years mean more growth."

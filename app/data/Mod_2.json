@@ -337,9 +337,9 @@
         {
           "question": "A stock split mainly changes:",
           "options": [
-            "The overall market capitalization",
-            "The annual dividend distribution",
-            "The corporate voting structures",
+            "The total value of the company and its profit",
+            "The dividend paid and the company's total debt",
+            "The ownership share and the value of your holding",
             "The number of shares and the price per share"
           ],
           "correctIndex": 3,
@@ -422,10 +422,10 @@
         {
           "question": "What does 'price discovery' mean?",
           "options": [
-            "The exchange determines the final value daily",
-            "Auditors calculate the exact corporate valuation",
+            "The exchange sets each share's price once a day by a formula",
+            "Auditors find a share's true price by checking its accounts",
             "Buyers and sellers together reveal a share's current price",
-            "Management establishes the official market rate"
+            "The company announces the price at which its shares will trade"
           ],
           "correctIndex": 2,
           "explanation": "Continuous trading shows what the market thinks a share is worth."
@@ -463,10 +463,10 @@
         {
           "question": "What does a broker do?",
           "options": [
-            "Determines the daily market index",
+            "Decides the price at which each share is listed",
             "Places your buy and sell orders on the exchange",
-            "Regulates corporate governance rules",
-            "Underwrites initial public offerings"
+            "Checks the accounts of companies before they list",
+            "Issues new shares when a company raises money"
           ],
           "correctIndex": 1,
           "explanation": "A broker is an intermediary who executes your orders."
@@ -497,9 +497,9 @@
           "question": "What are mutual funds?",
           "options": [
             "Pools of many investors' money managed by professionals",
-            "Loans from banks",
-            "Government stamps",
-            "A type of broker"
+            "Bank loans given to investors who want to buy shares in bulk",
+            "Government certificates that guarantee a fixed yearly return",
+            "Private accounts where a broker trades shares for one single client"
           ],
           "correctIndex": 0,
           "explanation": "Mutual funds pool money and invest it through fund managers."
@@ -663,10 +663,10 @@
         {
           "question": "What is a penny stock?",
           "options": [
-            "A digital currency backed by physical precious metals",
+            "A share of a large, well-known company that pays a tiny dividend",
             "A very low-priced share, often of a tiny, thinly traded company",
-            "A corporate bond offering fixed quarterly dividends",
-            "A mutual fund holding only technology sector firms"
+            "A share that costs exactly one rupee on the day of listing",
+            "A share that trades only on a foreign exchange at low prices"
           ],
           "correctIndex": 1,
           "explanation": "Penny stocks are low-priced, risky and often thinly traded."
