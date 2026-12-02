@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
 
 const ALLOWED_ROLES = ['personal', 'student', 'teacher'];
+const TERMS_VERSION = '2026-12';
 
 function bad(message, status = 400) {
   return NextResponse.json({ error: message }, { status });
@@ -39,8 +40,10 @@ export async function POST(request) {
     const schoolCode = typeof body.schoolCode === 'string' ? body.schoolCode.trim().toUpperCase() : '';
     const specificClassId = null; // placement is decided by school invites, not by the student
     const documentUrl = typeof body.documentUrl === 'string' ? body.documentUrl.trim() : '';
+    const acceptedTerms = body.acceptedTerms === true;
 
     if (!ALLOWED_ROLES.includes(role)) return bad('Invalid account type.');
+    if (!acceptedTerms) return bad('Please accept the Terms and Privacy Policy to continue.');
     if (!name || name.length > 80) return bad('Please enter your name.');
     if (!email || email.length > 254 || !email.includes('@')) return bad('Please enter a valid email address.');
     if (password.length < 6 || password.length > 72) return bad('Password must be 6 to 72 characters.');
@@ -137,6 +140,10 @@ export async function POST(request) {
       await admin.auth.admin.deleteUser(userId);
       return bad('Could not finish creating your account. Please try again.', 500);
     }
+
+    // Record consent. Kept separate so signup still works even if the columns are not added yet.
+    const { error: consentError } = await admin.from('profiles').update({ terms_accepted_at: new Date().toISOString(), terms_version: TERMS_VERSION }).eq('id', userId);
+    if (consentError) console.error('Signup: could not record consent', consentError);
 
     return NextResponse.json({ success: true, user: userId });
   } catch (error) {

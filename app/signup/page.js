@@ -95,6 +95,7 @@ function SignupForm() {
   const [availableClasses, setAvailableClasses] = useState([]);
   const [formData, setFormData] = useState({ name: '', email: '', password: '', schoolCode: '', specificClassId: '' });
   const [status, setStatus] = useState({ loading: false, message: '', success: false });
+  const [agreed, setAgreed] = useState(false);
 
   // Robot Interactive States
   const [mood, setMood] = useState('idle');
@@ -279,7 +280,8 @@ function SignupForm() {
             role: accountType,
             schoolCode: accountType === 'personal' ? '' : formData.schoolCode.toUpperCase(),
             specificClassId: accountType === 'student' ? (formData.specificClassId || null) : null,
-            documentUrl: uploadedUrl
+            documentUrl: uploadedUrl,
+            acceptedTerms: agreed
           }),
         });
         
@@ -581,9 +583,18 @@ function SignupForm() {
                 </p>
               )}
 
+              {!isLogin && (
+                <label className="flex items-start gap-3 text-xs sm:text-sm text-slate-300 leading-relaxed cursor-pointer font-sans">
+                  <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-lime-400" />
+                  <span>
+                    I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-bull-lime font-bold hover:underline">Terms</a> and the <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bull-lime font-bold hover:underline">Privacy Policy</a>. If I am under 18, my parent or guardian knows I am using Bull Run and is happy for me to use it.
+                  </span>
+                </label>
+              )}
+
               <button 
                 type="submit" 
-                disabled={status.loading} 
+                disabled={status.loading || (!isLogin && !agreed)} 
                 onMouseEnter={() => { setMood('excited'); say("Ready to initialize execution?"); }}
                 onMouseLeave={() => setMood('idle')}
                 className="w-full py-4 bg-bull-lime hover:bg-bull-lime-light text-bull-ink font-black rounded-xl text-sm transition-all disabled:opacity-50 shadow-md uppercase tracking-wider cursor-pointer font-mono"
