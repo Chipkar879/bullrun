@@ -559,11 +559,12 @@ function SignupForm() {
         {/* LEFT: HERO + ROBOT (desktop only) */}
         <div className="hidden lg:flex flex-col items-center justify-center gap-5 min-w-0">
           <Hero isLogin={isLogin} />
-          {robot}
+          
         </div>
 
         {/* RIGHT: FORM CARD */}
         <div className="w-full max-w-md mx-auto">
+          <div className="hidden lg:flex justify-center -mb-5 relative z-30">{robot}</div>
           <div className="lg:hidden text-center mb-3">
             <h2 className="text-2xl font-black text-white">
               {isLogin ? <>Markets are open. <span className="bx-text">Get back in.</span></> : <>Trade like a pro. <span className="bx-text">Risk ₹0.</span></>}
