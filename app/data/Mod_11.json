@@ -55,10 +55,10 @@
         {
           "question": "What is a good first defence against a bias?",
           "options": [
-            "Pretend you have none",
+            "Trust your gut and trade on impulse",
             "Name it and write rules in advance",
-            "Check prices every minute",
-            "Follow the crowd"
+            "Switch assets every single morning",
+            "Copy what famous investors are doing"
           ],
           "correctIndex": 1,
           "explanation": "Spotting the bias and having a rule gives you time to think."
@@ -74,10 +74,10 @@
         {
           "question": "What is loss aversion?",
           "options": [
-            "Liking to lose money",
+            "Spending money faster than you earn",
             "Losses feeling stronger than equal gains",
-            "Never taking a loss",
-            "Avoiding all shares"
+            "Forgetting your account passwords often",
+            "Failing to make a profit all season"
           ],
           "correctIndex": 1,
           "explanation": "A loss hurts more than an equal gain pleases."
@@ -148,9 +148,9 @@
         {
           "question": "What is the illusion of control?",
           "options": [
-            "Seeing a chart clearly",
-            "A broker's order type",
-            "A type of tax",
+            "Knowing every detail of a company's data",
+            "Predicting exact market trends in advance",
+            "Managing your portfolio with zero fees",
             "Feeling you control an outcome that is largely random"
           ],
           "correctIndex": 3,
@@ -263,10 +263,10 @@
         {
           "question": "What is anchoring?",
           "options": [
-            "Buying a boat",
+            "Focusing on the highest daily yield",
             "Sticking to the first number you saw",
-            "A type of loan",
-            "Selling at the open"
+            "Holding cash instead of buying stock",
+            "Waiting for the market to open daily"
           ],
           "correctIndex": 1,
           "explanation": "The mind clings to an early number such as a purchase price."
@@ -642,9 +642,9 @@
           "question": "What is precommitment?",
           "options": [
             "Deciding in advance, while calm, what you will do later",
-            "Buying on impulse",
-            "Skipping rules",
-            "Copying a friend"
+            "Changing your strategy during a panic",
+            "Waiting for the market trend to reverse",
+            "Selling your holdings at a steep loss"
           ],
           "correctIndex": 0,
           "explanation": "Precommitment sets the rule before emotions arrive."
@@ -704,10 +704,10 @@
         {
           "question": "What is the purpose of the mind checklist?",
           "options": [
-            "To guarantee profit",
+            "To automate your portfolio and eliminate all trading fees",
             "To slow you down and check your feelings, sources and plan before acting",
-            "To replace research",
-            "To predict prices"
+            "To maximize your leverage and increase daily investment returns",
+            "To bypass market analysis and secure immediate financial gains"
           ],
           "correctIndex": 1,
           "explanation": "The checklist adds a pause and a structure to decisions."
@@ -726,9 +726,9 @@
         {
           "question": "Why add a feeling column to your journal?",
           "options": [
-            "To show off",
-            "To replace numbers",
-            "To remove risk",
+            "To calculate exact tax obligations on your realized capital",
+            "To determine the precise mathematical value of every asset",
+            "To establish permanent ownership rights over digital shares",
             "To see which emotions lead to your best and worst trades"
           ],
           "correctIndex": 3,
@@ -748,9 +748,9 @@
         {
           "question": "Does any checklist guarantee profits?",
           "options": [
-            "Yes, if used daily",
-            "Yes, for planned trades",
-            "Yes, for long-term investors",
+            "Yes, provided you diversify across ten different global markets",
+            "Yes, because structured systems eliminate unexpected market losses",
+            "Yes, as long as you maintain positions for at least five years",
             "No, risk always remains, so practise on a simulator and involve a parent or guardian"
           ],
           "correctIndex": 3,

@@ -55,10 +55,10 @@
         {
           "question": "Which statement is true?",
           "options": [
-            "Funds guarantee a profit",
+            "Direct stocks generate higher interest than funds",
             "Both funds and direct stocks can lose value",
-            "Direct stocks are always safer than funds",
-            "Funds remove all market risk"
+            "Funds always outperform individual company shares",
+            "Direct stocks provide complete protection from loss"
           ],
           "correctIndex": 1,
           "explanation": "Spreading money out lowers single-company risk, but no market investment is risk free."
@@ -611,10 +611,10 @@
         {
           "question": "What is the main purpose of the pre-open session?",
           "options": [
-            "To close the market early",
+            "To calculate total brokerage commissions owed",
             "To collect orders so an opening price can be set",
-            "To collect broker fees",
-            "To give free tips"
+            "To allow institutional traders early access trades",
+            "To restrict daily retail trading participation"
           ],
           "correctIndex": 1,
           "explanation": "Orders gathered between roughly 9:00 and 9:15 AM help fix the opening price."
@@ -704,9 +704,9 @@
         {
           "question": "Which money is appropriate to put into the market (with a guardian's involvement)?",
           "options": [
-            "Borrowed money",
-            "Money meant for school fees",
-            "Money needed for food",
+            "Extra cash saved up from weekly pocket allowance",
+            "Money saved specifically for your college tuition",
+            "Funds set aside for monthly household expenses",
             "Only money that can be risked without hurting daily life"
           ],
           "correctIndex": 3,
@@ -716,9 +716,9 @@
           "question": "Why is borrowing money to trade dangerous?",
           "options": [
             "Debt makes losses bigger and still has to be repaid",
-            "Banks never lend",
-            "It removes all taxes",
-            "It guarantees profit"
+            "Leverage increases potential gains and eliminates risk",
+            "Interest charges accumulate daily on active positions",
+            "Brokers demand full repayment before market close"
           ],
           "correctIndex": 0,
           "explanation": "If a trade loses, the loan still has to be repaid, so the damage grows."
@@ -737,10 +737,10 @@
         {
           "question": "What is the first step before any real account is opened for a person under 18?",
           "options": [
-            "Pick a stock tip online",
+            "An adult must sign legal documents for the minor",
             "A parent or guardian takes charge and completes the process",
-            "Share the OTP with a friend",
-            "Borrow money"
+            "The minor needs approval from local authorities",
+            "A guardian provides permission for independent trades"
           ],
           "correctIndex": 1,
           "explanation": "Under 18, a parent or guardian opens and operates the accounts."
@@ -748,9 +748,9 @@
         {
           "question": "What kind of prices does the Bull Run simulator use?",
           "options": [
-            "Live NSE prices",
-            "Exact BSE closing prices",
-            "Secret broker prices",
+            "Generated live market data",
+            "Real historical exchange data",
+            "Official daily trading quotes",
             "Simulated prices made for learning"
           ],
           "correctIndex": 3,

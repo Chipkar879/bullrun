@@ -307,9 +307,9 @@
         {
           "question": "Why must option sellers be especially careful?",
           "options": [
-            "They pay the premium",
-            "They cannot lose",
-            "They have no margin",
+            "They must always hold the underlying asset in their account",
+            "They can only trade during the final hour of market close",
+            "They are required to purchase additional contracts weekly",
             "They can lose far more than the premium they received"
           ],
           "correctIndex": 3,
@@ -390,9 +390,9 @@
           "question": "What is the premium made of?",
           "options": [
             "Intrinsic value plus time value",
-            "Tax plus brokerage",
-            "Only the strike",
-            "Lot size times 2"
+            "Strike price minus brokerage",
+            "Total volume plus discount",
+            "Market price less dividend"
           ],
           "correctIndex": 0,
           "explanation": "Premium = intrinsic value + time value."
@@ -411,10 +411,10 @@
         {
           "question": "When is a call out of the money?",
           "options": [
-            "Price is above the strike",
+            "Price matches the strike",
             "Price is below the strike",
-            "Price equals expiry",
-            "Volume is high"
+            "Price is over the strike",
+            "Price doubles the strike"
           ],
           "correctIndex": 1,
           "explanation": "A call is OTM when the price is below the strike."
@@ -453,9 +453,9 @@
           "question": "What is time decay?",
           "options": [
             "The loss of an option's time value as expiry approaches",
-            "A tax on options",
-            "A rise in lot size",
-            "A longer trading day"
+            "The drop in a stock price when a company pays out dividends",
+            "The steady reduction of trading volume near the end of a session",
+            "The gradual decrease of bond yields over a long maturity period"
           ],
           "correctIndex": 0,
           "explanation": "Time value melts away as expiry nears."
@@ -463,10 +463,10 @@
         {
           "question": "What does implied volatility describe?",
           "options": [
-            "Yesterday's closing price",
-            "The strike price",
+            "The exact percentage of profit made by institutional investors",
+            "The total number of open contracts held in the entire market",
             "How much movement the option price is assuming",
-            "The broker's fee"
+            "The specific date when the derivative contract officially ends"
           ],
           "correctIndex": 2,
           "explanation": "IV shows the expected size of price swings."
@@ -497,9 +497,9 @@
           "question": "Why can options lose value right after a big event even if the price moved your way?",
           "options": [
             "Volatility falls and the premium drops",
-            "Options are banned after events",
-            "Lot size changes",
-            "Brokers charge double"
+            "Liquidity dries up and the spread widens",
+            "Volume spikes and the margin requirement grows",
+            "Interest rates rise and the dividend payout ends"
           ],
           "correctIndex": 0,
           "explanation": "Falling implied volatility can cut the premium."
@@ -515,9 +515,9 @@
         {
           "question": "What does delta show?",
           "options": [
-            "The expiry date",
-            "The lot size",
-            "The brokerage",
+            "The exact return you receive when the underlying asset expires",
+            "Total profit earned after subtracting the broker fees and taxes",
+            "Percentage chance that the option will finish in the money today",
             "About how much the option price changes per \u20b91 move in the underlying"
           ],
           "correctIndex": 3,

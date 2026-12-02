@@ -10,7 +10,7 @@
       "quiz": [
         {
           "question": "What does GDP measure?",
-          "options": ["The number of companies listed on an exchange", "The total value of goods and services produced in a country in a period", "The money held by RBI", "The price of one share"],
+          "options": ["The total value of physical currency in circulation nationwide", "The total value of goods and services produced in a country in a period", "The aggregate profit of all listed corporations over a year", "The total tax revenue collected by the government annually"],
           "correctIndex": 1,
           "explanation": "GDP adds up the value of everything a country produces in a period."
         },
@@ -28,13 +28,13 @@
         },
         {
           "question": "What usually happens to loans when RBI raises its key rate?",
-          "options": ["They become free", "They usually become cheaper", "They usually become costlier", "Nothing ever changes"],
+          "options": ["They are immediately written off", "They usually become cheaper", "They usually become costlier", "They require zero interest payments"],
           "correctIndex": 2,
           "explanation": "A higher key rate usually makes borrowing costlier across the economy."
         },
         {
           "question": "What is a fiscal deficit?",
-          "options": ["When a company's profit falls", "When the government spends more than it earns, not counting borrowing", "When prices fall across the country", "When a share is removed from the exchange"],
+          "options": ["When a corporation earns less profit than it projected", "When the government spends more than it earns, not counting borrowing", "When the central bank lowers interest rates on loans", "When total consumer spending drops for three months"],
           "correctIndex": 1,
           "explanation": "The fiscal deficit is the gap between government spending and its income, filled by borrowing."
         }
@@ -48,13 +48,13 @@
       "quiz": [
         {
           "question": "Which phase usually comes right after the peak?",
-          "options": ["Expansion", "Recovery", "Recession or slowdown", "A permanent boom"],
+          "options": ["Expansion phase", "Inflation surge", "Recession or slowdown", "Rapid recovery"],
           "correctIndex": 2,
           "explanation": "After growth peaks, the economy usually slows or shrinks, which is the recession phase."
         },
         {
           "question": "What does the recovery phase mean?",
-          "options": ["The economy starts growing again after a low point", "The economy stops forever", "Prices are fixed by law", "Every company becomes profitable"],
+          "options": ["The economy starts growing again after a low point", "The government eliminates all public debt entirely", "Consumer prices remain frozen by new regulations", "Every registered business reports record annual profits"],
           "correctIndex": 0,
           "explanation": "Recovery is the turn upward after the trough."
         },
@@ -66,13 +66,13 @@
         },
         {
           "question": "What does 'defensive business' usually mean?",
-          "options": ["It can never lose value", "Its sales are usually steadier through the cycle", "It is owned by the government", "It guarantees a profit"],
+          "options": ["It is protected from market crashes by law", "Its sales are usually steadier through the cycle", "It is fully managed by the central government", "It guarantees positive returns to investors"],
           "correctIndex": 1,
           "explanation": "Defensive means steadier sales, not safety. The share price can still fall."
         },
         {
           "question": "Can anyone time economic cycles perfectly?",
-          "options": ["Yes, with one simple formula", "Yes, by reading the headlines", "No, the turns are hard to predict exactly", "Yes, RBI announces them in advance"],
+          "options": ["Yes, by tracking daily stock exchange charts", "Yes, using simple historical growth formulas", "No, the turns are hard to predict exactly", "Yes, the central bank publishes exact dates"],
           "correctIndex": 2,
           "explanation": "Turning points are uncertain, so cycles are better used to understand risk than to predict prices."
         }
@@ -86,7 +86,7 @@
       "quiz": [
         {
           "question": "Which statement about India and crude oil is correct?",
-          "options": ["India produces all the crude it needs", "India sells most of its crude to the US", "India does not use crude oil", "India imports most of the crude oil it uses"],
+          "options": ["India exports surplus crude to neighboring nations", "India relies entirely on domestic oil extraction", "India does not consume significant crude oil", "India imports most of the crude oil it uses"],
           "correctIndex": 3,
           "explanation": "India relies heavily on imported crude, so global oil prices matter at home."
         },
@@ -130,7 +130,7 @@
         },
         {
           "question": "What are entry barriers?",
-          "options": ["Things that make it hard for new firms to enter an industry", "Fees paid to enter a stock exchange", "Gates at a factory", "Discounts for new customers"],
+          "options": ["Things that make it hard for new firms to enter an industry", "Rules that force companies to shut down operations", "Taxes applied whenever a business changes owners", "Costs required to register a brand legally abroad"],
           "correctIndex": 0,
           "explanation": "Entry barriers, like huge costs or licences, make it hard for new competitors to join."
         },
@@ -370,7 +370,7 @@
         },
         {
           "question": "If only a few suppliers provide a key input, what can happen?",
-          "options": ["Suppliers may charge more, raising firms' costs", "Firms' costs always fall", "Competition vanishes", "Buyers pay nothing"],
+          "options": ["Suppliers may charge more, raising firms' costs", "Firms must merge with rivals to survive drops", "Governments ban the import of foreign goods", "Buyers secure permanent discounts on items"],
           "correctIndex": 0,
           "explanation": "Strong supplier power can push up the costs firms pay."
         },
@@ -402,7 +402,7 @@
         },
         {
           "question": "FMCG sales are usually:",
-          "options": ["Steadier, because people buy everyday items", "Zero in slow times", "Controlled by RBI", "Only for rich buyers"],
+          "options": ["Steadier, because people buy everyday items", "Volatile, because people buy goods rarely", "Cyclical, because demand drops in winter", "Erratic, because supply chains shift daily"],
           "correctIndex": 0,
           "explanation": "Everyday goods keep selling in most phases, so sales are usually steadier."
         },
@@ -414,7 +414,7 @@
         },
         {
           "question": "Are all firms in the same sector alike?",
-          "options": ["Yes, always identical", "No, they can differ a lot", "Yes, by law", "Yes, in profits"],
+          "options": ["No, they share common profits", "No, they can differ a lot", "No, they face equal taxation", "No, they grow at flat rates"],
           "correctIndex": 1,
           "explanation": "Firms in one sector can differ in size, costs, debt and management."
         }
@@ -434,25 +434,25 @@
         },
         {
           "question": "Which item belongs on the economy checklist?",
-          "options": ["The logo of a company", "A friend's opinion only", "Interest rates and RBI's stance", "A share's colour on a chart"],
+          "options": ["Company sales and profit margins", "Local store inventory tracking", "Interest rates and RBI's stance", "Individual brand market share"],
           "correctIndex": 2,
           "explanation": "Interest rates and RBI's stance are part of the big-picture economy view."
         },
         {
           "question": "Which item belongs on the industry checklist?",
-          "options": ["Life stage and the five forces", "The weather forecast only", "A celebrity's tweet", "The date of a festival"],
+          "options": ["Life stage and the five forces", "Stock price and daily volume", "Personal savings and debt goals", "Board member voting records"],
           "correctIndex": 0,
           "explanation": "Life stage and the five forces describe an industry's situation."
         },
         {
           "question": "Which is a common trap?",
-          "options": ["Using many clues", "Writing down open questions", "Staying ready to change your mind", "Treating a strong industry as a guarantee for any company in it"],
+          "options": ["Assuming a falling stock price means the company will go bankrupt soon", "Believing that high profit margins protect a business from rising debt", "Trusting that past management success guarantees future product growth", "Treating a strong industry as a guarantee for any company in it"],
           "correctIndex": 3,
           "explanation": "A strong industry does not protect a weak company."
         },
         {
           "question": "Does any method or checklist guarantee returns?",
-          "options": ["Yes, if filled in perfectly", "No, investing always carries risk", "Yes, for big companies", "Yes, if you use top-down"],
+          "options": ["No, unless you diversify", "No, investing always carries risk", "Yes, with proper research", "No, except index funds"],
           "correctIndex": 1,
           "explanation": "No method guarantees returns, so involve a parent or guardian in real money decisions."
         }

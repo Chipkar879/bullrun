@@ -181,9 +181,9 @@
         {
           "question": "Which bond usually reacts more strongly to a change in rates?",
           "options": [
-            "One that matures in a week",
-            "One with a very large face value",
-            "One that has just been repaid",
+            "One that matures in thirty days",
+            "One carrying a fixed coupon rate",
+            "One issued by a private company",
             "One with a long time left to maturity"
           ],
           "correctIndex": 3,
@@ -274,10 +274,10 @@
         {
           "question": "Which credit rating is the strongest?",
           "options": [
-            "BB",
+            "CCC",
             "AAA",
-            "BBB",
-            "D"
+            "AA+",
+            "CCC+"
           ],
           "correctIndex": 1,
           "explanation": "AAA is the highest rating."
@@ -370,10 +370,10 @@
         {
           "question": "How is FD interest taxed?",
           "options": [
-            "It is taxed at 12.5% for everyone",
+            "It is taxed at a flat rate of twenty percent",
             "It is added to your income and taxed at your slab rate",
-            "It is always completely tax-free",
-            "It is taxed only after ten years"
+            "It is exempt from tax under old tax rules",
+            "It is taxed before being credited to you"
           ],
           "correctIndex": 1,
           "explanation": "Interest is part of your income, as you saw in Module 12."
@@ -433,9 +433,9 @@
         {
           "question": "What is a downside of locked-in schemes?",
           "options": [
-            "They are not backed by anyone",
-            "They never pay any interest",
-            "They charge a fee every day",
+            "The invested sum loses value each year",
+            "The interest rate drops after a month",
+            "The provider can close the account early",
             "The money cannot be used easily in an emergency"
           ],
           "correctIndex": 3,
@@ -642,9 +642,9 @@
           "question": "What does a REIT own?",
           "options": [
             "Income-earning real estate such as offices",
-            "Only gold bars in a vault",
-            "Only shares of private banks",
-            "Only short-term government bills"
+            "Only residential houses for rent",
+            "Only government housing projects",
+            "Only commercial land plots only"
           ],
           "correctIndex": 0,
           "explanation": "REITs own rent-earning property."

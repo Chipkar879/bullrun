@@ -233,9 +233,9 @@
         {
           "question": "Do all gaps always get filled?",
           "options": [
-            "Yes, within a day",
-            "Yes, within a week",
-            "Only gaps down",
+            "Yes, always within twenty-four hours",
+            "Yes, typically before markets close",
+            "Only gaps that happen during earnings",
             "No, some stay open for a long time"
           ],
           "correctIndex": 3,
@@ -263,9 +263,9 @@
         {
           "question": "What is a consolidation?",
           "options": [
-            "A stock split",
-            "A price crash",
-            "A dividend payout",
+            "A sudden drop in share valuation",
+            "A regular quarterly dividend payout",
+            "An official company share dilution",
             "Price moving sideways in a range"
           ],
           "correctIndex": 3,
@@ -275,9 +275,9 @@
           "question": "Which breakout is generally more convincing?",
           "options": [
             "A close above resistance on above-average volume",
-            "A wick above resistance on low volume",
-            "A rumour",
-            "A gap on no news"
+            "A quick spike through resistance on light volume",
+            "A sharp gap higher triggered by online rumors",
+            "An unexpected surge driven by retail traders"
           ],
           "correctIndex": 0,
           "explanation": "A closing break on higher volume carries more weight."
@@ -285,10 +285,10 @@
         {
           "question": "What is a retest?",
           "options": [
-            "A test of a student",
+            "Price bounces off an unknown moving average indicator line",
             "Price returns to the broken level to see whether old resistance now acts as support",
-            "A new IPO",
-            "A tax filing"
+            "Volume spikes heavily before a major quarterly earnings report",
+            "Traders sell off shares rapidly following a sudden market crash"
           ],
           "correctIndex": 1,
           "explanation": "A retest checks the broken level from the other side."
@@ -326,10 +326,10 @@
         {
           "question": "What is a pullback in an uptrend?",
           "options": [
-            "A permanent fall",
-            "A new IPO",
+            "A complete reversal into a long-term bear market",
+            "An unexpected trading halt during heavy morning volume",
             "A temporary dip while the pattern of higher lows holds",
-            "A tax"
+            "A sudden spike higher past previous all-time highs"
           ],
           "correctIndex": 2,
           "explanation": "A pullback is a temporary dip inside a larger uptrend."
@@ -337,9 +337,9 @@
         {
           "question": "Which signal suggests an uptrend may be breaking?",
           "options": [
-            "A higher low",
-            "A rising moving average",
-            "Lighter volume during the dip",
+            "A sharp surge past the absolute peak resistance",
+            "A sustained period of very low trading volume",
+            "A steady flattening of the moving average line",
             "A new lower low below the previous swing low"
           ],
           "correctIndex": 3,
@@ -371,9 +371,9 @@
           "question": "Why can a pullback entry give a better risk-reward than chasing?",
           "options": [
             "The stop-loss can sit closer to the entry",
-            "It removes all risk",
-            "Taxes are lower",
-            "SEBI requires it"
+            "The brokerage fee is completely waived",
+            "Higher trading volumes double returns",
+            "Market makers guarantee the target"
           ],
           "correctIndex": 0,
           "explanation": "A closer stop reduces risk per share for the same target."
@@ -590,9 +590,9 @@
           "question": "An ADX above 25 generally suggests...",
           "options": [
             "A trending market",
-            "A sideways market",
-            "A holiday",
-            "No data"
+            "A volatile market",
+            "A stagnant market",
+            "A reversal market"
           ],
           "correctIndex": 0,
           "explanation": "Above about 25 usually means a trend is in place."
@@ -622,9 +622,9 @@
         {
           "question": "Why avoid stacking many similar indicators?",
           "options": [
-            "It is illegal",
-            "They cost money each day",
-            "They never show anything",
+            "They frequently cancel out each other, creating false signals and zero clarity",
+            "They drastically increase transaction fees and slow down execution speeds",
+            "They require expensive subscriptions that drain your overall trading capital",
             "They often say the same thing, adding confusion and not new information"
           ],
           "correctIndex": 3,
@@ -641,10 +641,10 @@
         {
           "question": "What is backtesting?",
           "options": [
-            "Predicting tomorrow's news",
-            "Reading annual reports",
+            "Applying specific strategies to current markets",
+            "Evaluating future prices using historical charts",
             "Testing exact trading rules on past data",
-            "Buying at the opening bell"
+            "Running algorithmic programs on live sessions"
           ],
           "correctIndex": 2,
           "explanation": "Backtesting applies defined rules to past data."
@@ -653,9 +653,9 @@
           "question": "What is overfitting?",
           "options": [
             "Tuning rules so tightly to past data that they fail on new data",
-            "Eating too much",
-            "Using too little data",
-            "Trading too little"
+            "Adjusting parameters broadly to capture every possible market condition",
+            "Applying simple strategies that ignore important historical price action",
+            "Relying exclusively on macroeconomic factors rather than price charts"
           ],
           "correctIndex": 0,
           "explanation": "Overfitted rules look perfect on the past and fail in the future."
@@ -663,10 +663,10 @@
         {
           "question": "Why is a test with only 5 trades weak?",
           "options": [
-            "Five is a lucky number",
+            "Small samples always produce guaranteed profits",
             "Too few trades to prove anything reliable",
-            "Tests need exactly five trades",
-            "It breaks a rule"
+            "Five data points are standard for audits",
+            "Sample sizes must remain under ten tests"
           ],
           "correctIndex": 1,
           "explanation": "A small sample can be dominated by luck."
@@ -715,10 +715,10 @@
         {
           "question": "What should a trading journal record?",
           "options": [
-            "Only the profits",
-            "Only share prices",
+            "Broker fees, account balances, and tax brackets",
+            "Market sentiment, analyst ratings, and dividends",
             "Reason, entry, stop, target, result and what you felt",
-            "Only news headlines"
+            "Global economic trends, inflation, and interest"
           ],
           "correctIndex": 2,
           "explanation": "A full record shows what you did and why."
@@ -737,9 +737,9 @@
         {
           "question": "What is revenge trading?",
           "options": [
-            "A trading course",
-            "Selling for a profit",
-            "A tax on losses",
+            "Buying assets during a major market downturn",
+            "Holding losing positions until they break even",
+            "Shifting capital from stocks into safe bonds",
             "Trading to win back a loss, often without a plan"
           ],
           "correctIndex": 3,

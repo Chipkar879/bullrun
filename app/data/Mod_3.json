@@ -137,9 +137,9 @@
         {
           "question": "In the secondary market, where does the money from a trade go?",
           "options": [
-            "To the company",
-            "To SEBI",
-            "To the exchange",
+            "To the issuing corporation",
+            "To the regulatory authority",
+            "To the trading clearinghouse",
             "To the investor who sold the shares"
           ],
           "correctIndex": 3,
@@ -263,10 +263,10 @@
         {
           "question": "What is a stock market index?",
           "options": [
-            "A fee paid to a broker",
+            "A fixed fee paid directly to a broker for each order placed",
             "A basket of selected shares that shows how part of the market is doing",
-            "The price of one share",
-            "A type of bank loan"
+            "The current market price of one single share in a company",
+            "A specialized type of commercial bank loan for trading"
           ],
           "correctIndex": 1,
           "explanation": "An index tracks a group of shares to show overall market performance."

@@ -22,10 +22,10 @@
         {
           "question": "Someone who holds shares is called a:",
           "options": [
-            "Debtor",
-            "Lender",
+            "Stockbroker",
+            "Underwriter",
             "Shareholder",
-            "Accountant"
+            "Beneficiary"
           ],
           "correctIndex": 2,
           "explanation": "A person who holds shares is a shareholder."
@@ -107,10 +107,10 @@
         {
           "question": "Does a ₹10 share price mean the share is cheap?",
           "options": [
-            "Yes, always",
+            "Yes, because under twenty is a bargain",
             "No, price alone does not show value",
-            "Yes, if face value is ₹10",
-            "Only on Mondays"
+            "No, unless the company pays dividends",
+            "Yes, low prices always mean high value"
           ],
           "correctIndex": 1,
           "explanation": "You must compare the price with the business behind it."
@@ -118,10 +118,10 @@
         {
           "question": "What does market price show?",
           "options": [
-            "The price printed on the share",
-            "The company's total profit",
+            "The maximum value the share will ever reach",
+            "The historical average of all past trades",
             "The price at which the share is trading right now",
-            "The price from ten years ago"
+            "The total value of all company assets combined"
           ],
           "correctIndex": 2,
           "explanation": "Market price is the live trading price set by buyers and sellers."
@@ -149,9 +149,9 @@
           "question": "What does 'listing' mean?",
           "options": [
             "Its shares can be traded on a stock exchange",
-            "It goes bankrupt and stops trading",
-            "It is delisted from the stock market",
-            "It is bought by another company entirely"
+            "Its shares are frozen by the regulatory body",
+            "It merges permanently with a larger competitor",
+            "It officially becomes a private partnership firm"
           ],
           "correctIndex": 0,
           "explanation": "A listed company's shares trade on an exchange."
@@ -170,10 +170,10 @@
         {
           "question": "Which is a trade-off of becoming a listed company?",
           "options": [
-            "No more rules",
-            "No more owners",
+            "Stricter reporting duties and public scrutiny",
+            "Higher compliance costs and diluted ownership",
             "More disclosure rules and shared control",
-            "Guaranteed higher profits"
+            "Greater regulatory burdens and shared power"
           ],
           "correctIndex": 2,
           "explanation": "Listed companies face more rules and give up some control."
@@ -201,9 +201,9 @@
           "question": "What is the primary market?",
           "options": [
             "Where a company first issues new shares to raise money",
-            "Where old shares are traded between investors",
-            "Where banks give loans",
-            "Where goods are sold"
+            "Where existing shareholders trade shares directly",
+            "Where institutional investors buy foreign bonds",
+            "Where central banks regulate money supply daily"
           ],
           "correctIndex": 0,
           "explanation": "The primary market is where new shares are created and sold to investors."
@@ -222,10 +222,10 @@
         {
           "question": "What is a 'price band' in an IPO?",
           "options": [
-            "A guaranteed profit range",
-            "A fee paid to SEBI",
+            "The fixed return paid to early subscribers",
+            "The maximum limit on shares per investor",
             "The range within which investors can bid",
-            "The final listing price"
+            "The mandatory tax deducted on allotment"
           ],
           "correctIndex": 2,
           "explanation": "The price band is the range of prices at which you can apply."
@@ -337,9 +337,9 @@
         {
           "question": "A stock split mainly changes:",
           "options": [
-            "The company's total value",
-            "The company's profit",
-            "The regulator",
+            "The overall market capitalization",
+            "The annual dividend distribution",
+            "The corporate voting structures",
             "The number of shares and the price per share"
           ],
           "correctIndex": 3,
@@ -485,9 +485,9 @@
         {
           "question": "What do depositories like NSDL and CDSL do?",
           "options": [
-            "Decide share prices",
-            "Collect brokerage",
-            "Give loans",
+            "Manage daily stock market trading",
+            "Calculate quarterly corporate taxes",
+            "Regulate interest rates on bonds",
             "Hold shares safely in electronic form"
           ],
           "correctIndex": 3,

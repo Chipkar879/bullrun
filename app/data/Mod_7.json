@@ -44,9 +44,9 @@
         {
           "question": "Why is technical analysis not a crystal ball?",
           "options": [
-            "Charts are illegal",
-            "Prices are fixed by SEBI",
-            "It only works on Sundays",
+            "Brokers always control the final outcome",
+            "Computers strictly calculate fixed outcomes",
+            "Traders consistently follow exact formulas",
             "Patterns often fail and readings involve judgment"
           ],
           "correctIndex": 3,
@@ -160,9 +160,9 @@
           "question": "What is a breakout?",
           "options": [
             "Price closing clearly above a resistance level",
-            "Price falling below support",
-            "A broker's holiday",
-            "A drop in volume"
+            "Price dropping clearly below a support level",
+            "Volume rising sharply above average limits",
+            "Trading halting during an afternoon session"
           ],
           "correctIndex": 0,
           "explanation": "A breakout is a clear close above resistance."
@@ -202,8 +202,8 @@
           "options": [
             "Lower highs and lower lows",
             "Higher highs and higher lows",
-            "Flat prices only",
-            "Rising debt"
+            "Equal highs and equal lows",
+            "Rising volume and falling debt"
           ],
           "correctIndex": 1,
           "explanation": "An uptrend is a series of higher highs and higher lows."
@@ -244,10 +244,10 @@
         {
           "question": "A price closes below its uptrend line. What does that suggest?",
           "options": [
-            "The share will certainly crash",
+            "The trend is reversing, which guarantees profits",
             "The trend may be weakening, which needs more confirmation",
-            "Nothing, ever",
-            "The company has stopped trading"
+            "The company is facing certain bankruptcy soon",
+            "Sellers are taking over without any doubt"
           ],
           "correctIndex": 1,
           "explanation": "A break is an early warning, not proof."

@@ -12,9 +12,9 @@
           "question": "What is the main goal of practising on a simulator?",
           "options": [
             "To build good habits without risking real money",
-            "To guarantee profit later",
-            "To win every single trade",
-            "To avoid learning the rules"
+            "To test complex automated trading systems",
+            "To predict upcoming market crashes early",
+            "To unlock exclusive brokerage features"
           ],
           "correctIndex": 0,
           "explanation": "Habits are what carry over to real life."
@@ -234,9 +234,9 @@
           "question": "Why are smaller positions safer?",
           "options": [
             "One mistake hurts less",
-            "They never lose money",
-            "They are free",
-            "Prices rise faster"
+            "Dividends are paid out faster",
+            "Brokers charge zero tax fees",
+            "Brokers waive all fees"
           ],
           "correctIndex": 0,
           "explanation": "A smaller position limits the damage of any single idea."
@@ -589,10 +589,10 @@
         {
           "question": "What is Rank?",
           "options": [
-            "A list of rivals",
-            "The price of a share",
+            "A progress badge earned through active trading",
+            "A milestone status based on total cash earned",
             "A tier badge that grows with your XP",
-            "A type of trade"
+            "A reward level unlocked by completing trades"
           ],
           "correctIndex": 2,
           "explanation": "Examples are Silver 1 and Gold 2."
@@ -601,9 +601,9 @@
           "question": "Do Arena points add to your XP or leaderboard place?",
           "options": [
             "No, they are separate",
-            "Yes, double",
-            "Yes, only on Fridays",
-            "Only the score"
+            "Only to your global rank",
+            "Only to your total XP pool",
+            "Only during weekend events"
           ],
           "correctIndex": 0,
           "explanation": "The Arena has its own score and trophies."
@@ -622,10 +622,10 @@
         {
           "question": "Why can your Place fall while your Rank stays the same?",
           "options": [
-            "Your XP was deleted",
+            "Other players gained more XP",
             "Others\u2019 net worth rose faster",
-            "Rank updates daily",
-            "Place is random"
+            "Your portfolio value dropped",
+            "Your badge tier was reset"
           ],
           "correctIndex": 1,
           "explanation": "Place is relative to others, while Rank follows your own XP."
@@ -641,10 +641,10 @@
         {
           "question": "What is the main purpose of a trade journal?",
           "options": [
-            "To impress rivals",
-            "To avoid trading",
+            "To calculate daily profits",
+            "To display daily portfolio",
             "To spot repeated mistakes and strengths",
-            "To track the weather"
+            "To confirm monthly budgets"
           ],
           "correctIndex": 2,
           "explanation": "Patterns show up when you write things down."
@@ -652,10 +652,10 @@
         {
           "question": "4 of 6 sales were profitable. What is the win rate?",
           "options": [
-            "4%",
-            "40%",
+            "About 50.0%",
+            "About 75.0%",
             "About 66.7%",
-            "6%"
+            "About 33.3%"
           ],
           "correctIndex": 2,
           "explanation": "4 \u00f7 6 x 100 = about 66.7%."
@@ -685,10 +685,10 @@
         {
           "question": "Which is a good rule to write after a review?",
           "options": [
-            "Never review again",
-            "Always buy MAX",
+            "Increase trading volume",
+            "Hold losing stocks longer",
             "Cut losing trades sooner",
-            "Ignore all headlines"
+            "Double your position size"
           ],
           "correctIndex": 2,
           "explanation": "A specific rule helps you improve in the next match."
