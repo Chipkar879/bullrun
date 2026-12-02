@@ -160,6 +160,18 @@ function Typing({ light, ink }) {
   );
 }
 
+function hashStr(t) { let h = 7; for (let i = 0; i < t.length; i += 1) h = (Math.imul(h, 31) + t.charCodeAt(i)) >>> 0; return h; }
+function shuffleOrder(n, seed) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  let r = (seed >>> 0) || 1;
+  for (let i = n - 1; i > 0; i -= 1) {
+    r = (Math.imul(r, 1664525) + 1013904223) >>> 0;
+    const j = r % (i + 1);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
 export default function InteractiveCourseWrapper({ initialTracks = [] }) {
   const [done, setDone] = useState([]);
   const [trackId, setTrackId] = useState(null);
@@ -178,6 +190,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
   const [small, setSmall] = useState(false);
   const [simple, setSimple] = useState({});
   const [explaining, setExplaining] = useState(false);
+  const [shuf, setShuf] = useState(1);
   const touchX = useRef(null);
   const trackRef = useRef(null);
   const bodyRef = useRef(null);
@@ -367,6 +380,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
   };
 
   const openLesson = (l) => {
+    setShuf((x) => x + 1);
     setLesson(l);
     setMode('read');
     setCard(0);
@@ -382,6 +396,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
   const closeLesson = () => setLesson(null);
 
   const restartQuiz = () => {
+    setShuf((x) => x + 1);
     setAnswers({});
     setResult(null);
     setQIdx(0);
@@ -762,7 +777,8 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                     </div>
                   </div>
                   <div className="space-y-2.5">
-                    {quiz[qIdx].options.map((opt, oi) => {
+                    {shuffleOrder(quiz[qIdx].options.length, hashStr(lesson.id) + qIdx * 7919 + shuf * 104729).map((oi, pos) => {
+                      const opt = quiz[qIdx].options[oi];
                       const sel = answers[qIdx] === oi;
                       return (
                         <button
@@ -772,10 +788,10 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                             (sel
                               ? 'bg-bull-lime/20 border-bull-lime text-white font-bold scale-[1.01]'
                               : 'bg-bull-raised border-bull-line text-slate-300 hover:border-bull-lime/60')}
-                          style={{ animationDelay: (0.35 + oi * 0.08) + 's' }}
+                          style={{ animationDelay: (0.35 + pos * 0.08) + 's' }}
                         >
                           <span className={'h-7 w-7 shrink-0 rounded-lg flex items-center justify-center font-mono font-black text-xs ' + (sel ? 'bg-bull-lime text-bull-ink' : 'bg-bull-bg text-slate-400')}>
-                            {String.fromCharCode(65 + oi)}
+                            {String.fromCharCode(65 + pos)}
                           </span>
                           <span>{opt}</span>
                         </button>
