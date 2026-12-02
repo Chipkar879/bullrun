@@ -81,6 +81,95 @@ function PasswordBeamInput({
   );
 }
 
+const BX_CSS = [
+'@keyframes bxFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}',
+'@keyframes bxRise{0%{transform:translateY(60px);opacity:0}20%{opacity:.3}100%{transform:translateY(-120vh);opacity:0}}',
+'@keyframes bxShift{to{background-position:300% 50%}}',
+'@keyframes bxShine{0%{left:-60%}60%,100%{left:140%}}',
+'@keyframes bxFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}',
+'@keyframes bxMarq{to{transform:translateX(-50%)}}',
+'.bx-grid{background-image:linear-gradient(rgba(163,230,53,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(163,230,53,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}',
+'.bx-orb{animation:bxFloat 12s ease-in-out infinite}',
+'.bx-candle{position:absolute;top:100%;width:8px;border-radius:2px;opacity:0;animation:bxRise 14s linear infinite}',
+'.bx-text{background:linear-gradient(90deg,#a3e635,#34d399,#fde047,#a3e635);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bxShift 6s linear infinite}',
+'.bx-ring::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#a3e635,#34d399,#fde047,#f43f5e,#a3e635);background-size:300% 300%;animation:bxShift 5s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}',
+'.btn-shine{position:relative;overflow:hidden}',
+'.btn-shine:not(:disabled){box-shadow:0 0 30px rgba(163,230,53,.45)}',
+'.btn-shine::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:bxShine 2.8s ease-in-out infinite;pointer-events:none}',
+'.bx-conf{position:absolute;top:0;border-radius:2px;animation:bxFall linear forwards}',
+'.bx-marq{display:flex;width:max-content;animation:bxMarq 18s linear infinite}',
+'@media (prefers-reduced-motion:reduce){.bx-orb,.bx-candle,.bx-text,.bx-ring::before,.btn-shine::after,.bx-marq,.bx-conf{animation:none}}',
+].join(' ');
+
+function BackgroundFX() {
+  const candles = [40, 70, 55, 90, 60, 110, 80, 130, 95, 150, 120, 170, 140, 190];
+  return (
+    <>
+      <style>{BX_CSS}</style>
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="bx-grid absolute inset-0" />
+        <div className="bx-orb absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(163,230,53,.18)' }} />
+        <div className="bx-orb absolute top-1/2 -right-32 w-96 h-96 rounded-full blur-3xl" style={{ background: 'rgba(52,211,153,.14)', animationDelay: '-6s' }} />
+        {candles.map((h, i) => (
+          <div key={i} className="bx-candle" style={{ left: (3 + i * 7) + '%', height: h, background: i % 3 === 0 ? '#f43f5e' : '#a3e635', animationDelay: (-i * 1.9) + 's', animationDuration: (11 + (i % 5) * 2) + 's' }} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Hero() {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let raf;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / 1800, 1);
+      setN(Math.round(50000 * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const strip = '⚡ ZERO RISK ★ ₹50,000 VIRTUAL CASH ★ 14 MODULES ★ DAILY QUIZ ★ LEADERBOARDS ★ ';
+  return (
+    <div className="w-full text-center mb-8 space-y-4 animate-fadeInFast">
+      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bull-lime/40 bg-bull-lime/10 text-bull-lime text-[10px] font-black font-mono uppercase tracking-widest">
+        <span className="w-1.5 h-1.5 rounded-full bg-bull-lime animate-ping" />
+        Free sandbox · No real money
+      </span>
+      <h2 className="text-4xl font-black leading-tight text-white">
+        Trade like a pro.<br /><span className="bx-text">Risk ₹0.</span>
+      </h2>
+      <div className="inline-block px-6 py-3 rounded-2xl border border-bull-lime/30 bg-bull-surface/70 backdrop-blur">
+        <p className="text-[10px] font-mono font-black uppercase tracking-widest text-slate-400">Your starting wallet</p>
+        <p className="text-3xl font-black font-mono text-bull-lime">₹{n.toLocaleString('en-IN')}</p>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-bull-line bg-bull-surface/60 py-2">
+        <div className="bx-marq text-[11px] font-mono font-black tracking-widest text-slate-300 whitespace-nowrap">
+          <span>{strip}{strip}</span><span>{strip}{strip}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function makeConfetti() {
+  const colors = ['#a3e635', '#34d399', '#fde047', '#f43f5e', '#38bdf8'];
+  return Array.from({ length: 70 }, (_, i) => ({ id: i, left: Math.random() * 100, delay: Math.random() * 0.5, dur: 2 + Math.random() * 1.8, size: 6 + Math.random() * 7, color: colors[i % colors.length] }));
+}
+
+function Confetti({ pieces }) {
+  if (!pieces.length) return null;
+  return (
+    <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+      {pieces.map((p) => (
+        <span key={p.id} className="bx-conf" style={{ left: p.left + '%', width: p.size, height: p.size * 1.6, background: p.color, animationDelay: p.delay + 's', animationDuration: p.dur + 's' }} />
+      ))}
+    </div>
+  );
+}
+
 function SignupForm() {
   const searchParams = useSearchParams();
   const [isLogin, setIsLogin] = useState(false);
@@ -96,6 +185,7 @@ function SignupForm() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', schoolCode: '', specificClassId: '' });
   const [status, setStatus] = useState({ loading: false, message: '', success: false });
   const [agreed, setAgreed] = useState(false);
+  const [confetti, setConfetti] = useState([]);
 
   // Robot Interactive States
   const [mood, setMood] = useState('idle');
@@ -295,6 +385,9 @@ function SignupForm() {
 
         if (autoLoginError) throw autoLoginError;
 
+        setConfetti(makeConfetti());
+        setTimeout(() => setConfetti([]), 4500);
+
         setMood('success');
         say(`Account registered! Initializing ₹50,000 sandbox wallet.`);
 
@@ -323,6 +416,8 @@ function SignupForm() {
 
   return (
     <div className="flex flex-col items-center justify-center relative font-sans">
+      <Confetti pieces={confetti} />
+      {!isLogin && <Hero />}
       
       {/* ROBOT ANIMATED GUARD CONTAINER */}
       <div className="relative mb-[-20px] z-10 flex flex-col items-center select-none">
@@ -391,7 +486,7 @@ function SignupForm() {
       </div>
 
       {/* CARD FORM WRAPPER */}
-      <div className="w-full max-w-md bg-bull-surface border-2 border-bull-line rounded-3xl p-8 shadow-2xl space-y-6 relative z-20">
+      <div className="w-full max-w-md bg-bull-surface border-2 border-bull-line rounded-3xl p-8 shadow-2xl space-y-6 relative z-20 bx-ring">
         <div className="absolute -top-4 left-10 w-10 h-6 bg-bull-raised border-2 border-bull-lime/50 rounded-xl z-30" />
         <div className="absolute -top-4 right-10 w-10 h-6 bg-bull-raised border-2 border-bull-lime/50 rounded-xl z-30" />
 
@@ -597,9 +692,9 @@ function SignupForm() {
                 disabled={status.loading || (!isLogin && !agreed)} 
                 onMouseEnter={() => { setMood('excited'); say("Ready to initialize execution?"); }}
                 onMouseLeave={() => setMood('idle')}
-                className="w-full py-4 bg-bull-lime hover:bg-bull-lime-light text-bull-ink font-black rounded-xl text-sm transition-all disabled:opacity-50 shadow-md uppercase tracking-wider cursor-pointer font-mono"
+                className="w-full py-4 bg-bull-lime hover:bg-bull-lime-light text-bull-ink font-black rounded-xl text-sm transition-all disabled:opacity-50 shadow-md uppercase tracking-wider cursor-pointer font-mono btn-shine"
               >
-                {status.loading ? 'Syncing Workspace...' : isLogin ? 'Sign In' : 'Register Account'}
+                {status.loading ? 'Syncing Workspace...' : isLogin ? 'Sign In' : 'Claim My ₹50,000 🚀'}
               </button>
             </form>
 
@@ -622,7 +717,8 @@ export default function Signup() {
   return (
     <main className="min-h-screen bg-bull-bg text-slate-100 antialiased pt-28 pb-12">
       <Navbar />
-      <section className="max-w-md mx-auto px-6">
+      <BackgroundFX />
+      <section className="relative z-10 max-w-md mx-auto px-6">
         <Suspense fallback={<div className="w-full text-center py-12 text-xs font-bold text-slate-500 font-mono">Loading Terminal...</div>}>
           <SignupForm />
         </Suspense>
