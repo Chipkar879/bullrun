@@ -95,6 +95,7 @@ export default function DailyQuiz() {
   const [questions, setQuestions] = useState([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [correctOption, setCorrectOption] = useState(null);
   const [score, setScore] = useState(0);
   const [pointsEarned, setPointsEarned] = useState(0);
 
@@ -129,6 +130,7 @@ export default function DailyQuiz() {
 
   useEffect(() => { profileRef.current = profile; }, [profile]);
   useEffect(() => { userRef.current = user; }, [user]);
+  useEffect(() => { setCorrectOption(null); }, [currentIdx]);
 
   /* ---------- data fetchers ---------- */
   const fetchQuizLeaderboard = useCallback(async (currentUserId) => {
@@ -233,13 +235,16 @@ export default function DailyQuiz() {
       let updatedPoints = profileRef.current?.quiz_points || 0;
       try {
         const { data: { session } } = await supabase.auth.getSession();
-        const res = await fetch('/api/quiz-complete', {
+        const res = await fetch('/api/daily-quiz', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (session?.access_token || '') },
-          body: JSON.stringify({ score: finalScore, total, timeSpent: spent }),
+          body: JSON.stringify({ action: 'finish' }),
         });
         const out = await res.json().catch(() => ({}));
-        if (res.ok && typeof out.quizPoints === 'number') updatedPoints = out.quizPoints;
+        if (res.ok) {
+          if (typeof out.quizPoints === 'number') updatedPoints = out.quizPoints;
+          if (typeof out.score === 'number') { scoreRef.current = out.score; setScore(out.score); setPointsEarned(out.points); }
+        }
       } catch (err) {
         console.error('Quiz save failed', err);
       }
@@ -276,16 +281,26 @@ export default function DailyQuiz() {
     setLoading(true);
     setApiError(false);
     let pool;
+    let startOut = {};
     try {
-      const res = await fetch('/api/generate-quiz');
-      if (!res.ok) throw new Error('API failure');
-      const generated = await res.json();
+      const { ok, status, out } = await callQuiz({ action: 'start' });
+      if (status === 409) {
+        setHasPlayedToday(true);
+        setLoading(false);
+        alert('You have already completed your daily quiz challenge. Come back tomorrow for fresh questions!');
+        return;
+      }
+      if (!ok) throw new Error('API failure');
+      const generated = out.questions;
+      startOut = out;
       if (Array.isArray(generated) && generated.length === 15) pool = generated;
       else throw new Error('Invalid array data');
     } catch (err) {
       console.error('Quiz route issue, loading alternative pool:', err);
       setApiError(true);
-      pool = generateSampleQuestionPool();
+      setLoading(false);
+      alert("Could not load today's quiz. Please check your internet and try again.");
+      return;
     }
 
     setQuestions(pool);
@@ -294,10 +309,10 @@ export default function DailyQuiz() {
     scoreRef.current = 0;
     timeSpentRef.current = 0;
 
-    setTimeLeft(300);
+    setTimeLeft(typeof startOut.secondsLeft === 'number' ? startOut.secondsLeft : 300);
     setTotalTimeSpent(0);
     setScore(0);
-    setCurrentIdx(0);
+    setCurrentIdx(startOut.startIndex || 0);
     setSelectedAnswer(null);
     setPointsEarned(0);
     setHiddenOptions([]);
@@ -310,14 +325,34 @@ export default function DailyQuiz() {
     setLoading(false);
   };
 
-  const handleAnswerSelection = (choice) => {
+  const callQuiz = async (payload) => {
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch('/api/daily-quiz', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (session?.access_token || '') },
+      body: JSON.stringify(payload),
+    });
+    const out = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, out };
+  };
+
+  const handleAnswerSelection = async (choice) => {
     if (selectedAnswer !== null || endedRef.current) return;
     setSelectedAnswer(choice);
 
-    const currentQuestion = questions[currentIdx];
-    if (choice === currentQuestion.correct_option) {
-      scoreRef.current += 1;
-      setScore(scoreRef.current);
+    const idx = currentIdx;
+    try {
+      const { ok, status, out } = await callQuiz({ action: 'answer', index: idx, choice: ['A', 'B', 'C', 'D'].indexOf(choice) });
+      if (ok) {
+        const letter = ['A', 'B', 'C', 'D'][out.correctIndex];
+        setCorrectOption(letter);
+        if (choice === letter) { scoreRef.current += 1; setScore(scoreRef.current); }
+      } else if (status === 409 || status === 410) {
+        handleQuizEnd();
+        return;
+      }
+    } catch (err) {
+      console.error('Answer check failed', err);
     }
 
     setTimeout(() => {
@@ -334,11 +369,13 @@ export default function DailyQuiz() {
   };
 
   /* ---------- power-ups ---------- */
-  const useFiftyFifty = () => {
+  const useFiftyFifty = async () => {
     if (powerUps.fiftyFifty <= 0 || selectedAnswer !== null) return;
-    const q = questions[currentIdx];
-    const wrong = ['A', 'B', 'C', 'D'].filter((o) => o !== q.correct_option);
-    setHiddenOptions(wrong.sort(() => 0.5 - Math.random()).slice(0, 2));
+    const { ok, out } = await callQuiz({ action: 'fifty', index: currentIdx });
+    if (ok && Array.isArray(out.hide)) setHiddenOptions(out.hide);
+    else return;
+    
+    
     setPowerUps((p) => ({ ...p, fiftyFifty: 0 }));
   };
 
@@ -375,24 +412,6 @@ export default function DailyQuiz() {
     navigator.clipboard.writeText(text);
     alert('Achievement copied to clipboard! Share it with your friends. 🙌');
   };
-
-  const generateSampleQuestionPool = () => [
-    { id: 201, question_text: "Which metric measures a stock's individual volatility relative to the broader market index layers?", option_a: 'Alpha Value', option_b: 'Delta Level', option_c: 'Beta Coefficient', option_d: 'Gamma Delta', correct_option: 'C' },
-    { id: 202, question_text: "What financial statement shows a company's structural assets, liabilities, and equity parameters?", option_a: 'Income Statement', option_b: 'Balance Sheet', option_c: 'Cash Flow Matrix', option_d: 'Ledger Accounts', correct_option: 'B' },
-    { id: 203, question_text: 'What cash payout portion do corporations distribute directly out of net profits back to shareholders?', option_a: 'Bonus Issue', option_b: 'Retained Reserve', option_c: 'Dividend Balance', option_d: 'Premium Spread', correct_option: 'C' },
-    { id: 204, question_text: 'What type of fast market order tells a system broker to execute an immediate buy/sell trade at standard spot prices?', option_a: 'Limit Order', option_b: 'Market Order', option_c: 'Stop Loss Anchor', option_d: 'Bracket Layer', correct_option: 'B' },
-    { id: 205, question_text: 'Which primary regulatory council body oversees securities, derivative assets, and capital exchanges in India?', option_a: 'RBI Group', option_b: 'IRDAI Unit', option_c: 'SEBI Council', option_d: 'AMFI Registry', correct_option: 'C' },
-    { id: 206, question_text: 'What parameter handles total outstanding share metrics multiplied against current market price values?', option_a: 'Asset Turnover', option_b: 'Market Capitalization', option_c: 'Net Asset Multiplier', option_d: 'Gross Book Revenue', correct_option: 'B' },
-    { id: 207, question_text: 'What term describes the first public sale configuration of corporate equity shares to open retail markets?', option_a: 'Initial Public Offering (IPO)', option_b: 'Rights Issue Track', option_c: 'Private Placement Block', option_d: 'Bonus Dividend Split', correct_option: 'A' },
-    { id: 208, question_text: 'What standard settlement sequence represents core share delivery timelines across modern local exchanges?', option_a: 'T+1 Sequence', option_b: 'T+3 Sequence', option_c: 'T+5 Sequence', option_d: 'Instantaneous Loop', correct_option: 'A' },
-    { id: 209, question_text: 'When a stock chart breaks above a prominent historical resistance ceiling, what trading signal is typically formed?', option_a: 'Short Sell Alert', option_b: 'Breakout Signal', option_c: 'Mean Reversion Pivot', option_d: 'Dead Cat Bounce', correct_option: 'B' },
-    { id: 210, question_text: 'Which primary stock index tracks the weighted baseline average of the 50 largest companies on the NSE?', option_a: 'Sensex Index', option_b: 'Nifty 50', option_c: 'Nifty Next Smallcap', option_d: 'BSE Midcap Track', correct_option: 'B' },
-    { id: 211, question_text: 'What situation happens to existing outstanding coupon bond prices when macro market interest rates shift higher?', option_a: 'Bond prices appreciate', option_b: 'Bond prices depreciate', option_c: 'Values align static', option_d: 'Immediate default state', correct_option: 'B' },
-    { id: 212, question_text: 'What core financial strategy spreads risk across non-correlated asset categories to lower systematic volatility downsides?', option_a: 'Short Leveraging', option_b: 'Diversification', option_c: 'Margin Compounding', option_d: 'Concentration Bias', correct_option: 'B' },
-    { id: 213, question_text: 'What does a Price-to-Earnings (P/E) ratio explicitly compare to determine relative company valuation lines?', option_a: 'Price vs Equity Value', option_b: 'Stock Price vs Earnings Per Share', option_c: 'Profit vs Expense Margins', option_d: 'Premium Spread vs Debt Book', correct_option: 'B' },
-    { id: 214, question_text: 'What structural adjustment increases total shares outstanding while dropping stock price proportionately without changing value?', option_a: 'Share Buyback Run', option_b: 'Stock Split Action', option_c: 'Rights Allotment Step', option_d: 'Delisting Audits', correct_option: 'B' },
-    { id: 215, question_text: 'What form of high-liquidity mutual fund structure concentrates trades within ultra-short term money instruments?', option_a: 'Sector Growth Fund', option_b: 'Liquid Debt Fund', option_c: 'Balanced Hybrid Matrix', option_d: 'Contra Value Track', correct_option: 'B' },
-  ];
 
   /* ---------- derived history data ---------- */
   const days = lastSevenDays();
@@ -851,7 +870,7 @@ export default function DailyQuiz() {
             </div>
 
             <div className="space-y-6 rounded-3xl border-2 border-bull-line bg-bull-surface p-6 shadow-2xl sm:p-8">
-              <div className="flex justify-center"><Mascot mood={selectedAnswer === null ? 'thinking' : selectedAnswer === questions[currentIdx]?.correct_option ? 'excited' : 'encouraging'} size={72} eager /></div>
+              <div className="flex justify-center"><Mascot mood={selectedAnswer === null ? 'thinking' : selectedAnswer === correctOption ? 'excited' : 'encouraging'} size={72} eager /></div>
               <h3 className="font-poppins text-base font-black leading-relaxed text-white sm:text-lg">
                 {questions[currentIdx]?.question_text}
               </h3>
@@ -861,12 +880,12 @@ export default function DailyQuiz() {
                   const choiceString = questions[currentIdx][`option_${optionLetter.toLowerCase()}`];
                   const isHidden = hiddenOptions.includes(optionLetter);
                   const isSelected = selectedAnswer === optionLetter;
-                  const isCorrectAnswer = optionLetter === questions[currentIdx].correct_option;
+                  const isCorrectAnswer = correctOption !== null && optionLetter === correctOption;
 
                   if (isHidden) return <div key={optionLetter} className="pointer-events-none hidden opacity-0 sm:block" />;
 
                   let optionStyle = 'bg-bull-raised border-bull-line text-slate-300 hover:bg-bull-line hover:border-bull-lime/50';
-                  if (selectedAnswer !== null) {
+                  if (selectedAnswer !== null && correctOption !== null) {
                     if (isSelected) {
                       optionStyle = isCorrectAnswer
                         ? 'bg-emerald-950/60 border-emerald-600 text-emerald-300 font-bold shadow-md'
