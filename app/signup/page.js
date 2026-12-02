@@ -92,7 +92,7 @@ function Hero({ isLogin }) {
   }, []);
   const strip = '⚡ ZERO RISK ★ ₹50,000 VIRTUAL CASH ★ 14 MODULES ★ DAILY QUIZ ★ LEADERBOARDS ★ ';
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 min-w-0 max-w-full">
       <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-bull-lime/40 bg-bull-lime/10 text-bull-lime text-[10px] font-black font-mono uppercase tracking-widest">
         <span className="w-1.5 h-1.5 rounded-full bg-bull-lime animate-ping" />
         Free sandbox · No real money
@@ -115,7 +115,7 @@ function Hero({ isLogin }) {
           <MiniChart />
         </div>
       </div>
-      <div className="overflow-hidden rounded-xl border border-bull-line bg-bull-surface/60 py-2">
+      <div className="overflow-hidden max-w-full rounded-xl border border-bull-line bg-bull-surface/60 py-2">
         <div className="bx-marq text-[11px] font-mono font-black tracking-widest text-slate-300 whitespace-nowrap">
           <span>{strip}{strip}</span><span>{strip}{strip}</span>
         </div>
@@ -554,10 +554,10 @@ function SignupForm() {
   return (
     <FitScreen>
       <Confetti pieces={confetti} />
-      <div className="relative font-sans w-full max-w-5xl mx-auto px-6 grid lg:grid-cols-[1fr_28rem] gap-12 items-center">
+      <div className="relative font-sans w-full max-w-5xl mx-auto px-6 grid lg:grid-cols-[minmax(0,1fr)_28rem] gap-12 items-center">
 
         {/* LEFT: HERO + ROBOT (desktop only) */}
-        <div className="hidden lg:flex flex-col gap-5">
+        <div className="hidden lg:flex flex-col gap-5 min-w-0">
           <Hero isLogin={isLogin} />
           {robot}
         </div>
