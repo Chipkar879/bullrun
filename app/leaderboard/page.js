@@ -243,7 +243,7 @@ function Confetti() {
 
 function applyScope(query, scope, profile) {
   // Staff are not paying students, so they never appear on any ranking.
-  query = onlyRanked(query);
+  query = onlyRanked(query).eq('hide_from_public', false);
   if (scope === 'school' && profile?.school_id) {
     return query.eq('school_id', profile.school_id);
   }
@@ -296,7 +296,7 @@ export default function Leaderboard() {
             .maybeSingle();
 
           if (mineError) throw mineError;
-          myValue = mine?.net_worth ?? null;
+          myValue = currentProfile.hide_from_public ? null : (mine?.net_worth ?? null);
         }
 
         const ranked = myValue !== null && Number.isFinite(Number(myValue));
