@@ -27,7 +27,7 @@ const BX_CSS = [
   '.bx-conf{position:absolute;top:0;border-radius:2px;animation:bxFall linear forwards}',
   '.bx-marq{display:flex;width:max-content;animation:bxMarq 18s linear infinite}',
   '.bx-draw{stroke-dasharray:1;animation:bxDraw 3.5s ease-in-out infinite}',
-  '.bx-chip{position:absolute;padding:6px 12px;border-radius:999px;font:900 11px ui-monospace,monospace;letter-spacing:.06em;background:rgba(20,24,20,.75);border:1px solid rgba(163,230,53,.3);backdrop-filter:blur(6px);animation:bxBob 5s ease-in-out infinite}',
+  '.bx-chip{position:absolute;padding:6px 12px;border-radius:999px;font:900 11px ui-monospace,monospace;letter-spacing:.06em;background:color-mix(in srgb,var(--color-bull-surface) 88%,transparent);border:1px solid rgba(132,204,22,.5);box-shadow:0 4px 14px rgba(0,0,0,.08);backdrop-filter:blur(6px);animation:bxBob 5s ease-in-out infinite}',
   '@media (prefers-reduced-motion:reduce){.bx-orb,.bx-candle,.bx-text,.bx-ring::before,.btn-shine::after,.bx-marq,.bx-conf,.bx-draw,.bx-chip{animation:none}.bx-draw{stroke-dashoffset:0}}',
 ].join(' ');
 
@@ -52,10 +52,10 @@ function BackgroundFX() {
         {candles.map((h, i) => (
           <div key={i} className="bx-candle" style={{ left: (3 + i * 7) + '%', height: h, background: i % 3 === 0 ? '#f43f5e' : '#a3e635', animationDelay: (-i * 1.9) + 's', animationDuration: (11 + (i % 5) * 2) + 's' }} />
         ))}
-        <div className="bx-chip hidden xl:block" style={{ top: '16%', left: '2%', color: '#a3e635' }}>📈 RELIANCE +2.4%</div>
-        <div className="bx-chip hidden xl:block" style={{ top: '80%', left: '30%', color: '#f43f5e', animationDelay: '-2s' }}>📉 NIFTY -0.8%</div>
-        <div className="bx-chip hidden xl:block" style={{ top: '12%', right: '2%', color: '#fde047', animationDelay: '-3.5s' }}>🏆 RANK #1</div>
-        <div className="bx-chip hidden xl:block" style={{ top: '86%', right: '4%', color: '#34d399', animationDelay: '-1s' }}>🔥 7 DAY STREAK</div>
+        <div className="bx-chip hidden xl:block" style={{ top: '16%', left: '2%', color: '#4d7c0f' }}>📈 RELIANCE +2.4%</div>
+        <div className="bx-chip hidden xl:block" style={{ top: '82%', left: '3%', color: '#be123c', animationDelay: '-2s' }}>📉 NIFTY -0.8%</div>
+        <div className="bx-chip hidden xl:block" style={{ top: '12%', right: '2%', color: '#a16207', animationDelay: '-3.5s' }}>🏆 RANK #1</div>
+        <div className="bx-chip hidden xl:block" style={{ top: '86%', right: '4%', color: '#047857', animationDelay: '-1s' }}>🔥 7 DAY STREAK</div>
       </div>
     </>
   );
