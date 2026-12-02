@@ -1,3 +1,4 @@
+import HourReminder from '@/components/HourReminder';
 import ActivityTracker from '@/components/ActivityTracker';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, JSON_LD } from '@/lib/site';
 import ThemeCustomizer from '@/components/ThemeCustomizer';
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col bg-bull-bg text-slate-100 antialiased selection:bg-bull-lime selection:text-bull-ink">
         <ActivityTracker />
         <SiteStatus />{children}
+        <HourReminder />
         <footer className="mt-auto border-t border-bull-line px-4 py-4 text-center text-xs leading-relaxed text-bull-muted">
           Bull Run is an educational game. All prices are simulated, no real money is used, and nothing here is investment advice. Not affiliated with NSE, BSE or SEBI.
         </footer>
