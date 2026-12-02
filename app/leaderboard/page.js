@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
 import RankBadge from '@/components/RankBadge';
+import RankFrame, { rankTier } from '@/components/RankFrame';
 import { RANKS } from '@/lib/ranks';
 import { avatarById } from '@/lib/gamification';
 import { onlyRanked, aheadOf } from '@/lib/netWorthRank';
@@ -170,6 +171,19 @@ function Avatar({ id, size = 'h-10 w-10 text-lg' }) {
     >
       {a.emoji}
     </span>
+  );
+}
+
+function FramedAvatar({ id, rankId, size, plain }) {
+  const rank = RANKS.find((r) => r.id === rankId);
+  if (!rank || !rankTier(rank.name)) return <Avatar id={id} size={plain} />;
+  const a = avatarById(id);
+  return (
+    <RankFrame rank={rank.name} size={size}>
+      <span aria-hidden="true" className="grid h-full w-full select-none place-items-center rounded-full" style={{ background: "linear-gradient(135deg, " + a.from + ", " + a.to + ")", fontSize: size * 0.3 }}>
+        {a.emoji}
+      </span>
+    </RankFrame>
   );
 }
 
@@ -711,10 +725,7 @@ export default function Leaderboard() {
                       </span>
                     </div>
 
-                    <Avatar
-                      id={trader.avatar}
-                      size={first ? 'h-16 w-16 sm:h-20 sm:w-20 text-3xl sm:text-4xl' : 'h-12 w-12 sm:h-14 sm:w-14 text-2xl sm:text-3xl'}
-                    />
+                    <FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={first ? 104 : 80} plain={first ? 'h-16 w-16 sm:h-20 sm:w-20 text-3xl sm:text-4xl' : 'h-12 w-12 sm:h-14 sm:w-14 text-2xl sm:text-3xl'} />
 
                     <div
                       className={
@@ -882,7 +893,7 @@ export default function Leaderboard() {
 
                           <td className="px-2 py-4 sm:px-4">
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="hidden sm:inline-flex"><Avatar id={trader.avatar} /></span>
+                              <span className="hidden sm:inline-flex"><FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={60} /></span>
                               <span
                                 className={
                                   'text-xs sm:text-sm font-black break-words ' +
