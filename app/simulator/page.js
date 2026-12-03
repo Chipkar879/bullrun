@@ -1011,6 +1011,7 @@ export default function RealSimulatorPage() {
     <>
       <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-16 pb-16">
         <style>{SIM_CSS}</style>
+        <style>{'@media (max-width:639px){[data-m=orders],[data-m=orders] tbody{display:block;width:100%}[data-m=orders] thead{display:none}[data-m=orders] tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}[data-m=orders] td{display:block!important;min-width:0;padding:0!important;white-space:normal!important}[data-m=orders] td:nth-child(even){justify-self:end;text-align:right}[data-m=orders] td:nth-child(n+3)::before{display:block;font:700 12px system-ui,sans-serif;opacity:.65}[data-m=orders] td:nth-child(3)::before{content:"Units"}[data-m=orders] td:nth-child(4)::before{content:"Price"}[data-m=orders] td:nth-child(5)::before{content:"Order value"}[data-m=orders] td:nth-child(6)::before{content:"Net P/L"}[data-m=orders] td:nth-child(7)::before{content:"Status"}[data-m=orders] td:nth-child(8)::before{content:"Date"}[data-m=orders] td:only-child{grid-column:1/-1}}'}</style>
         <style>{'@media (max-width:1023px){[data-m=root]{display:flex;flex-direction:column;gap:12px;padding-top:12px}[data-m=root]>*{order:7;margin-top:0!important;margin-bottom:0!important}[data-m=root]>.sim-desk,[data-m=grid],[data-m=c1],[data-m=c3]{display:contents!important}.sim-desk>*{order:0}[data-m=c1]>*{order:1}[data-m=c1]>:last-child{order:6}[data-m=watch]{order:2}[data-m=root]>[data-m=chart]{order:3}[data-m=c3]>*{order:5}[data-m=c3]>#order-desk{order:4}}'}</style>
         <style>{'@media (max-width:639px){[data-top-actions]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible!important}[data-top-actions]>button{display:flex!important;align-items:center;justify-content:center;min-width:0;padding-left:6px!important;padding-right:6px!important;font-size:12px!important;white-space:nowrap}}'}</style>
         <Navbar />
@@ -1442,7 +1443,7 @@ export default function RealSimulatorPage() {
               <p className="text-sm text-slate-400 py-6 text-center">{historyLoading ? 'Loading\u{2026}' : 'No orders yet. Your buys and sells will be listed here.'}</p>
             ) : (
               <div className="overflow-x-auto rounded-xl border border-bull-line">
-                <table className="w-full text-xs sm:text-sm sm:min-w-[640px] [&_td]:px-2 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
+                <table data-m="orders" className="w-full text-xs sm:text-sm sm:min-w-[640px] [&_td]:px-2 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
                   <thead className="bg-bull-raised text-slate-400 text-xs">
                     <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Net P/L', 'Status', 'Date'].map((h) => <th key={h} className={'text-left font-bold px-4 py-3' + (['Order value', 'Status', 'Date'].includes(h) ? ' hidden sm:table-cell' : '')}>{h}</th>)}</tr>
                   </thead>
