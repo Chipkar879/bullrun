@@ -1011,6 +1011,7 @@ export default function RealSimulatorPage() {
     <>
       <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-16 pb-16">
         <style>{SIM_CSS}</style>
+        <style>{'@media (max-width:639px){[data-top-actions]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible!important}[data-top-actions]>button{display:flex!important;align-items:center;justify-content:center;min-width:0;padding-left:6px!important;padding-right:6px!important;font-size:12px!important;white-space:nowrap}}'}</style>
         <Navbar />
         <div className="relative max-w-[1560px] mx-auto px-3 sm:px-5 space-y-4">
           {/* First screen: everything except the graph */}
@@ -1043,7 +1044,7 @@ export default function RealSimulatorPage() {
                   onChange={(e) => setAssetSearch(e.target.value)}
                   placeholder="Search any asset"
                   aria-label="Search any asset"
-                  className="h-9 min-w-0 flex-1 sm:w-56 lg:w-40 2xl:w-56 bg-bull-surface border border-bull-line rounded-xl px-3 text-sm focus:outline-none focus:border-bull-lime"
+                  className="h-9 min-w-0 w-full basis-full sm:basis-auto sm:flex-1 sm:w-56 lg:w-40 2xl:w-56 bg-bull-surface border border-bull-line rounded-xl px-3 text-sm focus:outline-none focus:border-bull-lime"
                 />
               </div>
             </header>
@@ -1171,7 +1172,7 @@ export default function RealSimulatorPage() {
                   </div>
                 </div>
                 <p className="shrink-0 pt-2 text-center text-xs text-slate-500">
-                  {listAssets.length > 6 ? 'Scroll for ' + (listAssets.length - 6) + ' more' : 'All assets shown'}
+                  {listAssets.length > 6 ? <><span className="hidden lg:inline">{'Scroll for ' + (listAssets.length - 6) + ' more'}</span><span className="lg:hidden">All assets shown</span></> : 'All assets shown'}
                 </p>
               </aside>
 
