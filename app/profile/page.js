@@ -8,6 +8,7 @@ import RankBadge from '@/components/RankBadge';
 import { RANKS, getRank } from '@/lib/ranks';
 import { supabase } from '@/lib/supabase';
 import { getWorldRank } from '@/lib/netWorthRank';
+import { getTimes, fmtTime } from '@/lib/usageTime';
 import { AVATARS, BADGES, LEVELS, RARITY, BB_TO_CASH, MIN_BB, avatarById } from '@/lib/gamification';
 
 const inr = (n) => '\u20B9' + Math.round(Number(n) || 0).toLocaleString('en-IN');
@@ -196,6 +197,13 @@ export default function ProfilePage() {
   const [picker, setPicker] = useState(false);
   const [bbInput, setBbInput] = useState('');
   const [conv, setConv] = useState({ message: '', ok: false, busy: false });
+  const [times, setTimes] = useState({ today: 0, week: 0 });
+  useEffect(() => {
+    const up = () => setTimes(getTimes());
+    up();
+    const t = setInterval(up, 15000);
+    return () => clearInterval(t);
+  }, []);
 
   const api = useCallback(async (url, body) => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -314,7 +322,9 @@ export default function ProfilePage() {
   const signOut = async () => {
     try {
       await supabase.auth.signOut();
+      const keepTime = window.localStorage.getItem('bullrun_time');
       window.localStorage.clear();
+      if (keepTime) window.localStorage.setItem('bullrun_time', keepTime);
       window.sessionStorage.clear();
     } catch (err) {
       console.error('Sign out error', err);
@@ -475,6 +485,17 @@ export default function ProfilePage() {
           </section>
         ) : (
           <>
+            {/* Time spent */}
+            <section className="grid grid-cols-2 gap-3">
+              {[['Today', times.today, '\u23F1\uFE0F', '#19C6B4'], ['This week', times.week, '\u{1F4C5}', '#B28DFF']].map(([l, v, ic, accent]) => (
+                <div key={l} className={card + ' pf-rise pf-tilt p-4 relative overflow-hidden'} style={{ borderColor: accent + '55' }}>
+                  <div className="absolute inset-x-0 top-0 h-1" style={{ background: 'linear-gradient(90deg, transparent, ' + accent + ', transparent)' }} />
+                  <p className="text-xs font-bold text-slate-400 flex items-center gap-1.5"><span className="text-base" aria-hidden="true">{ic}</span>Time on Bull Run, {l.toLowerCase()}</p>
+                  <p className="text-2xl font-black font-mono tabular-nums mt-1 text-white">{fmtTime(v)}</p>
+                </div>
+              ))}
+            </section>
+            
             {/* Stats */}
             <section className="grid grid-cols-2 lg:grid-cols-5 gap-3">
               {statCards.map(([l, v, fmt, c, icon, accent], i) => (

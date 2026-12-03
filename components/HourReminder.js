@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { tickTime } from '@/lib/usageTime';
 
 const KEY = 'bullrun_usage';
 const HOUR = 60 * 60 * 1000;
@@ -43,7 +44,8 @@ export default function HourReminder() {
     };
 
     const timer = setInterval(tick, 15000);
-    return () => clearInterval(timer);
+    const clock = setInterval(() => { if (!document.hidden) tickTime(); }, 5000);
+    return () => { clearInterval(timer); clearInterval(clock); };
   }, []);
 
   useEffect(() => {
