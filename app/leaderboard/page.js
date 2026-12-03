@@ -901,7 +901,7 @@ export default function Leaderboard() {
 
                           <td className="px-2 py-4 sm:px-4">
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="hidden sm:inline-flex"><FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={60} /></span>
+                              <span className="inline-flex shrink-0"><FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={narrow ? 40 : 60} plain="h-8 w-8 text-base sm:h-10 sm:w-10 sm:text-lg" /></span>
                               <span
                                 className={
                                   'text-xs sm:text-sm font-black break-words ' +
@@ -924,7 +924,7 @@ export default function Leaderboard() {
 
                           <td className="px-2 py-4 sm:px-4 text-right">
                             <div className="font-mono text-xs sm:text-sm font-black text-emerald-400 tabular-nums">
-                              {formatMoney(worthOf(trader))}
+                              {narrow ? '\u20B9' + Math.round(worthOf(trader)).toLocaleString('en-IN') : formatMoney(worthOf(trader))}
                             </div>
                           </td>
                         </tr>
