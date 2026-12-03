@@ -581,7 +581,7 @@ export default function ProfilePage() {
               <section className={card + ' pf-rise p-6 space-y-4'} style={{ animationDelay: '.45s' }}>
                 <div className="flex items-baseline justify-between">
                   <h2 className="text-lg font-black text-white">Rank ladder</h2>
-                  <span className="text-sm font-bold" style={{ color: c0 }}>{rk.rank.name}{rk.next ? ' > ' + rk.next.name : ''}</span>
+                  
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
                   {RANKS.map((r, i) => {
