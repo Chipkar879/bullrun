@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
+import InstallApp from '@/components/InstallApp';
 import RankBadge from '@/components/RankBadge';
 import { RANKS, getRank } from '@/lib/ranks';
 import { supabase } from '@/lib/supabase';
@@ -623,6 +624,8 @@ export default function ProfilePage() {
             </section>
           </>
         )}
+
+        <InstallApp className={card} />
 
         <section className={card + ' p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm'}>
           <div><p className="text-xs font-bold text-slate-400">Email</p><p className="font-mono [overflow-wrap:anywhere]">{me.email.split('@')[0]}<wbr />@{me.email.split('@')[1]}</p></div>
