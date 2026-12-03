@@ -265,6 +265,14 @@ export default function Leaderboard() {
   const [ranks, setRanks] = useState({});
   const [ranksFailed, setRanksFailed] = useState(false);
   const [party, setParty] = useState(0);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia('(max-width: 639px)');
+    const f = () => setNarrow(m.matches);
+    f();
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
 
   const profileRef = useRef(null);
   const requestRef = useRef(0);
@@ -725,7 +733,7 @@ export default function Leaderboard() {
                       </span>
                     </div>
 
-                    <FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={first ? 104 : 80} plain={first ? 'h-16 w-16 sm:h-20 sm:w-20 text-3xl sm:text-4xl' : 'h-12 w-12 sm:h-14 sm:w-14 text-2xl sm:text-3xl'} />
+                    <FramedAvatar id={trader.avatar} rankId={rankIdFor(trader.id)} size={narrow ? (first ? 80 : 60) : (first ? 104 : 80)} plain={first ? 'h-16 w-16 sm:h-20 sm:w-20 text-3xl sm:text-4xl' : 'h-12 w-12 sm:h-14 sm:w-14 text-2xl sm:text-3xl'} />
 
                     <div
                       className={

@@ -92,6 +92,7 @@ export default function Navbar() {
   }, []);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
+  useEffect(() => { setIsMobileMenuOpen(false); }, [pathname]);
 
   // Teachers and school admins are staff, not paying students: keep them out of the student pages.
   const STUDENT_ONLY = ['/modules', '/simulator', '/arena', '/quiz', '/leaderboard', '/pricing'];
@@ -197,7 +198,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Toggle */}
             <button 
-              className="flex flex-col gap-1.5 md:hidden p-1.5 text-slate-300 focus:outline-none z-50"
+              className="flex flex-col items-center justify-center gap-1.5 md:hidden h-11 w-11 text-slate-300 focus:outline-none z-50"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle Navigation"
             >
@@ -209,7 +210,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Drawer */}
-        <div className={`absolute top-full left-0 right-0 w-full bg-bull-surface border-b border-bull-line shadow-2xl p-5 flex flex-col gap-2.5 text-xs font-bold text-slate-300 md:hidden transition-all duration-300 origin-top ${isMobileMenuOpen ? 'scale-y-100 opacity-100 visible' : 'scale-y-0 opacity-0 invisible'}`}>
+        <div className={`absolute top-full left-0 right-0 w-full bg-bull-surface border-b border-bull-line shadow-2xl p-4 flex flex-col gap-1.5 text-sm font-bold text-slate-300 md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto [&>a]:min-h-11 [&>a]:flex [&>a]:items-center transition-all duration-300 origin-top ${isMobileMenuOpen ? 'scale-y-100 opacity-100 visible' : 'scale-y-0 opacity-0 invisible'}`}>
           {schoolRole ? (
             <>
               {schoolLinks.map((l) => (
