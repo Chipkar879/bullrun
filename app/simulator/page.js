@@ -63,6 +63,12 @@ const SIM_CSS = `
 .sim-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--color-bull-line); }
 .sim-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; max-height: 60vh; }
 .sim-foot { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--color-bull-line); }
+@media (max-width: 1023px) {
+  .sim-watch { height: auto; }
+  .sim-watch-list { position: static; overflow: visible; scroll-snap-type: none; }
+  .sim-watch-row { height: auto; min-height: 56px; }
+  .sim-body { max-height: none; overflow-y: visible; }
+}
 @media (min-width: 1024px) {
   .sim-desk { height: calc(100vh - 4rem); height: calc(100dvh - 4rem); min-height: 580px; max-height: 920px; }
   .sim-watch { flex: 1 1 0; height: auto; min-height: 0; }

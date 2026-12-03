@@ -28,7 +28,7 @@ const pill = (on) =>
   'text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap border transition-colors cursor-pointer ' +
   (on ? 'border-bull-lime bg-bull-lime/20 text-white' : 'border-bull-line text-slate-400 hover:text-white');
 const tab = (on) =>
-  'text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors cursor-pointer ' +
+  'text-xs font-bold px-2 sm:px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors cursor-pointer ' +
   (on ? 'bg-bull-lime text-bull-ink shadow-sm' : 'text-slate-400 hover:text-white');
 const segment = 'inline-flex gap-0.5 rounded-xl border border-bull-line bg-bull-raised p-1 max-w-full overflow-x-auto';
 
