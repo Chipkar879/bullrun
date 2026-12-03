@@ -323,13 +323,6 @@ export default function Home() {
   const [pendingClassStudents, setPendingClassStudents] = useState([]);
   const [newClassName, setNewClassName] = useState('');
 
-  // Days left until modules launch
-  const [daysLeft, setDaysLeft] = useState(null);
-  useEffect(() => {
-    const target = new Date('2026-12-02T23:59:59+05:30').getTime();
-    setDaysLeft(Math.max(0, Math.ceil((target - Date.now()) / 86400000)));
-  }, []);
-
   // Sync state with active user sessions and visual cloud profiles
   useEffect(() => {
     const checkUser = async () => {
@@ -445,20 +438,14 @@ export default function Home() {
 
   const ASSET_TYPES = ['\u20B9', '$', '\uD83D\uDE80', '\uD83D\uDCC8', '\uD83D\uDCC9', '\u20BF', '\uD83D\uDCCA', '\uD83D\uDCBC', '\uD83D\uDCB3', '\uD83D\uDC8E'];
 
-  // Shared "coming soon" overlay for module cards
-  const ComingSoonBadge = () => (
+  // Shared "launched" badge for module cards
+  const LaunchedBadge = () => (
     <>
-      <span className="absolute top-4 right-4 bg-amber-950/60 border border-amber-900/60 text-amber-300 text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
-        🚧 Under Construction
+      <span className="absolute top-4 right-4 bg-bull-lime text-bull-ink text-xs font-black uppercase tracking-widest px-2.5 py-1 rounded-full">
+        ✅ Launched
       </span>
-      <div className="pt-3 border-t border-bull-line space-y-1.5">
-        <div className="flex justify-between text-xs font-black uppercase tracking-wider">
-          <span className="text-slate-400">Expected: 2 Dec 2026</span>
-          <span className="text-bull-lime">{daysLeft !== null ? `${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : '...'}</span>
-        </div>
-        <div className="h-1.5 w-full bg-bull-raised rounded-full overflow-hidden">
-          <div className="h-full w-2/3 bg-gradient-to-r from-bull-lime to-bull-teal rounded-full animate-pulse" />
-        </div>
+      <div className="pt-3 border-t border-bull-line">
+        <Link href="/modules" className="text-xs font-black uppercase tracking-wider text-bull-lime hover:underline">Start learning →</Link>
       </div>
     </>
   );
@@ -744,8 +731,8 @@ export default function Home() {
         <div className="text-center space-y-2">
           <h2 className="text-3xl font-black tracking-tight text-white font-poppins">Integrated Trading Academy</h2>
           <p className="text-slate-400 text-xs max-w-md mx-auto font-medium">Master tactical market theories through dynamic self-paced sandbox training paths.</p>
-          <span className="inline-block mt-2 bg-amber-950/40 border border-amber-900/60 text-amber-300 text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
-            🚧 Modules launching 2 Dec 2026
+          <span className="inline-block mt-2 bg-bull-lime text-bull-ink text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
+            ✅ Modules launched
           </span>
         </div>
 
@@ -755,7 +742,7 @@ export default function Home() {
             <h3 className="font-black text-base text-white font-poppins">Market Foundations</h3>
             <p className="text-xs text-slate-400 leading-relaxed font-medium">Understand technical asset pricing loops, stock charts, order structures, and index operations across primary exchanges.</p>
             <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Beginner</span></div>
-            <ComingSoonBadge />
+            <LaunchedBadge />
           </div>
 
           <div className="card relative bg-bull-surface border-2 border-bull-line p-6 rounded-3xl space-y-4 shadow-xl hover:border-bull-lime/50 hover:-translate-y-1 hover:shadow-[0_15px_30px_color-mix(in_srgb,var(--color-bull-lime)_30%,transparent)] transition-all duration-300">
@@ -763,7 +750,7 @@ export default function Home() {
             <h3 className="font-black text-base text-white font-poppins">Technical Analysis</h3>
             <p className="text-xs text-slate-400 leading-relaxed font-medium">Map patterns using support levels, moving averages, and volume indicators to execute quantitative simulator mock plays.</p>
             <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Intermediate</span></div>
-            <ComingSoonBadge />
+            <LaunchedBadge />
           </div>
 
           <div className="card relative bg-bull-surface border-2 border-bull-line p-6 rounded-3xl space-y-4 shadow-xl hover:border-bull-lime/50 hover:-translate-y-1 hover:shadow-[0_15px_30px_color-mix(in_srgb,var(--color-bull-lime)_30%,transparent)] transition-all duration-300">
@@ -771,7 +758,7 @@ export default function Home() {
             <h3 className="font-black text-base text-white font-poppins">Portfolio Risk Management</h3>
             <p className="text-xs text-slate-400 leading-relaxed font-medium">Mitigate drawdown via position sizing models, strict asset tracking ratios, and dynamic algorithmic hedging criteria.</p>
             <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Advanced</span></div>
-            <ComingSoonBadge />
+            <LaunchedBadge />
           </div>
         </div>
       </section>
