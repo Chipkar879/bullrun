@@ -150,6 +150,7 @@ function FitScreen({ children }) {
       if (!outer.current || !inner.current) return;
       const h = inner.current.offsetHeight;
       const ah = outer.current.clientHeight;
+      if (window.innerWidth < 1024) { setFit((p) => (p.s === 1 && p.y === 0 ? p : { s: 1, y: 0 })); return; }
       if (!h || !ah) return;
       const s = Math.max(0.5, Math.min(1, ah / h));
       const y = Math.max(0, (ah - h * s) / 2);
@@ -163,7 +164,7 @@ function FitScreen({ children }) {
     return () => { ro.disconnect(); window.removeEventListener('resize', run); };
   }, []);
   return (
-    <div ref={outer} className="h-full w-full overflow-hidden">
+    <div ref={outer} className="lg:h-full w-full lg:overflow-hidden">
       <div ref={inner} className="w-full" style={{ transform: 'translateY(' + fit.y + 'px) scale(' + fit.s + ')', transformOrigin: 'top center' }}>
         {children}
       </div>
@@ -807,10 +808,10 @@ function SignupForm() {
 
 export default function Signup() {
   return (
-    <main className="relative h-[100dvh] overflow-hidden bg-bull-bg text-slate-100 antialiased">
+    <main className="relative min-h-[100dvh] lg:h-[100dvh] overflow-x-hidden lg:overflow-hidden bg-bull-bg text-slate-100 antialiased">
       <Navbar />
       <BackgroundFX />
-      <section className="relative z-10 h-full pt-[72px] pb-3">
+      <section className="relative z-10 lg:h-full pt-[88px] lg:pt-[72px] pb-10 lg:pb-3">
         <Suspense fallback={<div className="w-full text-center py-12 text-xs font-bold text-slate-500 font-mono">Loading Terminal...</div>}>
           <SignupForm />
         </Suspense>

@@ -308,3 +308,10 @@ iframe[id^="tv-view-wrapper"] [class*="hotkey-"],
 :root[data-mode="light"] .bg-bull-lime {
   box-shadow: inset 0 0 0 1px rgba(10, 18, 38, 0.16), 0 4px 12px -4px rgba(10, 18, 38, 0.28);
 }
+
+/* mobile-friendly v1 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:640px){input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}}
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px}}
