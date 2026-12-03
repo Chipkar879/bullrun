@@ -1011,9 +1011,10 @@ export default function RealSimulatorPage() {
     <>
       <main className="min-h-screen bg-bull-bg text-slate-100 antialiased font-sans relative max-w-full overflow-x-hidden pt-16 pb-16">
         <style>{SIM_CSS}</style>
+        <style>{'@media (max-width:1023px){[data-m=root]{display:flex;flex-direction:column;gap:12px;padding-top:12px}[data-m=root]>*{order:7;margin-top:0!important;margin-bottom:0!important}[data-m=root]>.sim-desk,[data-m=grid],[data-m=c1],[data-m=c3]{display:contents!important}.sim-desk>*{order:0}[data-m=c1]>*{order:1}[data-m=c1]>:last-child{order:6}[data-m=watch]{order:2}[data-m=root]>[data-m=chart]{order:3}[data-m=c3]>*{order:5}[data-m=c3]>#order-desk{order:4}}'}</style>
         <style>{'@media (max-width:639px){[data-top-actions]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;overflow:visible!important}[data-top-actions]>button{display:flex!important;align-items:center;justify-content:center;min-width:0;padding-left:6px!important;padding-right:6px!important;font-size:12px!important;white-space:nowrap}}'}</style>
         <Navbar />
-        <div className="relative max-w-[1560px] mx-auto px-3 sm:px-5 space-y-4">
+        <div data-m="root" className="relative max-w-[1560px] mx-auto px-3 sm:px-5 space-y-4">
           {/* First screen: everything except the graph */}
           <div className="sim-desk flex flex-col gap-3 py-3">
             <header className="shrink-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -1052,9 +1053,9 @@ export default function RealSimulatorPage() {
             {portfolioError && <div className="shrink-0 px-3 py-2 rounded-xl text-xs bg-rose-950/40 border border-rose-900/60 text-rose-300 break-words">Portfolio load error: {portfolioError}</div>}
             {marketMessage && <div className="shrink-0 px-3 py-2 rounded-xl text-xs bg-rose-950/40 border border-rose-900/60 text-rose-300">{marketMessage}</div>}
 
-            <section className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-3 lg:flex-1 lg:min-h-0">
+            <section data-m="grid" className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-1 gap-3 lg:flex-1 lg:min-h-0">
               {/* Column 1: money summary and news */}
-              <div className="lg:col-span-3 flex flex-col gap-3 min-w-0 lg:min-h-0">
+              <div data-m="c1" className="lg:col-span-3 flex flex-col gap-3 min-w-0 lg:min-h-0">
                 <div className={card + ' shrink-0 p-4'}>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Net worth</span>
@@ -1118,7 +1119,7 @@ export default function RealSimulatorPage() {
               </div>
 
               {/* Column 2: watchlist, six rows on screen and the rest by scrolling */}
-              <aside className={card + ' lg:col-span-5 flex flex-col min-w-0 lg:min-h-0 p-4'}>
+              <aside data-m="watch" className={card + ' lg:col-span-5 flex flex-col min-w-0 lg:min-h-0 p-4'}>
                 <div className="shrink-0 flex flex-wrap justify-between items-center gap-2">
                   <div className="flex items-baseline gap-2">
                     <h3 className={heading}>Watchlist</h3>
@@ -1177,7 +1178,7 @@ export default function RealSimulatorPage() {
               </aside>
 
               {/* Column 3: portfolio and order ticket */}
-              <div className="lg:col-span-4 flex flex-col gap-3 min-w-0 lg:min-h-0">
+              <div data-m="c3" className="lg:col-span-4 flex flex-col gap-3 min-w-0 lg:min-h-0">
                 <div className={card + ' shrink-0 p-4 min-w-0'}>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-baseline gap-2">
@@ -1401,7 +1402,7 @@ export default function RealSimulatorPage() {
           </div>
 
           {/* Price graph */}
-          <section className={card + ' p-4 sm:p-5 min-w-0'}>
+          <section data-m="chart" className={card + ' p-4 sm:p-5 min-w-0'}>
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
               <div className="min-w-0">
                 <div className="text-xs uppercase font-bold tracking-wider text-slate-500">{activeAsset.sector}</div>
