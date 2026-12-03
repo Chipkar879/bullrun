@@ -1434,9 +1434,9 @@ export default function RealSimulatorPage() {
               <p className="text-sm text-slate-400 py-6 text-center">{historyLoading ? 'Loading\u{2026}' : 'No orders yet. Your buys and sells will be listed here.'}</p>
             ) : (
               <div className="overflow-x-auto rounded-xl border border-bull-line">
-                <table className="w-full text-sm min-w-[640px]">
+                <table className="w-full text-xs sm:text-sm sm:min-w-[640px] [&_td]:px-2 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
                   <thead className="bg-bull-raised text-slate-400 text-xs">
-                    <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Net P/L', 'Status', 'Date'].map((h) => <th key={h} className="text-left font-bold px-4 py-3">{h}</th>)}</tr>
+                    <tr>{['Asset', 'Side', 'Units', 'Price', 'Order value', 'Net P/L', 'Status', 'Date'].map((h) => <th key={h} className={'text-left font-bold px-4 py-3' + (['Order value', 'Status', 'Date'].includes(h) ? ' hidden sm:table-cell' : '')}>{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {recentRows.map((row) => (
@@ -1450,10 +1450,10 @@ export default function RealSimulatorPage() {
                         <td className="px-4 py-3"><span className={'text-xs font-black px-2 py-0.5 rounded-full ' + (row.side === 'BUY' ? 'bg-emerald-900/50 text-bull-teal' : 'bg-rose-900/50 text-bull-coral')}>{row.side === 'BUY' ? 'Bought' : 'Sold'}</span></td>
                         <td className="px-4 py-3 font-mono">{Number(row.qty)}</td>
                         <td className="px-4 py-3 font-mono">{money(row.price)}</td>
-                        <td className="px-4 py-3 font-mono">{money(row.gross)}</td>
+                        <td className="px-4 py-3 font-mono hidden sm:table-cell">{money(row.gross)}</td>
                         <td className="px-4 py-3"><NetPnl row={row} net={netById[row.id]} /></td>
-                        <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-bull-teal" />Completed</span></td>
-                        <td className="px-4 py-3 text-slate-400 whitespace-nowrap">{new Date(row.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })}</td>
+                        <td className="px-4 py-3 hidden sm:table-cell"><span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-bull-teal" />Completed</span></td>
+                        <td className="px-4 py-3 text-slate-400 whitespace-nowrap hidden sm:table-cell">{new Date(row.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })}</td>
                       </tr>
                       {openRow === 't:' + row.id && (
                         <tr className="border-t border-bull-line">
