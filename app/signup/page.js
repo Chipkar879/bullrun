@@ -406,14 +406,19 @@ function SignupForm() {
 
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data: signedIn, error } = await supabase.auth.signInWithPassword({
           email: formData.email,
           password: formData.password,
         });
         if (error) throw error;
 
         setMood('success');
-        say(`Credentials verified! Access granted, ${formData.email.split('@')[0]}.`);
+        let first = formData.email.split('@')[0];
+        try {
+          const { data: prof } = await supabase.from('profiles').select('name').eq('id', signedIn.user.id).maybeSingle();
+          if (prof && prof.name) first = prof.name.trim().split(/\s+/)[0];
+        } catch (e) {}
+        say(`Credentials verified! Access granted, ${first}.`);
         setTimeout(() => {
           goToLanding();
         }, 800);
