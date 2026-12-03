@@ -361,10 +361,17 @@ export default function ChartWorkspace({ symbol, range, onRange, trades }) {
     setOpenNews(null);
     const load = async () => {
       try {
-        const res = await fetch(`/api/historical-prices?candles=${encodeURIComponent(symbol)}&range=${range}`, { cache: 'no-store' });
+        const ctl = new AbortController();
+        const stop = setTimeout(() => ctl.abort(), 15000);
+        let res;
+        try { res = await fetch(`/api/historical-prices?candles=${encodeURIComponent(symbol)}&range=${range}`, { cache: 'no-store', signal: ctl.signal }); } finally { clearTimeout(stop); }
         if (!res.ok) throw new Error('chart');
         const json = await res.json();
-        if (!cancelled) { setData(json); setFailed(false); }
+        if (!cancelled) {
+          if (json.symbol !== symbol || json.range !== range) console.warn('Chart API replied for', json.symbol, json.range, 'but we asked for', symbol, range);
+          setData({ ...json, reqSymbol: symbol, reqRange: range });
+          setFailed(false);
+        }
       } catch (e) {
         if (!cancelled) setFailed(true);
       }
@@ -374,7 +381,7 @@ export default function ChartWorkspace({ symbol, range, onRange, trades }) {
     return () => { cancelled = true; clearInterval(timer); };
   }, [symbol, range]);
 
-  const ready = data && data.symbol === symbol && data.range === range;
+  const ready = data && data.reqSymbol === symbol && data.reqRange === range;
   const selected = ready ? (data.news || []).find((n) => n.id === openNews) : null;
 
   return (
