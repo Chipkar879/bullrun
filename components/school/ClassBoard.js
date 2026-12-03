@@ -42,7 +42,7 @@ const TONES = {
 
 function Chip({ tone = 'slate', children }) {
   return (
-    <span className={'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-bold ' + TONES[tone]}>
+    <span className={'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[12px] font-bold ' + TONES[tone]}>
       {children}
     </span>
   );
@@ -87,7 +87,7 @@ function Modal({ onClose, tab, children }) {
     >
       <div className="cb-pop relative flex max-h-[88vh] w-full max-w-lg flex-col rounded-2xl border border-bull-line bg-bull-surface shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
         {tab && (
-          <div className="absolute -top-7 left-6 rounded-t-xl border border-b-0 border-bull-line bg-bull-surface px-4 py-1.5 text-[11px] font-black uppercase tracking-widest text-bull-lime">
+          <div className="absolute -top-7 left-6 rounded-t-xl border border-b-0 border-bull-line bg-bull-surface px-4 py-1.5 text-[12px] font-black uppercase tracking-widest text-bull-lime">
             {tab}
           </div>
         )}
@@ -234,7 +234,7 @@ function Dossier({ cls, index, onClose, onData }) {
         </div>
 
         <div className="rounded-xl border border-bull-line bg-bull-bg/60 p-3">
-          <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">Class teacher</p>
+          <p className="text-[12px] font-black uppercase tracking-widest text-slate-500">Class teacher</p>
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-white">{cls.teacher.name || 'Not set'}</p>
@@ -245,7 +245,7 @@ function Dossier({ cls, index, onClose, onData }) {
         </div>
 
         <form onSubmit={add} className="space-y-2.5">
-          <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">Add a student</p>
+          <p className="text-[12px] font-black uppercase tracking-widest text-slate-500">Add a student</p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <input className={inputCls} placeholder="Student name" value={name} onChange={(e) => setName(e.target.value)} />
             <input type="email" className={inputCls} placeholder="Student email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -261,7 +261,7 @@ function Dossier({ cls, index, onClose, onData }) {
         </form>
 
         <div className="space-y-2">
-          <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">Students</p>
+          <p className="text-[12px] font-black uppercase tracking-widest text-slate-500">Students</p>
           {cls.students.length === 0 && cls.invites.length === 0 && (
             <p className="rounded-xl border border-dashed border-bull-line px-3 py-6 text-center text-sm text-slate-500">No students yet. Add the first one above.</p>
           )}
@@ -459,12 +459,12 @@ export default function ClassBoard() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-white">{s.name || s.email}</span>
-                    <span className="block truncate text-[11px] text-slate-400">{s.email}</span>
+                    <span className="block truncate text-[12px] text-slate-400">{s.email}</span>
                   </span>
                   <select
                     value=""
                     onChange={(e) => askMove(s, data.classes.find((x) => String(x.id) === e.target.value))}
-                    className="max-w-[92px] rounded-lg border border-bull-line bg-bull-bg px-1.5 py-1 text-[11px] font-bold text-slate-200 outline-none focus:border-bull-lime"
+                    className="max-w-[92px] rounded-lg border border-bull-line bg-bull-bg px-1.5 py-1 text-[12px] font-bold text-slate-200 outline-none focus:border-bull-lime"
                   >
                     <option value="" disabled>Move to...</option>
                     {data.classes.map((c) => (

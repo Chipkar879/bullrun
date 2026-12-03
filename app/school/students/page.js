@@ -27,7 +27,7 @@ const initials = (n) => (String(n).match(/[A-Za-z0-9]+/g) || ['?']).slice(0, 2).
 function Stat({ label, value, accent }) {
   return (
     <div className="rounded-xl border border-bull-line bg-bull-bg/60 p-3.5">
-      <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">{label}</p>
+      <p className="text-[12px] font-black uppercase tracking-widest text-slate-500">{label}</p>
       <p className={'mt-1 text-xl font-black ' + (accent || 'text-white')}>{value}</p>
     </div>
   );
@@ -39,12 +39,12 @@ function Bars({ bars }) {
     <div className="flex h-40 items-end gap-2">
       {bars.map((b, i) => (
         <div key={b.day} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-          <span className="text-[10px] font-bold text-slate-400">{b.seconds ? dur(b.seconds) : ''}</span>
+          <span className="text-[12px] font-bold text-slate-400">{b.seconds ? dur(b.seconds) : ''}</span>
           <div
             className="w-full rounded-t-lg transition-all duration-700"
             style={{ height: Math.max(b.seconds ? 6 : 2, (b.seconds / max) * 100) + '%', background: b.seconds ? grad(i) : 'rgba(148,163,184,.25)' }}
           />
-          <span className="text-[11px] font-bold text-slate-500">{dayLabel(b.day)}</span>
+          <span className="text-[12px] font-bold text-slate-500">{dayLabel(b.day)}</span>
         </div>
       ))}
     </div>
@@ -54,7 +54,7 @@ function Bars({ bars }) {
 function Dossier({ s, index }) {
   return (
     <div className="relative space-y-5 rounded-2xl border border-bull-line bg-bull-surface p-5 pt-7">
-      <div className="absolute -top-3 left-5 rounded-t-lg border border-b-0 border-bull-line bg-bull-surface px-3 py-0.5 text-[11px] font-black uppercase tracking-widest text-bull-lime">
+      <div className="absolute -top-3 left-5 rounded-t-lg border border-b-0 border-bull-line bg-bull-surface px-3 py-0.5 text-[12px] font-black uppercase tracking-widest text-bull-lime">
         Student file
       </div>
       <div className="flex items-center gap-3">
@@ -77,7 +77,7 @@ function Dossier({ s, index }) {
       </div>
 
       <div>
-        <p className="mb-3 text-[11px] font-black uppercase tracking-widest text-slate-500">Learning progress | time per day</p>
+        <p className="mb-3 text-[12px] font-black uppercase tracking-widest text-slate-500">Learning progress | time per day</p>
         <Bars bars={s.bars} />
       </div>
     </div>

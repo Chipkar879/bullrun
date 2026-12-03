@@ -527,7 +527,7 @@ export default function ProfilePage() {
                       <ProgressRing pct={lessonPct}>
                         <div>
                           <p className="text-2xl font-black font-mono text-white leading-none">{Math.round(lessonPct)}%</p>
-                          <p className="text-[10px] font-bold text-slate-400 mt-0.5">LESSONS</p>
+                          <p className="text-[12px] font-bold text-slate-400 mt-0.5">LESSONS</p>
                         </div>
                       </ProgressRing>
                       <div>
