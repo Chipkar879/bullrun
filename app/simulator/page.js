@@ -1722,7 +1722,7 @@ export default function RealSimulatorPage() {
                         <button
                           key={key}
                           onClick={() => setHistoryFilter(key)}
-                          className={'text-xs font-bold px-3 py-1.5 rounded-xl ' + (historyFilter === key ? 'bg-bull-lime text-bull-ink' : 'bg-bull-raised text-slate-400 border border-bull-line')}
+                          className={'text-xs font-bold px-4 py-2.5 sm:px-3 sm:py-1.5 rounded-xl ' + (historyFilter === key ? 'bg-bull-lime text-bull-ink' : 'bg-bull-raised text-slate-400 border border-bull-line')}
                         >
                           {label}
                         </button>
@@ -1766,7 +1766,7 @@ export default function RealSimulatorPage() {
                             aria-expanded={openRow === 'h:' + row.id}
                             onClick={() => toggleRow('h:' + row.id)}
                             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRow('h:' + row.id); } }}
-                            className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs items-center cursor-pointer"
+                            className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs items-center cursor-pointer max-sm:[&>*:nth-child(even)]:text-right max-sm:[&>*:nth-child(5)]:col-span-2 max-sm:[&>*:nth-child(5)]:border-t max-sm:[&>*:nth-child(5)]:border-bull-line max-sm:[&>*:nth-child(5)]:pt-2"
                           >
                             <div>
                               <span className={'inline-block text-xs font-black px-2 py-0.5 rounded-md ' + (row.side === 'BUY' ? 'bg-emerald-900/50 text-bull-teal' : 'bg-rose-900/50 text-bull-coral')}>
