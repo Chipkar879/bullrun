@@ -99,7 +99,7 @@ export default function RootLayout({ children }) {
         <ActivityTracker />
         <SiteStatus />{children}
         <HourReminder />
-        <footer className="mt-auto border-t border-bull-line px-4 py-4 text-center text-xs leading-relaxed text-bull-muted">
+        <footer className="mt-auto border-t border-bull-line px-4 pt-4 pb-20 sm:pb-4 text-center text-xs leading-relaxed text-bull-muted">
           Bull Run is an educational game. All prices are simulated, no real money is used, and nothing here is investment advice. Not affiliated with NSE, BSE or SEBI.
         </footer>
         <ThemeCustomizer />

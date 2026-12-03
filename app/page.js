@@ -795,7 +795,7 @@ export default function Home() {
           <div className="w-full md:w-auto z-10 flex flex-col sm:flex-row items-center gap-4 justify-center">
             <Link
               href="/signup"
-              className="px-6 py-4 bg-bull-lime hover:bg-bull-lime-light text-bull-ink text-xs font-black uppercase tracking-wider rounded-xl shadow-lg border-b-2 border-b-bull-lime-dark transform hover:-translate-y-0.5 transition-all text-center w-full sm:w-auto whitespace-nowrap"
+              className="px-6 py-4 bg-bull-lime hover:bg-bull-lime-light text-bull-ink text-xs font-black uppercase tracking-wider rounded-xl shadow-lg border-b-2 border-b-bull-lime-dark transform hover:-translate-y-0.5 transition-all text-center w-full sm:w-auto whitespace-normal sm:whitespace-nowrap"
             >
               Setup Institutional Trial Token
             </Link>

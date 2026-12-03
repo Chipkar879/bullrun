@@ -430,7 +430,7 @@ export default function ProfilePage() {
               {rk && (
                 <div className="flex items-center gap-2.5 justify-center sm:justify-start">
                   <span className="pf-float"><RankBadge rank={rk.rank} size={44} /></span>
-                  <span className="text-lg font-black" style={{ color: c1, textShadow: '0 0 18px ' + c1 + '88' }}>{rk.rank.name}</span>
+                  <span className="text-lg font-black text-white" style={{ textShadow: '0 0 18px ' + c1 + '88' }}>{rk.rank.name}</span>
                 </div>
               )}
               <h1 className="text-3xl sm:text-4xl font-black text-white break-words">{me.name}</h1>
@@ -578,25 +578,25 @@ export default function ProfilePage() {
 
             {/* Rank ladder */}
             {rk && (
-              <section className={card + ' pf-rise p-6 space-y-4'} style={{ animationDelay: '.45s' }}>
+              <section className={card + ' pf-rise p-4 sm:p-6 space-y-4'} style={{ animationDelay: '.45s' }}>
                 <div className="flex items-baseline justify-between">
                   <h2 className="text-lg font-black text-white">Rank ladder</h2>
                   
                 </div>
-                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
                   {RANKS.map((r, i) => {
                     const here = i === rk.index;
                     const reached = i < rk.index;
                     return (
                       <div
                         key={r.id}
-                        className={'pf-tilt rounded-2xl border p-3 text-center ' + (here ? 'pf-pulse bg-bull-raised' : reached ? 'bg-bull-raised/60' : 'border-bull-line bg-bull-bg')}
+                        className={'pf-tilt min-w-0 rounded-2xl border px-1 py-3 sm:px-3 text-center ' + (here ? 'pf-pulse bg-bull-raised' : reached ? 'bg-bull-raised/60' : 'border-bull-line bg-bull-bg')}
                         style={{ '--pf-glow': r.c[1] + '99', ...(here ? { borderColor: r.c[1], boxShadow: '0 0 24px ' + r.c[1] + '66' } : reached ? { borderColor: r.c[1] + '55' } : {}) }}
                       >
                         <div className={'flex justify-center ' + (here ? 'pf-float' : '')}><RankBadge rank={r} size={52} locked={i > rk.index} /></div>
-                        <p className={'text-sm font-black mt-1.5 ' + (i > rk.index ? 'text-slate-400' : 'text-white')}>{r.name}</p>
-                        <p className="text-xs" style={{ color: here ? r.c[1] : undefined }}>
-                          <span className={here ? 'font-black' : 'text-slate-400'}>{here ? '\u2B50 You are here' : reached ? '\u2713 Reached' : r.min.toLocaleString('en-IN') + ' XP'}</span>
+                        <p className={'text-[13px] sm:text-sm font-black mt-1.5 leading-tight break-words ' + (i > rk.index ? 'text-slate-400' : 'text-white')}>{r.name}</p>
+                        <p className="text-xs mt-1">
+                          <span className={here ? 'font-black text-white' : 'text-slate-400'}>{here ? '\u2B50 You are here' : reached ? '\u2713 Reached' : r.min.toLocaleString('en-IN') + ' XP'}</span>
                         </p>
                       </div>
                     );
@@ -625,7 +625,7 @@ export default function ProfilePage() {
         )}
 
         <section className={card + ' p-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm'}>
-          <div><p className="text-xs font-bold text-slate-400">Email</p><p className="font-mono break-all">{me.email}</p></div>
+          <div><p className="text-xs font-bold text-slate-400">Email</p><p className="font-mono [overflow-wrap:anywhere]">{me.email.split('@')[0]}<wbr />@{me.email.split('@')[1]}</p></div>
           <div><p className="text-xs font-bold text-slate-400">Joined</p><p>{me.joined}</p></div>
           <div><p className="text-xs font-bold text-slate-400">About the money</p><p className="text-slate-300">All cash here is practice money. Nothing is bought with real money.</p></div>
         </section>

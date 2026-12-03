@@ -277,7 +277,9 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
 
   const scrollTracks = (dir) => {
     if (trackRef.current) {
-      trackRef.current.scrollBy({ left: dir === 'left' ? -320 : 320, behavior: 'smooth' });
+      const card = trackRef.current.firstElementChild;
+      const step = card ? card.offsetWidth + 16 : 320;
+      trackRef.current.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
     }
   };
 
@@ -545,7 +547,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
           {'\u25c0'}
         </button>
 
-        <div ref={trackRef} className="br-noscroll flex gap-4 overflow-x-auto py-2 px-1 flex-1 scroll-smooth">
+        <div ref={trackRef} className="br-noscroll flex min-w-0 gap-4 overflow-x-auto py-2 px-1 flex-1 scroll-smooth snap-x snap-mandatory sm:snap-none">
           {initialTracks.map((track, idx) => {
             const unlocked = trackUnlocked(idx);
             const selected = trackId === track.id;
@@ -559,11 +561,11 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                 onClick={() => {
                   setTrackId(selected ? null : track.id);
                 }}
-                className={'text-left p-5 rounded-3xl border transition-all duration-300 flex flex-col justify-between min-h-[190px] min-w-[260px] sm:min-w-[290px] max-w-[320px] shrink-0 ' +
+                className={'text-left p-5 rounded-3xl border transition-all duration-300 flex flex-col justify-between min-h-[190px] w-full snap-center sm:w-auto sm:min-w-[290px] sm:max-w-[320px] shrink-0 ' +
                   (unlocked
                     ? selected
-                      ? 'bg-gradient-to-br from-bull-raised to-bull-bg border-bull-lime scale-[1.02] shadow-[0_0_30px_rgba(163,230,53,0.25)]'
-                      : 'bg-bull-surface border-bull-line hover:border-bull-lime/60 hover:scale-[1.02] cursor-pointer'
+                      ? 'bg-gradient-to-br from-bull-raised to-bull-bg border-bull-lime sm:scale-[1.02] shadow-[0_0_30px_rgba(163,230,53,0.25)]'
+                      : 'bg-bull-surface border-bull-line hover:border-bull-lime/60 sm:hover:scale-[1.02] cursor-pointer'
                     : 'bg-bull-surface/40 border-bull-line opacity-40 cursor-not-allowed')}
               >
                 <div>
