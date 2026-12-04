@@ -133,26 +133,17 @@ export default function DailyQuiz() {
   useEffect(() => { setCorrectOption(null); }, [currentIdx]);
 
   /* ---------- data fetchers ---------- */
-  const fetchQuizLeaderboard = useCallback(async (currentUserId) => {
-    const { data: topPlayers } = await supabase
-      .from('profiles')
-      .select('id, name, quiz_points, role')
-      .not('role', 'in', '(teacher,school_admin)')
-      .order('quiz_points', { ascending: false, nullsFirst: false })
-      .order('id', { ascending: true })
-      .limit(10);
-    setQuizLeaderboard(topPlayers || []);
-
-    const { data: allRanks } = await supabase
-      .from('profiles')
-      .select('id, quiz_points')
-      .not('role', 'in', '(teacher,school_admin)')
-      .order('quiz_points', { ascending: false, nullsFirst: false })
-      .order('id', { ascending: true });
-
-    if (allRanks && currentUserId) {
-      const idx = allRanks.findIndex((p) => p.id === currentUserId);
-      if (idx !== -1) setUserRank(idx + 1);
+  const fetchQuizLeaderboard = useCallback(async () => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      const res = await fetch('/api/quiz-leaderboard', { headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store' });
+      if (!res.ok) return;
+      const j = await res.json();
+      setQuizLeaderboard(j.top || []);
+      if (j.rank) setUserRank(j.rank);
+    } catch (e) {
+      console.warn('Quiz standings failed', e);
     }
   }, []);
 
