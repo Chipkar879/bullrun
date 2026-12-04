@@ -9,7 +9,7 @@ import RankBadge from '@/components/RankBadge';
 import { RANKS, getRank } from '@/lib/ranks';
 import { supabase } from '@/lib/supabase';
 import { getWorldRank } from '@/lib/netWorthRank';
-import { getTimes, fmtTime } from '@/lib/usageTime';
+import { fmtTime } from '@/lib/usageTime';
 import { AVATARS, BADGES, LEVELS, RARITY, BB_TO_CASH, MIN_BB, avatarById } from '@/lib/gamification';
 
 const inr = (n) => '\u20B9' + Math.round(Number(n) || 0).toLocaleString('en-IN');
@@ -200,10 +200,19 @@ export default function ProfilePage() {
   const [conv, setConv] = useState({ message: '', ok: false, busy: false });
   const [times, setTimes] = useState({ today: 0, week: 0 });
   useEffect(() => {
-    const up = () => setTimes(getTimes());
+    // Account totals from the server, so every device shows the same time
+    const up = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return;
+        const res = await fetch('/api/my-time', { headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store' });
+        if (res.ok) setTimes(await res.json());
+      } catch (e) {}
+    };
     up();
-    const t = setInterval(up, 15000);
-    return () => clearInterval(t);
+    const t = setInterval(up, 30000);
+    document.addEventListener('visibilitychange', up);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', up); };
   }, []);
 
   const api = useCallback(async (url, body) => {
