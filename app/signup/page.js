@@ -303,7 +303,7 @@ function SignupForm() {
     setSchoolRole(role);
     setFormData((prev) => ({ ...prev, specificClassId: '' }));
     if (role !== 'teacher') setDocumentFile(null);
-    say(role === 'student' ? 'Student track. Enter your school code.' : 'Admin track. I will need your appointment letter.');
+    say(role === 'student' ? 'Student track. Enter your school code.' : 'Admin track. Enter your school code.');
   };
 
   const followInputLength = (valLength) => {
@@ -431,21 +431,7 @@ function SignupForm() {
       } else {
         let uploadedUrl = null;
 
-        if (accountType === 'teacher' && documentFile) {
-          const fileExt = documentFile.name.split('.').pop();
-          const fileName = `${Math.random()}.${fileExt}`;
-          const { error: uploadError } = await supabase.storage
-            .from('teacher-proofs')
-            .upload(fileName, documentFile);
-
-          if (uploadError) throw uploadError;
-
-          const { data: publicUrlData } = supabase.storage
-            .from('teacher-proofs')
-            .getPublicUrl(fileName);
-
-          uploadedUrl = publicUrlData.publicUrl;
-        }
+        
 
         const res = await fetch('/api/auth/signup', {
           method: 'POST',
@@ -737,12 +723,7 @@ function SignupForm() {
                     </div>
                   )}
 
-                  {!isLogin && accountType === 'teacher' && (
-                    <div className="animate-fadeInFast">
-                      <label className="block text-xs font-black uppercase text-amber-400 tracking-wider mb-1 font-mono">Upload Appointment Letter Proof (PDF/Image)</label>
-                      <input type="file" required accept="image/*,application/pdf" className="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-bull-raised file:text-amber-400" onChange={(e) => setDocumentFile(e.target.files[0])} />
-                    </div>
-                  )}
+                  
 
                   <div>
                     <div className="flex justify-between items-center mb-1">
@@ -764,7 +745,7 @@ function SignupForm() {
                       onFocus={() => { setIsTurned(true); setMood('watching'); say("A secret key? Turning around so I don't peek!"); }}
                       onBlur={() => setIsTurned(false)}
                       required={!isForgotMode}
-                      minLength={6}
+                      minLength={isLogin ? 1 : 8}
                     />
                   </div>
 

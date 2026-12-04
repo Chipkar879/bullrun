@@ -1,3 +1,4 @@
+import { limited } from '@/lib/rateLimit';
 import { admin, getUserFromRequest } from '@/lib/supabaseAdmin';
 
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,7 @@ export async function GET(req) {
   try {
     const user = await getUserFromRequest(req);
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (limited('qlb:' + user.id, 40, 60000)) return Response.json({ error: 'Too many requests' }, { status: 429 });
 
     const { data: top, error } = await admin
       .from('profiles')

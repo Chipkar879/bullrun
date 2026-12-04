@@ -46,7 +46,7 @@ export async function POST(request) {
     if (!acceptedTerms) return bad('Please accept the Terms and Privacy Policy to continue.');
     if (!name || name.length > 80) return bad('Please enter your name.');
     if (!email || email.length > 254 || !email.includes('@')) return bad('Please enter a valid email address.');
-    if (password.length < 6 || password.length > 72) return bad('Password must be 6 to 72 characters.');
+    if (password.length < 8 || password.length > 72) return bad('Password must be 8 to 72 characters.');
     if (schoolCode.length > 40) return bad('Invalid school code.');
 
     // 2. Role-specific checks
@@ -97,9 +97,7 @@ export async function POST(request) {
 
     if (role === 'teacher') {
       if (!schoolCode) return bad('School code is required for admin accounts.');
-      if (!documentUrl || documentUrl.length > 500 || !documentUrl.startsWith('https://')) {
-        return bad('An appointment letter is required for admin accounts.');
-      }
+      
     }
 
     // 3. Create the auth user
@@ -129,7 +127,7 @@ export async function POST(request) {
       school_id: usesSchool ? schoolCode : null,
       specific_class_id: role === 'student' && specificClassId ? specificClassId : null,
       verification_status: role === 'teacher' ? 'pending' : 'approved',
-      verification_document_url: role === 'teacher' ? documentUrl : null,
+      verification_document_url: null,
       student_approved: true,
       ...(usesSchool ? { is_premium: true, access_expires_at: (role === 'student' && schoolStatus === 'approved_unpaid') ? new Date(Date.now() + 3 * 86400000).toISOString() : null } : {})
     }]);

@@ -1,3 +1,4 @@
+import { limited } from '@/lib/rateLimit';
 import { admin, getUserFromRequest } from '@/lib/supabaseAdmin';
 import { onlyRanked, aheadOf } from '@/lib/netWorthRank';
 
@@ -14,6 +15,7 @@ export async function GET(req) {
   try {
     const user = await getUserFromRequest(req);
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (limited('lb:' + user.id, 40, 60000)) return Response.json({ error: 'Too many requests' }, { status: 429 });
 
     const url = new URL(req.url);
     const scope = ['world', 'school', 'class'].includes(url.searchParams.get('scope')) ? url.searchParams.get('scope') : 'world';
