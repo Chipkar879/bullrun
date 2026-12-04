@@ -49,9 +49,6 @@ export const metadata = {
   ],
   authors: [{ name: 'Vikrant Chipkar' }],
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
