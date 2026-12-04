@@ -733,7 +733,7 @@ export default function Home() {
           <h2 className="text-3xl font-black tracking-tight text-white font-poppins">Integrated Trading Academy</h2>
           <p className="text-slate-400 text-xs max-w-md mx-auto font-medium">Master tactical market theories through dynamic self-paced sandbox training paths.</p>
           <span className="inline-block mt-2 bg-bull-lime text-bull-ink text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">
-            ✅ Modules launched
+            ✅ 15 modules • 180 submodules launched
           </span>
         </div>
 
@@ -741,24 +741,24 @@ export default function Home() {
           <div className="card relative bg-bull-surface border-2 border-bull-line p-6 rounded-3xl space-y-4 shadow-xl hover:border-bull-lime/50 hover:-translate-y-1 hover:shadow-[0_15px_30px_color-mix(in_srgb,var(--color-bull-lime)_30%,transparent)] transition-all duration-300">
             <div className="h-10 w-10 rounded-xl bg-bull-raised border border-bull-line text-bull-lime flex items-center justify-center text-lg font-black">01</div>
             <h3 className="font-black text-base text-white font-poppins">Market Foundations</h3>
-            <p className="text-xs text-slate-400 leading-relaxed font-medium">Understand technical asset pricing loops, stock charts, order structures, and index operations across primary exchanges.</p>
-            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Beginner</span></div>
+            <p className="text-xs text-slate-400 leading-relaxed font-medium">Money and investing basics, how the stock market works, market structure and regulation, and how to open an account and place your first trade.</p>
+            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">Beginner • 4 Modules • 48 Submodules</span></div>
             <LaunchedBadge />
           </div>
 
           <div className="card relative bg-bull-surface border-2 border-bull-line p-6 rounded-3xl space-y-4 shadow-xl hover:border-bull-lime/50 hover:-translate-y-1 hover:shadow-[0_15px_30px_color-mix(in_srgb,var(--color-bull-lime)_30%,transparent)] transition-all duration-300">
             <div className="h-10 w-10 rounded-xl bg-bull-raised border border-bull-line text-bull-lime flex items-center justify-center text-lg font-black">02</div>
-            <h3 className="font-black text-base text-white font-poppins">Technical Analysis</h3>
-            <p className="text-xs text-slate-400 leading-relaxed font-medium">Map patterns using support levels, moving averages, and volume indicators to execute quantitative simulator mock plays.</p>
-            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Intermediate</span></div>
+            <h3 className="font-black text-base text-white font-poppins">Fundamental and Technical Analysis</h3>
+            <p className="text-xs text-slate-400 leading-relaxed font-medium">Read the economy and company numbers, then learn charts, indicators and trading setups to plan your simulator trades.</p>
+            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">Intermediate • 4 Modules • 48 Submodules</span></div>
             <LaunchedBadge />
           </div>
 
           <div className="card relative bg-bull-surface border-2 border-bull-line p-6 rounded-3xl space-y-4 shadow-xl hover:border-bull-lime/50 hover:-translate-y-1 hover:shadow-[0_15px_30px_color-mix(in_srgb,var(--color-bull-lime)_30%,transparent)] transition-all duration-300">
             <div className="h-10 w-10 rounded-xl bg-bull-raised border border-bull-line text-bull-lime flex items-center justify-center text-lg font-black">03</div>
-            <h3 className="font-black text-base text-white font-poppins">Portfolio Risk Management</h3>
-            <p className="text-xs text-slate-400 leading-relaxed font-medium">Mitigate drawdown via position sizing models, strict asset tracking ratios, and dynamic algorithmic hedging criteria.</p>
-            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">4 Modules • Advanced</span></div>
+            <h3 className="font-black text-base text-white font-poppins">Risk, Strategy and Beyond</h3>
+            <p className="text-xs text-slate-400 leading-relaxed font-medium">Portfolio and risk management, derivatives, investor psychology, taxes, the Bull Run simulator, bonds and gold, and business skills.</p>
+            <div className="pt-2"><span className="text-xs font-black uppercase tracking-wider bg-bull-raised border border-bull-line text-rose-300 px-2.5 py-1 rounded-md">Advanced • 7 Modules • 84 Submodules</span></div>
             <LaunchedBadge />
           </div>
         </div>
