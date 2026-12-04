@@ -71,6 +71,7 @@ export async function middleware(req) {
     const loginUrl = req.nextUrl.clone();
     loginUrl.pathname = '/signup';
     loginUrl.searchParams.set('mode', 'login');
+    loginUrl.searchParams.set('next', pathname);
     return NextResponse.redirect(loginUrl);
   }
 

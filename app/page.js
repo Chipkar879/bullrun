@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import BulzoJoke from '@/components/BulzoJoke';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
 import { useState, useEffect } from 'react';
@@ -482,7 +483,7 @@ export default function Home() {
 
         {/* HEADLINE BLOCK */}
         <div className="space-y-4 max-w-3xl mx-auto select-none">
-          <div className="flex justify-center"><Mascot mood="hello" size={150} eager /></div>
+          <div className="flex flex-col items-center gap-3"><BulzoJoke /><Mascot mood="hello" size={150} eager /></div>
           
           {/* BADGE */}
           <div>

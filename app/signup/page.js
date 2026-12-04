@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import { supabase } from '@/lib/supabase';
 import { goToLanding } from '@/lib/landing';
+import ResumeSession from '@/components/ResumeSession';
 
 /* ---------- visual effects ---------- */
 const BX_CSS = [
@@ -570,7 +571,7 @@ function SignupForm() {
 
         {/* RIGHT: FORM CARD */}
         <div className="w-full max-w-md mx-auto">
-          <div className="hidden lg:flex justify-center -mb-5 relative z-30">{robot}</div>
+          <div className="flex justify-center -mb-5 relative z-30 [zoom:0.65] lg:[zoom:1]">{robot}</div>
           <div className="lg:hidden text-center mb-3">
             <h2 className="text-2xl font-black text-white">
               {isLogin ? <>Markets are open. <span className="bx-text">Get back in.</span></> : <>Trade like a pro. <span className="bx-text">Risk ₹0.</span></>}
@@ -810,6 +811,7 @@ export default function Signup() {
   return (
     <main className="relative min-h-[100dvh] lg:h-[100dvh] overflow-x-hidden lg:overflow-hidden bg-bull-bg text-slate-100 antialiased">
       <Navbar />
+      <ResumeSession />
       <BackgroundFX />
       <section className="relative z-10 lg:h-full pt-[88px] lg:pt-[72px] pb-10 lg:pb-3">
         <Suspense fallback={<div className="w-full text-center py-12 text-xs font-bold text-slate-500 font-mono">Loading Terminal...</div>}>

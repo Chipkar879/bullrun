@@ -83,6 +83,7 @@ export const metadata = {
 };
 
 import SiteStatus from '@/components/SiteStatus';
+import AppSplash from '@/components/AppSplash';
 
 export default function RootLayout({ children }) {
   return (
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
       </head>
       <body className="min-h-full flex flex-col bg-bull-bg text-slate-100 antialiased selection:bg-bull-lime selection:text-bull-ink">
+        <AppSplash />
         <ActivityTracker />
         <SiteStatus />{children}
         <HourReminder />
