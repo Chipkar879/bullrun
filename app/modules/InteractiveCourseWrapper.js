@@ -654,7 +654,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <span className="text-xs font-black uppercase text-bull-lime tracking-widest font-mono">
-                    {mode === 'read' ? 'STORY MODE' : 'QUIZ MODE'}
+                    {mode === 'read' ? 'STORY MODE' : 'LESSON CHECK'}
                   </span>
                   <h3 className="font-black text-base sm:text-lg text-white leading-tight truncate">{lesson.title}</h3>
                 </div>
@@ -822,7 +822,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                     {!result.passed && (
                       <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 text-sm text-amber-100 space-y-1">
                         <p className="font-black">Answers stay hidden until you pass.</p>
-                        <p className="text-amber-200/80">Read the lesson again, then retake the quiz. You need {result.needed} correct to pass.</p>
+                        <p className="text-amber-200/80">Read the lesson again, then retake the lesson check. You need {result.needed} correct to pass.</p>
                       </div>
                     )}
                     {result.passed && quiz.map((q, qi) => {
@@ -864,7 +864,7 @@ export default function InteractiveCourseWrapper({ initialTracks = [] }) {
                       className={'flex-1 py-3 rounded-2xl text-bull-ink font-black text-xs uppercase tracking-wider font-mono active:scale-95 transition ' +
                         (allShown && lastCard ? 'bg-emerald-500 br-glow' : 'bg-bull-lime')}
                     >
-                      {!allShown ? 'SKIP \u23e9' : lastCard ? '\ud83c\udfaf START QUIZ (' + quiz.length + ' QUESTIONS)' : 'NEXT \u2192'}
+                      {!allShown ? 'SKIP \u23e9' : lastCard ? '\ud83c\udfaf START LESSON CHECK (' + quiz.length + ' QUESTIONS)' : 'NEXT \u2192'}
                     </button>
                   </div>
                 </div>

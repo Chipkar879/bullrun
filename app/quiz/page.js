@@ -485,7 +485,7 @@ export default function DailyQuiz() {
         {loading && (
           <div className="text-center text-xs font-bold text-slate-400 py-12 animate-pulse">
             <Mascot mood="thinking" size={96} eager className="mx-auto" />
-            <span className="block mt-2">Getting your quiz ready...</span>
+            <span className="block mt-2">Getting your Daily Quiz ready...</span>
           </div>
         )}
 
@@ -610,7 +610,7 @@ export default function DailyQuiz() {
                       ))}
                       {!growth.hasData && (
                         <text x="255" y="95" textAnchor="middle" fontSize="12" fontWeight="800" fill="#94a3b8">
-                          {user ? 'Play your first quiz to start your growth chart' : 'Login to see your growth'}
+                          {user ? 'Play your first Daily Quiz to start your growth chart' : 'Login to see your growth'}
                         </text>
                       )}
                     </g>
@@ -651,7 +651,7 @@ export default function DailyQuiz() {
               {hasPlayedToday ? (
                 <div className="rounded-2xl border border-bull-line bg-bull-surface px-6 py-3 text-center shadow-inner">
                   <div className="flex justify-center"><Mascot mood="sleepy" size={64} /></div>
-                  <p className="text-xs font-black uppercase tracking-wider text-slate-500">🔒 Attempted today · next quiz in</p>
+                  <p className="text-xs font-black uppercase tracking-wider text-slate-500">🔒 Attempted today · next Daily Quiz in</p>
                   <p className="font-mono text-xl font-black text-bull-lime">{nextQuizIn}</p>
                 </div>
               ) : (
@@ -676,7 +676,7 @@ export default function DailyQuiz() {
                 onClick={() => { setShowQuizLeaderboard(!showQuizLeaderboard); setShowHistory(false); }}
                 className="rounded-2xl border-2 border-bull-line bg-bull-surface px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-300 shadow-md transition-all hover:border-bull-lime/50 hover:text-white"
               >
-                {showQuizLeaderboard ? 'Hide Standings' : 'Check Quiz Rank 🏆'}
+                {showQuizLeaderboard ? 'Hide Standings' : 'Check Daily Quiz Rank 🏆'}
               </button>
             </div>
           </div>
@@ -928,7 +928,7 @@ export default function DailyQuiz() {
                     <th className="w-14 p-3 text-center">Rank</th>
                     <th className="p-3">Trader</th>
                     <th className="p-3">Track</th>
-                    <th className="p-3 text-right">Quiz Payout Balance</th>
+                    <th className="p-3 text-right">Daily Quiz Payout Balance</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-bull-line text-xs font-bold text-slate-300">
