@@ -2,10 +2,14 @@ import crypto from 'crypto';
 import { admin, getUserFromRequest } from '@/lib/supabaseAdmin';
 import { ORDER, getLesson } from '@/lib/moduleData';
 import { moduleNumber } from '@/lib/progressLogic';
+import { calcQuestions } from '@/lib/calcQuiz';
+import EXTRA from '@/app/data/quiz_extra.json';
 
 export const dynamic = 'force-dynamic';
 
 const COUNT = 15;
+const CALC = 3; // fresh number questions in every quiz
+const FROM_BANK = COUNT - CALC;
 const LIMIT_SECONDS = 360; // 5 minutes plus a minute of room for Time Freeze
 const REPEAT_DAYS = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -35,6 +39,8 @@ function bank() {
       out.push({ k: keyOf(q.question), mod, q: q.question, options: q.options.map(String), correct: ci });
     });
   });
+  // Extra questions: each topic is treated like its own module
+  EXTRA.forEach((x) => out.push({ k: keyOf(x.q), mod: 'x-' + x.topic, q: x.q, options: x.options, correct: x.correct }));
   return out;
 }
 
@@ -42,21 +48,22 @@ function bank() {
 function pick(seen) {
   const all = shuffle(bank());
   const fresh = all.filter((x) => !seen.has(x.k));
-  const pool = fresh.length >= COUNT * 2 ? fresh : all;
+  const pool = fresh.length >= FROM_BANK * 2 ? fresh : all;
   const used = new Set();
   const perMod = {};
   const chosen = [];
   const take = (x) => { used.add(x.k); perMod[x.mod] = (perMod[x.mod] || 0) + 1; chosen.push(x); };
   for (const x of pool) {
-    if (chosen.length >= COUNT) break;
+    if (chosen.length >= FROM_BANK) break;
     if (used.has(x.k) || (perMod[x.mod] || 0) >= 2) continue;
     take(x);
   }
   for (const x of pool) {
-    if (chosen.length >= COUNT) break;
+    if (chosen.length >= FROM_BANK) break;
     if (!used.has(x.k)) take(x);
   }
-  return shuffle(chosen).map((x) => {
+  const calc = calcQuestions(CALC).map((x) => ({ ...x, k: keyOf(x.q) }));
+  return shuffle([...chosen, ...calc]).map((x) => {
     const order = shuffle([0, 1, 2, 3]);
     return { k: x.k, q: x.q, options: order.map((i) => x.options[i]), correct: order.indexOf(x.correct) };
   });

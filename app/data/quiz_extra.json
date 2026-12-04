@@ -1,0 +1,332 @@
+[
+ {
+  "topic": "saving",
+  "q": "What is an emergency fund for?",
+  "options": [
+   "Unexpected costs such as repairs",
+   "Buying the newest phone",
+   "Betting on a hot tip",
+   "Paying for planned holidays"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "saving",
+  "q": "What does \"pay yourself first\" mean?",
+  "options": [
+   "Set money aside for savings before spending",
+   "Buy yourself a gift first",
+   "Spend first and save what is left",
+   "Borrow before you earn"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "saving",
+  "q": "Which is the best example of a savings goal?",
+  "options": [
+   "Save 3,000 rupees for a cycle in 6 months",
+   "Have more money someday",
+   "Spend less maybe",
+   "Get rich quickly"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "budget",
+  "q": "Which of these is usually a need?",
+  "options": [
+   "Basic food",
+   "A game skin",
+   "A second pair of headphones",
+   "Movie popcorn"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "budget",
+  "q": "What does a budget help you do?",
+  "options": [
+   "Plan how your money will be used",
+   "Print more money",
+   "Avoid all spending",
+   "Guarantee profits"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "budget",
+  "q": "Your spending is more than your income. What is this called?",
+  "options": [
+   "A deficit",
+   "A surplus",
+   "A dividend",
+   "A rebate"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "budget",
+  "q": "What is the opportunity cost of spending your money on a game?",
+  "options": [
+   "The next best thing you gave up",
+   "The colour of the game",
+   "The shop rent",
+   "The number of players"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "inflation",
+  "q": "What does inflation do to the buying power of cash kept idle?",
+  "options": [
+   "Reduces it over time",
+   "Increases it every day",
+   "Has no effect ever",
+   "Doubles it yearly"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "inflation",
+  "q": "Savings earn 4% while prices rise 6%. What happens to your buying power?",
+  "options": [
+   "It falls",
+   "It rises",
+   "It doubles",
+   "It stays exactly the same"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "compound",
+  "q": "What is compound interest?",
+  "options": [
+   "Interest earned on money and on earlier interest",
+   "Interest paid only once",
+   "A fee for opening an account",
+   "A discount on shopping"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "compound",
+  "q": "Two friends save the same amount at the same rate. Who likely ends with more?",
+  "options": [
+   "The one who starts earlier",
+   "The one who starts later",
+   "The one who checks it daily",
+   "Both must be equal"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "risk",
+  "q": "What does diversification mean?",
+  "options": [
+   "Spreading money across different investments",
+   "Putting everything in one share",
+   "Selling every day",
+   "Copying a friend"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "risk",
+  "q": "An offer promises very high returns with no risk. What should you think?",
+  "options": [
+   "It is a warning sign of a scam",
+   "It is the safest choice",
+   "You should invest quickly",
+   "It must be approved"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "risk",
+  "q": "In general, how are risk and possible return linked?",
+  "options": [
+   "Higher possible return usually means higher risk",
+   "Higher return always means no risk",
+   "They are never linked",
+   "Risk guarantees profit"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "risk",
+  "q": "What is a stop-loss order meant to do?",
+  "options": [
+   "Limit a loss if the price falls to a set level",
+   "Guarantee a profit",
+   "Stop all charges",
+   "Freeze the market"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "risk",
+  "q": "Why should a stop-loss not be seen as a perfect guarantee?",
+  "options": [
+   "A fast price jump can fill it at a different price",
+   "It works only on Sundays",
+   "It buys more shares",
+   "It removes your account"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "safety",
+  "q": "Someone calls asking for your OTP to \"verify\" your account. What do you do?",
+  "options": [
+   "Refuse and tell a trusted adult",
+   "Share it quickly",
+   "Send half of it",
+   "Post it online"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "safety",
+  "q": "Which is the safest password habit?",
+  "options": [
+   "A long, different password for each account",
+   "Your birthday everywhere",
+   "The word password",
+   "Sharing it with friends"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "safety",
+  "q": "A message says you won a prize and must pay a fee to get it. This is most likely",
+  "options": [
+   "A scam",
+   "A dividend",
+   "A bonus share",
+   "A tax refund"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "What do you own when you buy a share?",
+  "options": [
+   "A small part of a company",
+   "A loan you must repay",
+   "A product from the company",
+   "A government job"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "What is an IPO?",
+  "options": [
+   "The first sale of a company shares to the public",
+   "A yearly school exam",
+   "A type of savings account",
+   "A price alert"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "Where are already issued shares traded between investors?",
+  "options": [
+   "The secondary market",
+   "The primary market",
+   "The vegetable market",
+   "The insurance market"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "What is a dividend?",
+  "options": [
+   "A part of profit a company pays to shareholders",
+   "A fee shareholders pay daily",
+   "A loss on a trade",
+   "A type of loan"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "More buyers than sellers want a share. Other things equal, the price tends to",
+  "options": [
+   "Rise",
+   "Fall",
+   "Become zero",
+   "Never change"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "What does a market index show?",
+  "options": [
+   "The combined movement of a group of shares",
+   "One person savings",
+   "The price of a single bag",
+   "Bank opening hours"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "market",
+  "q": "What does a limit buy order do?",
+  "options": [
+   "Buys only at your chosen price or lower",
+   "Buys at any price",
+   "Sells all shares",
+   "Cancels your account"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "credit",
+  "q": "What happens if a credit card bill is not paid in full on time?",
+  "options": [
+   "Interest and charges can be added",
+   "The bank pays you",
+   "The debt vanishes",
+   "Prices fall"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "credit",
+  "q": "What is the principal of a loan?",
+  "options": [
+   "The original amount borrowed",
+   "The head of the bank",
+   "Only the interest",
+   "A late fee"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "invest",
+  "q": "Why do investors usually keep short-term money out of shares?",
+  "options": [
+   "Prices can fall just when the money is needed",
+   "Shares can never be sold",
+   "Shares have no price",
+   "It is always illegal"
+  ],
+  "correct": 0
+ },
+ {
+  "topic": "invest",
+  "q": "What is a mutual fund?",
+  "options": [
+   "Money pooled from many investors and managed together",
+   "A loan between two friends",
+   "A kind of ATM card",
+   "A single company share"
+  ],
+  "correct": 0
+ }
+]

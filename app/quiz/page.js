@@ -525,7 +525,7 @@ export default function DailyQuiz() {
                 Daily MCQ Arena
               </h1>
               <p className="text-slate-400 text-xs font-medium leading-relaxed">
-                15 fresh stock and macro-economy questions, generated on the fly. Beat the clock, climb the board and stack Bazaar Bucks.
+                15 questions every day, including 3 new money calculations made for you. Beat the clock, climb the board and stack Bazaar Bucks.
               </p>
             </div>
 
