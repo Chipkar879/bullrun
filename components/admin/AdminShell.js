@@ -13,7 +13,6 @@ const NAV = [
     items: [
       { href: '/admin', label: 'Overview', icon: '📊', ready: true, exact: true },
       { href: '/admin/users', label: 'Users', icon: '👥', ready: true },
-      { href: '/admin/teachers', label: 'Teachers', icon: '📝', ready: true, badge: 'teachers' },
       { href: '/admin/access', label: 'Access & Expiry', icon: '⏳', ready: true, badge: 'expiring' },
     ],
   },

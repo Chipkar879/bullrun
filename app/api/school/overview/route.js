@@ -65,7 +65,12 @@ export async function GET(req) {
       .select('id, name, email, verification_status, verification_document_url')
       .eq('school_id', school.code)
       .eq('role', 'teacher');
-    teachers = data || [];
+    teachers = await Promise.all((data || []).map(async (t) => {
+      const m = t.verification_document_url && String(t.verification_document_url).match(/\/teacher-proofs\/([^?]+)/);
+      if (m == null) return t;
+      const { data: sg } = await admin.storage.from('teacher-proofs').createSignedUrl(decodeURIComponent(m[1]), 3600);
+      return { ...t, verification_document_url: sg ? sg.signedUrl : null };
+    }));
   }
 
   return NextResponse.json({
