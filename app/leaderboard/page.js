@@ -285,6 +285,19 @@ export default function Leaderboard() {
       const currentProfile = passedProfile ?? profileRef.current;
 
       try {
+        const viaServer = true;
+        if (viaServer) {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (!session) throw new Error('Not signed in');
+          const qs = new URLSearchParams({ scope: rankingScope, top: String(topCount), bottom: String(bottomCount) });
+          const res = await fetch('/api/leaderboard?' + qs.toString(), { headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store' });
+          if (!res.ok) throw new Error('Leaderboard ' + res.status);
+          const json = await res.json();
+          if (requestId !== requestRef.current) return;
+          setEntries(json.entries || []);
+          setErrorMessage('');
+          return;
+        }
         const rankedQuery = () =>
           applyScope(
             supabase.from('profiles').select(FIELDS, { count: 'exact' }),
