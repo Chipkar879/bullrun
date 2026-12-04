@@ -97,6 +97,10 @@ export async function POST(request) {
 
     if (role === 'teacher') {
       if (!schoolCode) return bad('School code is required for admin accounts.');
+      const proofBase = (process.env.NEXT_PUBLIC_SUPABASE_URL || '') + '/storage/v1/object/public/teacher-proofs/';
+      if (!documentUrl || documentUrl.length > 500 || documentUrl.startsWith(proofBase) === false) {
+        return bad('An appointment letter is required for admin accounts.');
+      }
       
     }
 
@@ -127,7 +131,7 @@ export async function POST(request) {
       school_id: usesSchool ? schoolCode : null,
       specific_class_id: role === 'student' && specificClassId ? specificClassId : null,
       verification_status: role === 'teacher' ? 'pending' : 'approved',
-      verification_document_url: null,
+      verification_document_url: role === 'teacher' ? documentUrl : null,
       student_approved: true,
       ...(usesSchool ? { is_premium: true, access_expires_at: (role === 'student' && schoolStatus === 'approved_unpaid') ? new Date(Date.now() + 3 * 86400000).toISOString() : null } : {})
     }]);

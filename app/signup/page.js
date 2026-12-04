@@ -303,7 +303,7 @@ function SignupForm() {
     setSchoolRole(role);
     setFormData((prev) => ({ ...prev, specificClassId: '' }));
     if (role !== 'teacher') setDocumentFile(null);
-    say(role === 'student' ? 'Student track. Enter your school code.' : 'Admin track. Enter your school code.');
+    say(role === 'student' ? 'Student track. Enter your school code.' : 'Admin track. I will need your appointment letter.');
   };
 
   const followInputLength = (valLength) => {
@@ -430,6 +430,15 @@ function SignupForm() {
         }, 800);
       } else {
         let uploadedUrl = null;
+        if (accountType === 'teacher') {
+          if (!documentFile) throw new Error('Please upload your appointment letter.');
+          const fd = new FormData();
+          fd.append('file', documentFile);
+          const up = await fetch('/api/teacher-proof', { method: 'POST', body: fd });
+          const upData = await up.json().catch(() => ({}));
+          if (up.ok === false) throw new Error(upData.error || 'Upload failed.');
+          uploadedUrl = upData.url;
+        }
 
         
 
@@ -725,6 +734,12 @@ function SignupForm() {
 
                   
 
+{!isLogin && accountType === 'teacher' && (
+  <div className="animate-fadeInFast">
+    <label className="block text-xs font-black uppercase text-amber-400 tracking-wider mb-1 font-mono">Upload Appointment Letter Proof (PDF/Image, max 4 MB)</label>
+    <input type="file" required accept="image/*,application/pdf" className="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-bull-raised file:text-amber-400" onChange={(e) => setDocumentFile(e.target.files[0])} />
+  </div>
+)}
                   <div>
                     <div className="flex justify-between items-center mb-1">
                       <label className="block text-xs font-black uppercase text-slate-400 tracking-wider font-mono">Security Password</label>
