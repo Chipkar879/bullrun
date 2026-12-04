@@ -325,10 +325,14 @@ function SignupForm() {
 
   const handleSchoolCodeBlur = async (code) => {
     if (!code) return;
-    const { data, error } = await supabase
-      .from('school_classes')
-      .select('id, class_name')
-      .eq('school_code', code.toUpperCase());
+    // Class list comes from our server, so the table itself can stay closed to visitors
+    let data = null;
+    let error = null;
+    try {
+      const res = await fetch('/api/school-classes?code=' + encodeURIComponent(code.toUpperCase()));
+      const json = await res.json();
+      if (res.ok) data = json.classes || []; else error = json.error || 'failed';
+    } catch (e) { error = e; }
 
     if (!error && data) {
       setAvailableClasses(data);
