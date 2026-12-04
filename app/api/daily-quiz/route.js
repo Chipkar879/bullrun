@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic';
 const COUNT = 15;
 const CALC = 3; // fresh number questions in every quiz
 const FROM_BANK = COUNT - CALC;
+const AI_SHARE = 8; // at least this many of the 12 come from the daily AI-written questions when enough exist
 const LIMIT_SECONDS = 360; // 5 minutes plus a minute of room for Time Freeze
 const REPEAT_DAYS = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -25,6 +26,20 @@ const shuffle = (arr) => {
   }
   return a;
 };
+
+// AI-written questions that passed all three checks and have not been hidden by reports.
+async function loadAiQuestions() {
+  try {
+    const { data, error } = await admin.from('ai_quiz_questions').select('k, topic, q, options, correct')
+      .eq('hidden', false).order('created_at', { ascending: false }).limit(3000);
+    if (error) throw error;
+    return (data || []).filter((x) => x && typeof x.q === 'string' && Array.isArray(x.options) && x.options.length === 4
+      && Number(x.correct) >= 0 && Number(x.correct) < 4);
+  } catch (e) {
+    console.error('AI questions unavailable, using lesson questions only', e);
+    return [];
+  }
+}
 
 // Every lesson quiz question, with its module number.
 function bank() {
@@ -44,11 +59,21 @@ function bank() {
   return out;
 }
 
-// 15 questions: not seen recently, at most 2 per module, options shuffled.
-function pick(seen) {
-  const all = shuffle(bank());
+// 15 questions: not seen recently, at most 2 per module or topic, options shuffled.
+// AI questions go first (AI_SHARE of them), then everything else fills the rest.
+function pick(seen, ai = []) {
+  const aiBank = ai.map((x) => ({ k: x.k, mod: 'ai-' + x.topic, q: x.q, options: x.options.map(String), correct: Number(x.correct) }));
+  const all = shuffle([...bank(), ...aiBank]);
   const fresh = all.filter((x) => !seen.has(x.k));
-  const pool = fresh.length >= FROM_BANK * 2 ? fresh : all;
+  const base = fresh.length >= FROM_BANK * 2 ? fresh : all;
+  const perTopic = {};
+  const aiFirst = base.filter((x) => {
+    if (!String(x.mod).startsWith('ai-')) return false;
+    perTopic[x.mod] = (perTopic[x.mod] || 0) + 1;
+    return perTopic[x.mod] <= 2;
+  }).slice(0, AI_SHARE);
+  const aiKeys = new Set(aiFirst.map((x) => x.k));
+  const pool = [...aiFirst, ...base.filter((x) => !aiKeys.has(x.k))];
   const used = new Set();
   const perMod = {};
   const chosen = [];
@@ -131,8 +156,9 @@ export async function POST(req) {
         const { data: old } = await admin.from('quiz_sessions').select('questions').eq('user_id', user.id).gte('quiz_date', since);
         const seen = new Set();
         (old || []).forEach((r) => (r.questions || []).forEach((q) => seen.add(q.k)));
+        const aiRows = await loadAiQuestions();
         const { data: created, error } = await admin.from('quiz_sessions')
-          .insert({ user_id: user.id, quiz_date: today, questions: pick(seen) }).select('*').single();
+          .insert({ user_id: user.id, quiz_date: today, questions: pick(seen, aiRows) }).select('*').single();
         if (error) {
           if (error.code === '23505') s = await load(); else throw error;
         } else s = created;

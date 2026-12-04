@@ -11,6 +11,14 @@
     {
       "path": "/api/cron/refresh-networth",
       "schedule": "50 18 * * *"
+    },
+    {
+      "path": "/api/cron/ai-quiz",
+      "schedule": "0 19 * * *"
+    },
+    {
+      "path": "/api/cron/ai-quiz?run=2",
+      "schedule": "0 21 * * *"
     }
   ]
 }
