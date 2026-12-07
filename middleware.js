@@ -21,7 +21,8 @@ export async function middleware(req) {
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/robots.txt' ||
-    pathname === '/manifest.webmanifest'
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/sw.js'
   ) {
     return res;
   }
