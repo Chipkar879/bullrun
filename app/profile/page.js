@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
 import InstallApp from '@/components/InstallApp';
 import RankBadge from '@/components/RankBadge';
+import ReminderToggle from '@/components/ReminderToggle';
 import { RANKS, getRank } from '@/lib/ranks';
 import { supabase } from '@/lib/supabase';
 import { getWorldRank } from '@/lib/netWorthRank';
