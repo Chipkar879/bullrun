@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import Navbar from '@/components/Navbar';
 import Mascot from '@/components/Mascot';
+import useBasicLayout from '@/lib/useBasicLayout';
 
 /* ---------- helpers ---------- */
 const toLocalDateStr = (d = new Date()) =>
@@ -81,7 +82,7 @@ const TICKER_ITEMS = [
   '🛡️ DIVERSIFY', '⚡ T+1', '🧮 BETA', '💼 MUTUAL FUNDS', '🔔 BREAKOUT', '🏆 BULL RUN',
 ];
 
-export default function DailyQuiz() {
+function FullDailyQuiz() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [userRank, setUserRank] = useState('Unranked');
@@ -949,5 +950,19 @@ export default function DailyQuiz() {
         )}
       </section>
     </main>
+  );
+}
+
+
+// Basic layout: when the admin switch is on, the less essential parts are hidden.
+const BASIC_CSS = "[data-basic] div:has(> .marquee-track){display:none!important}\n[data-basic] div:has(> svg[aria-label^=\"Daily quiz score\"]){display:none!important}\n[data-basic] .grid.max-w-2xl{display:none!important}\n[data-basic] .orb{display:none!important}\n[data-basic] .pt-2.justify-center > button:nth-last-child(2){display:none!important}\n[data-basic] .shimmer-text{animation:none!important;background:none!important;color:#bef264!important;-webkit-text-fill-color:#bef264!important}\n[data-basic] .cta-pulse,[data-basic] .animate-ping,[data-basic] .floaty{animation:none!important}";
+
+export default function DailyQuiz() {
+  const basic = useBasicLayout();
+  return (
+    <div data-basic={basic ? '1' : undefined}>
+      {basic && <style>{BASIC_CSS}</style>}
+      <FullDailyQuiz />
+    </div>
   );
 }

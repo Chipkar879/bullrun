@@ -12,6 +12,7 @@ import { STREAK_TARGET } from '@/lib/discipline';
 import ChartWorkspace from '@/components/ChartWorkspace';
 import AssetProfile from '@/components/AssetProfile';
 import { parseBracket } from '@/lib/bracketRules';
+import useBasicLayout from '@/lib/useBasicLayout';
 
 const START_BALANCE = 50000;
 const PRICE_REFRESH_MS = 15000;
@@ -76,7 +77,7 @@ const SIM_CSS = `
 }
 `;
 
-export default function RealSimulatorPage() {
+function FullSimulatorPage() {
   const [user, setUser] = useState(null);
   const [realBalance, setRealBalance] = useState(START_BALANCE);
   const [realHoldings, setRealHoldings] = useState({});
@@ -1816,5 +1817,19 @@ export default function RealSimulatorPage() {
         )}
       </main>
     </>
+  );
+}
+
+
+// Basic layout: when the admin switch is on, the less essential parts are hidden.
+const BASIC_CSS = "[data-basic] [data-m=c1] > :nth-child(2){display:none!important}\n[data-basic] [data-m=chart]{display:none!important}\n[data-basic] [data-m=chart] + section{display:none!important}\n[data-basic] [data-m=chart] + section + section{display:none!important}\n[data-basic] [data-top-actions] > button:nth-child(n+3){display:none!important}\n[data-basic] [title^=\"Sales in a row\"]{display:none!important}\n[data-basic] #order-desk div:has(> label > input[type=checkbox]){display:none!important}";
+
+export default function RealSimulatorPage() {
+  const basic = useBasicLayout();
+  return (
+    <div data-basic={basic ? '1' : undefined}>
+      {basic && <style>{BASIC_CSS}</style>}
+      <FullSimulatorPage />
+    </div>
   );
 }
