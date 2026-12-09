@@ -3,6 +3,24 @@ import { createClient } from '@supabase/supabase-js';
 
 const SUPER_ADMIN_EMAIL = 'verymystery18@gmail.com';
 
+// BASIC MODE: set in admin Settings (app_settings key basic_mode). Cached for 30 seconds per server instance.
+// If the setting cannot be read, the site behaves normally.
+let basicCache = { at: 0, on: false };
+async function isBasicMode() {
+  if (Date.now() - basicCache.at < 30000) return basicCache.on;
+  let on = false;
+  try {
+    const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+    const { data } = await sb.from('app_settings').select('value').eq('key', 'basic_mode').maybeSingle();
+    on = !!data && data.value === 'true';
+  } catch (e) {
+    on = false;
+  }
+  basicCache = { at: Date.now(), on };
+  return on;
+}
+const basicAllowed = (p) => p === '/simulator' || p.startsWith('/simulator/') || p === '/quiz' || p.startsWith('/quiz/') || p.startsWith('/signup') || p.startsWith('/auth');
+
 export async function middleware(req) {
   const res = NextResponse.next();
   const { pathname } = req.nextUrl;
@@ -66,8 +84,16 @@ export async function middleware(req) {
     }
   }
 
+  const basicOn = await isBasicMode();
+
   // NOT LOGGED IN
   if (!user) {
+    if (basicOn && !basicAllowed(pathname)) {
+      const bu = req.nextUrl.clone();
+      bu.pathname = '/simulator';
+      bu.search = '';
+      return NextResponse.redirect(bu);
+    }
     if (isAlwaysAllowedPage) return res;
     const loginUrl = req.nextUrl.clone();
     loginUrl.pathname = '/signup';
@@ -139,6 +165,15 @@ export async function middleware(req) {
         pricingUrl.pathname = '/pricing';
         return NextResponse.redirect(pricingUrl);
       }
+    }
+
+    // BASIC MODE: students only get the simulator and the daily quiz.
+    // Frozen accounts and school staff keep their normal rules, so nobody is sent in a loop.
+    if (basicOn && !isFrozen && profile.role !== 'school_admin' && profile.role !== 'teacher' && !basicAllowed(pathname)) {
+      const bu = req.nextUrl.clone();
+      bu.pathname = '/simulator';
+      bu.search = '';
+      return NextResponse.redirect(bu);
     }
   }
 

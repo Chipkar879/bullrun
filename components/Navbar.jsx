@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { avatarById } from '@/lib/gamification';
 import OnboardingTour from '@/components/OnboardingTour';
 import BrandMark from '@/components/BrandMark';
+import { useBasicMode } from '@/lib/basicMode';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [schoolRole, setSchoolRole] = useState(null);
   const [classTabs, setClassTabs] = useState([]);
+  const basic = useBasicMode();
 
   useEffect(() => {
     const getSessionAndProfile = async () => {
@@ -92,6 +94,10 @@ export default function Navbar() {
   }, []);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
+  const signOutBasic = async () => {
+    try { await supabase.auth.signOut(); } catch (e) { /* ignore */ }
+    window.location.href = '/signup?mode=login';
+  };
   useEffect(() => { setIsMobileMenuOpen(false); }, [pathname]);
 
   // Teachers and school admins are staff, not paying students: keep them out of the student pages.
@@ -121,7 +127,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto h-full flex items-center justify-between">
           
           {/* Brand Logo */}
-          <Link href="/" aria-label="Bull Run home" className="flex items-center gap-2.5 group select-none outline-none" onClick={closeMenu}>
+          <Link href={basic && !schoolRole ? '/simulator' : '/'} aria-label="Bull Run home" className="flex items-center gap-2.5 group select-none outline-none" onClick={closeMenu}>
             <BrandMark className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-bull-line transition-transform duration-300 group-hover:-rotate-6 group-focus-visible:-rotate-6" />
             <span className="hidden min-[420px]:flex items-center gap-1.5">
               <span className="text-xl font-black tracking-tight text-white transition-colors">Bull</span>
@@ -130,7 +136,13 @@ export default function Navbar() {
           </Link>
 
           {/* Navigation Items */}
-          {schoolRole ? (
+          {basic && !schoolRole ? (
+            <nav style={loading ? { visibility: 'hidden' } : undefined} className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-400">
+              {[['/simulator', 'Simulator'], ['/quiz', 'Daily Quiz']].map(([href, label]) => (
+                <Link key={href} href={href} className={'pb-0.5 transition-all ' + (pathname === href ? 'text-bull-lime border-b-2 border-bull-lime' : 'hover:text-white')}>{label}</Link>
+              ))}
+            </nav>
+          ) : schoolRole ? (
             <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-400">
               {schoolLinks.map((l) => (
                 <Link key={l.href} href={l.href} className={`pb-0.5 transition-all ${isActiveLink(l.href) ? 'text-bull-lime border-b-2 border-bull-lime' : 'hover:text-white'}`}>{l.label}</Link>
@@ -171,6 +183,10 @@ export default function Navbar() {
               >
                 Sign In
               </Link>
+            ) : basic && !schoolRole ? (
+              <button type="button" onClick={signOutBasic} className="text-xs font-black text-slate-300 border border-bull-line hover:border-bull-lime/50 px-3.5 py-1.5 rounded-xl transition-all cursor-pointer">
+                Sign out
+              </button>
             ) : av ? (
               <Link
                 href="/profile"
@@ -211,7 +227,13 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         <div className={`absolute top-full left-0 right-0 w-full bg-bull-surface border-b border-bull-line shadow-2xl p-4 flex flex-col gap-1.5 text-sm font-bold text-slate-300 md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto [&>a]:min-h-11 [&>a]:flex [&>a]:items-center transition-all duration-300 origin-top ${isMobileMenuOpen ? 'scale-y-100 opacity-100 visible' : 'scale-y-0 opacity-0 invisible'}`}>
-          {schoolRole ? (
+          {basic && !schoolRole ? (
+            <>
+              {[['/simulator', 'Simulator'], ['/quiz', 'Daily Quiz']].map(([href, label]) => (
+                <Link key={href} href={href} onClick={closeMenu} className={'p-2.5 rounded-xl transition-colors ' + (pathname === href ? 'bg-bull-raised text-bull-lime border border-bull-line' : 'hover:bg-bull-raised')}>{label}</Link>
+              ))}
+            </>
+          ) : schoolRole ? (
             <>
               {schoolLinks.map((l) => (
                 <Link key={l.href} href={l.href} onClick={closeMenu} className={`p-2.5 rounded-xl transition-colors ${isActiveLink(l.href) ? 'bg-bull-raised text-bull-lime border border-bull-line' : 'hover:bg-bull-raised'}`}>{l.label}</Link>
@@ -231,7 +253,7 @@ export default function Navbar() {
       </header>
 
       {/* Automatically mounted onboarding tour (runs only for authenticated users) */}
-      <OnboardingTour />
+      {!basic && <OnboardingTour />}
     </>
   );
 }

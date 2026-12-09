@@ -1,7 +1,7 @@
 import HourReminder from '@/components/HourReminder';
 import ActivityTracker from '@/components/ActivityTracker';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, JSON_LD } from '@/lib/site';
-import ThemeCustomizer from '@/components/ThemeCustomizer';
+import ThemeGate from '@/components/ThemeGate';
 import { THEME_ENGINE_SOURCE } from '@/lib/theme-engine';
 import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
@@ -102,7 +102,7 @@ export default function RootLayout({ children }) {
         <footer className="mt-auto border-t border-bull-line px-4 pt-4 pb-20 sm:pb-4 text-center text-xs leading-relaxed text-bull-muted">
           Bull Run is an educational game. All prices are simulated, no real money is used, and nothing here is investment advice. Not affiliated with NSE, BSE or SEBI.
         </footer>
-        <ThemeCustomizer />
+        <ThemeGate />
       </body>
     </html>
   );

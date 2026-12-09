@@ -8,6 +8,7 @@ import { Loading, PageHeader, Panel, SetupNote, inputCls } from '@/components/ad
 const FIELDS = [
   { key: 'quiz_points_per_answer', label: 'BB per correct answer', type: 'number', min: 1, max: 100, def: '1', help: 'Applies to every future quiz run. Past records are not changed.' },
   { key: 'quiz_time_limit_seconds', label: 'Quiz time limit (seconds)', type: 'number', min: 30, max: 3600, def: '300', help: '300 = 5 minutes. Applies to the next quiz someone starts.' },
+  { key: 'basic_mode', label: 'Basic mode', type: 'toggle', def: 'false', help: 'Students see only the Simulator and Daily Quiz. Profile, theme editor and every other page are hidden. You can still reach /admin. Takes effect within about 30 seconds.' },
   { key: 'maintenance_mode', label: 'Maintenance mode', type: 'toggle', def: 'false', help: 'Shows a full-screen notice to everyone except you. Login and /admin stay reachable.' },
   { key: 'maintenance_message', label: 'Maintenance message', type: 'text', def: 'We are upgrading Bull Run. Back shortly!', help: 'Shown on the maintenance screen.' },
 ];
@@ -43,6 +44,8 @@ export default function SettingsPage() {
       if (f.type === 'text' && !String(draft[f.key]).trim()) return showToast(`${f.label} can't be empty.`, 'error');
     }
     if (dirty.some((f) => f.key === 'maintenance_mode' && draft.maintenance_mode === 'true') && !confirm('Turn ON maintenance mode? Everyone except you will see the maintenance screen.')) return;
+
+    if (dirty.some((f) => f.key === 'basic_mode' && draft.basic_mode === 'true') && !confirm('Turn ON basic mode? Students will only see the Simulator and Daily Quiz.')) return;
 
     setBusy(true);
     for (const f of dirty) {
@@ -82,7 +85,7 @@ export default function SettingsPage() {
                     onClick={() => setDraft({ ...draft, [f.key]: draft[f.key] === 'true' ? 'false' : 'true' })}
                     className={`cursor-pointer rounded-xl border px-5 py-2.5 text-xs font-black uppercase font-mono ${draft[f.key] === 'true' ? 'border-rose-800 bg-rose-950 text-rose-300' : 'border-emerald-800 bg-emerald-950 text-emerald-300'}`}
                   >
-                    {draft[f.key] === 'true' ? '🛠️ ON · site is locked' : '✅ OFF · site is live'}
+                    {draft[f.key] === 'true' ? (f.key === 'basic_mode' ? '\u{1F9E9} ON \u00b7 basic mode' : '🛠️ ON · site is locked') : (f.key === 'basic_mode' ? '\u2705 OFF \u00b7 full site' : '✅ OFF · site is live')}
                   </button>
                 )}
               </div>
